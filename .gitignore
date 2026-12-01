@@ -2,6 +2,7 @@
 __pycache__/
 *.py[codz]
 *$py.class
+*.pyc
 
 # C extensions
 *.so
@@ -78,6 +79,7 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+.ipynb_checkpoints/
 
 # IPython
 profile_default/
@@ -158,6 +160,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+!.env.example
 
 # Conda environments
 conda-meta/
@@ -221,3 +224,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+
+# Assignment materials
+assignment-2.md
+RAG-example-code.zip
+data/papers/

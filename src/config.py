@@ -1,0 +1,14 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+LITERATURE_API_URL = os.getenv("LITERATURE_API_URL")
+LITERATURE_API_KEY = os.getenv("LITERATURE_API_KEY")
+
+LEHMUS_API_URL = os.getenv("LEHMUS_API_URL")
+LEHMUS_API_KEY = os.getenv("LEHMUS_API_KEY")
+
+LEHMUS_SMALL_MODEL = os.getenv("LEHMUS_SMALL_MODEL")
+LEHMUS_LARGE_MODEL = os.getenv("LEHMUS_LARGE_MODEL")
+LEHMUS_EMBEDDING_MODEL = os.getenv("LEHMUS_EMBEDDING_MODEL")
