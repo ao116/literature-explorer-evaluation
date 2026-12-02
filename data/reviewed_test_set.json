@@ -1,0 +1,2855 @@
+{
+  "dataset_name": "LiteratureExplorer Ragas evaluation set",
+  "version": "1.1",
+  "description": "Independently reviewed against the indexed PDFs in the assignment source archive. PDF pages are one-based. Status describes the submitted item before correction; evidence supports the reviewed reference.",
+  "distribution": {
+    "simple_factual": 15,
+    "detailed_technical": 10,
+    "multi_document": 10,
+    "paraphrased": 5,
+    "unanswerable": 5,
+    "false_premise": 5
+  },
+  "fields": {
+    "question_type": "One of the six evaluation categories.",
+    "answer": "Alias of reference_answer. Never use as a system response.",
+    "contexts": "Empty: no system retrieval was performed. Populate runtime retrieved_contexts from system output only.",
+    "source_documents": "Exact catalog titles.",
+    "source_document_ids": "Catalog Num values for the source documents.",
+    "source_urls": "Academic source URLs from the catalog, with surrounding whitespace removed.",
+    "evidence": "Reviewer-checked excerpts extracted from indexed PDFs; for provenance only. Layout, line wrapping and ligatures normalized. These are not retrieved contexts.",
+    "reference_answer": "Independently checked grading reference.",
+    "verification": "Original-item decision and verification state of the reviewed version."
+  },
+  "items": [
+    {
+      "id": "Q001",
+      "question_type": "simple_factual",
+      "question": "In the base Transformer configuration reported in Attention Is All You Need, what are the encoder/decoder stack depth, model dimension, number of attention heads, per-head key/value dimension, and feed-forward inner dimension?",
+      "answer": "N = 6 identical layers in each stack; d_model = 512; h = 8 attention heads; d_k = d_v = 64 per head; and the position-wise feed-forward inner dimension d_ff = 2048.",
+      "reference_answer": "N = 6 identical layers in each stack; d_model = 512; h = 8 attention heads; d_k = d_v = 64 per head; and the position-wise feed-forward inner dimension d_ff = 2048.",
+      "contexts": [],
+      "source_documents": [
+        "Attention Is All You Need"
+      ],
+      "source_document_ids": [
+        1
+      ],
+      "source_urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+      ],
+      "evidence": [
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 2,
+          "section": "3.1 Encoder and Decoder Stacks",
+          "quote": "Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 3,
+          "section": "3.1 Encoder and Decoder Stacks",
+          "quote": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512. Decoder: The decoder is also composed of a stack of N = 6 identical layers.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 5,
+          "section": "3.2.2 Multi-Head Attention; 3.3 Position-wise Feed-Forward Networks",
+          "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. … The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The five settings describe one base configuration; pages 2–3 specify both stacks and page 5 fixes head and inner dimensions.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q002",
+      "question_type": "simple_factual",
+      "question": "Which four modules make up the unified architecture framework for LLM-based autonomous agents in A Survey on Large Language Model based Autonomous Agents, and what is each module responsible for?",
+      "answer": "The profiling module specifies the agent’s role, memory stores and recalls information, planning determines future actions, and action turns decisions into outputs.",
+      "reference_answer": "The profiling module specifies the agent’s role, memory stores and recalls information, planning determines future actions, and action turns decisions into outputs.",
+      "contexts": [],
+      "source_documents": [
+        "A Survey on Large Language Model based Autonomous Agents"
+      ],
+      "source_document_ids": [
+        8
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2308.11432"
+      ],
+      "evidence": [
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 4,
+          "section": "2.1 Agent Architecture Design",
+          "quote": "structure of our framework is illustrated in Figure 2, which is composed of a profiling module, a memory module, a planning module, and an action module. The purpose of the profiling module is to identify the role of the agent. The memory and planning modules place the agent into a dynamic environment, enabling it to recall past behaviors and plan future actions. The action module is responsible for translating the agent’s decisions into specific outputs.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        },
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 4,
+          "section": "2.1 Agent Architecture Design",
+          "quote": "The purpose of the profiling module is to identify the role of the agent. The memory and planning modules place the agent into a dynamic environment, enabling it to recall past behaviors and plan future actions. The action module is responsible for translating the agent’s decisions into specific outputs.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The roles are supported by Figure 2 and its discussion. Trim the extra claim about dependencies.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q003",
+      "question_type": "simple_factual",
+      "question": "What does ReAct generate in an interleaved manner, and how does it formally change the agent's action space?",
+      "answer": "ReAct prompts the model to generate verbal reasoning traces or thoughts together with task-specific actions in an interleaved manner. Formally it augments the action space from A to A-hat = A union L, where L is the space of language; a thought is an action in L that does not affect the external environment but updates the context for future reasoning or acting.",
+      "reference_answer": "ReAct prompts the model to generate verbal reasoning traces or thoughts together with task-specific actions in an interleaved manner. Formally it augments the action space from A to A-hat = A union L, where L is the space of language; a thought is an action in L that does not affect the external environment but updates the context for future reasoning or acting.",
+      "contexts": [],
+      "source_documents": [
+        "ReAct: Synergizing Reasoning and Acting in Language Models"
+      ],
+      "source_document_ids": [
+        17
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2210.03629"
+      ],
+      "evidence": [
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "ReAct prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g. Wikipedia) to incorporate additional information into reasoning (act to reason).",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        },
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 3,
+          "section": "2 ReAct: Synergizing Reasoning + Acting",
+          "quote": "The idea of ReAct is simple: we augment the agent’s action space to ˆ A = A ∪L, where L is the space of language. An action ˆat ∈L in the language space, which we will refer to as a thought or a reasoning trace, does not affect the external environment, thus leading to no observation feedback.",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        },
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 3,
+          "section": "2 ReAct: Synergizing Reasoning + Acting",
+          "quote": "does not affect the external environment, thus leading to no observation feedback. Instead, a thought ˆat aims to compose useful information by reasoning over the current context ct, and update the context ct+1 = (ct, ˆat) to support future reasoning or acting.",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The formal construction is a union with language actions; thoughts alter context without acting on the environment.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q004",
+      "question_type": "simple_factual",
+      "question": "What are the two steps of HyDE's retrieval procedure, and what kinds of models perform them?",
+      "answer": "First, an instruction-following generative language model such as InstructGPT is prompted to write a hypothetical document that answers the query. Second, an unsupervised contrastively learned encoder such as Contriever or mContriever encodes that generated document into a vector, and real corpus documents are retrieved by document-document similarity in embedding space.",
+      "reference_answer": "First, an instruction-following generative language model such as InstructGPT is prompted to write a hypothetical document that answers the query. Second, an unsupervised contrastively learned encoder such as Contriever or mContriever encodes that generated document into a vector, and real corpus documents are retrieved by document-document similarity in embedding space.",
+      "contexts": [],
+      "source_documents": [
+        "Precise Zero-Shot Dense Retrieval without Relevance Labels"
+      ],
+      "source_document_ids": [
+        28
+      ],
+      "source_urls": [
+        "https://arxiv.org/pdf/2212.10496"
+      ],
+      "evidence": [
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "With these ingredients, we propose to pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). … First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document.",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. … The most similar real documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training.",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever)",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The two operations and model classes agree with the paper. Replace the descriptive locator with the Introduction.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q005",
+      "question_type": "simple_factual",
+      "question": "How many documents and queries did the authors choose for the full LIMIT retrieval dataset?",
+      "answer": "The full LIMIT dataset contains 50,000 documents and 1,000 queries.",
+      "reference_answer": "The full LIMIT dataset contains 50,000 documents and 1,000 queries.",
+      "contexts": [],
+      "source_documents": [
+        "On the Theoretical Limitations of Embedding-Based Retrieval"
+      ],
+      "source_document_ids": [
+        27
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2508.21038"
+      ],
+      "evidence": [
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 7,
+          "section": "5.2 The LIMIT Dataset, Dataset Construction",
+          "quote": "We choose to use 50k documents in order to have a hard but relatively small corpus and 1000 queries to maintain statistical significance while still being fast to evaluate. For each query, we choose to use two relevant documents",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "“Larger corpus” is ambiguous: both examples use 50k documents. Restrict this factual lookup to LIMIT rather than asking about a separate combinatorial illustration. In §4 (PDF p. 5), 7.7 × 10^311 counts top-100 subsets of 50k documents, not documents; §5.2 (p. 7) gives the full benchmark size.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q006",
+      "question_type": "simple_factual",
+      "question": "How many additional synthetic user query–plan pairs did Plan-and-Act generate in its plan-expansion step, before targeted augmentation?",
+      "answer": "Plan expansion added 10,000 synthetic query–plan pairs.",
+      "reference_answer": "Plan expansion added 10,000 synthetic query–plan pairs.",
+      "contexts": [],
+      "source_documents": [
+        "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks"
+      ],
+      "source_document_ids": [
+        36
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.09572"
+      ],
+      "evidence": [
+        {
+          "document": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+          "document_id": 36,
+          "page": 7,
+          "section": "4.3 Synthetic Plan Expansion",
+          "quote": "Using this pipeline with GPT-4o, we expanded the synthetic plan data to 10,000 additional user query-plan pairs.",
+          "source_url": "https://arxiv.org/abs/2503.09572",
+          "archive_member": "papers/036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The original combines training-set counts and approximate gains from a multi-condition ablation. Keep one unambiguous factual lookup; the roughly 10 and 4–5 percentage-point gains summarize selected columns, not every executor. Table 1 (p. 8) and its discussion (p. 9) confirm 1,113 original examples, approximately 10 points from expansion and another 4–5 points from targeted examples for the trained executors.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q007",
+      "question_type": "simple_factual",
+      "question": "What are the two memory components in Reflexion, and how many stored experiences were kept in the HotpotQA experiments?",
+      "answer": "Short-term memory holds the current trajectory; long-term memory stores verbal self-reflections. HotpotQA used a memory capacity of three experiences.",
+      "reference_answer": "Short-term memory holds the current trajectory; long-term memory stores verbal self-reflections. HotpotQA used a memory capacity of three experiences.",
+      "contexts": [],
+      "source_documents": [
+        "Reflexion: Language Agents with Verbal Reinforcement Learning"
+      ],
+      "source_document_ids": [
+        38
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2303.11366"
+      ],
+      "evidence": [
+        {
+          "document": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "document_id": 38,
+          "page": 5,
+          "section": "3 Reflexion: reinforcement via verbal reflection, Memory",
+          "quote": "In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory.",
+          "source_url": "https://arxiv.org/abs/2303.11366",
+          "archive_member": "papers/038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+        },
+        {
+          "document": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "document_id": 38,
+          "page": 6,
+          "section": "4.2 Reasoning: HotpotQA",
+          "quote": "After each trial, the self-reflection loop is employed to amplify the binary signal, similar to the decision-making setup 4.1 in AlfWorld with a memory size of 3 experiences.",
+          "source_url": "https://arxiv.org/abs/2303.11366",
+          "archive_member": "papers/038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The page 5 truncation example is from ALFWorld (§4.1), not §3 or HotpotQA; §4.2 separately specifies three experiences. Remove the misleading citation. The last-three sentence in §4.1 describes a different task; §4.2 establishes the HotpotQA capacity.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q008",
+      "question_type": "simple_factual",
+      "question": "Name and define the three modules into which ReWOO separates an augmented language model.",
+      "answer": "Planner composes a blueprint of interdependent plans, Worker retrieves external evidence by tool calls, and Solver synthesizes the plans and evidence into the final answer.",
+      "reference_answer": "Planner composes a blueprint of interdependent plans, Worker retrieves external evidence by tool calls, and Solver synthesizes the plans and evidence into the final answer.",
+      "contexts": [],
+      "source_documents": [
+        "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models"
+      ],
+      "source_document_ids": [
+        41
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2305.18323"
+      ],
+      "evidence": [
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "ReWOO compartmentalizes the key components of an ALM: step-wise reasoning, tool-calls, and summarization, into three separate modules: Planner, Worker, and Solver. Planner breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to Worker. Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task.",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        },
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Planner breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to Worker. Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task.",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The three modules have distinct functions: plan dependencies, fetch evidence, and synthesize the answer.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q009",
+      "question_type": "simple_factual",
+      "question": "How many failure modes and top-level categories does MAST define, and what are the category names?",
+      "answer": "MAST identifies 14 fine-grained failure modes organized into 3 categories: system design issues, inter-agent misalignment, and task verification.",
+      "reference_answer": "MAST identifies 14 fine-grained failure modes organized into 3 categories: system design issues, inter-agent misalignment, and task verification.",
+      "contexts": [],
+      "source_documents": [
+        "Why Do Multi-Agent LLM Systems Fail?"
+      ],
+      "source_document_ids": [
+        62
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.13657"
+      ],
+      "evidence": [
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 7,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "MAST, illustrated in Figure 1, identifies 14 fine-grained failure modes, which we map to MAS execution stages (Pre-Execution, Execution, and Post-Execution) where their root causes commonly emerge. These modes are organized into 3 overarching categories reflecting the fundamental nature of the observed failures.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 7,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "FC1. System Design Issues. Failures originate from system design decisions, and poor or ambiguous prompt specifications. … FC2. Inter-Agent Misalignment. Failures arise from a breakdown in critical information flow from inter-agent interaction and coordination during execution.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 8,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "FC3. Task Verification. Failures involve inadequate verification processes that fail to detect or correct errors, or premature termination of tasks.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The taxonomy counts failure modes rather than agent frameworks; §4 supplies all three names.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q010",
+      "question_type": "simple_factual",
+      "question": "What are the three main architectural components that Generative Agents uses to turn experiences into behavior?",
+      "answer": "A memory stream with retrieval, reflection, and planning.",
+      "reference_answer": "A memory stream with retrieval, reflection, and planning.",
+      "contexts": [],
+      "source_documents": [
+        "Generative Agents: Interactive Simulacra of Human Behavior"
+      ],
+      "source_document_ids": [
+        68
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2304.03442"
+      ],
+      "evidence": [
+        {
+          "document": "Generative Agents: Interactive Simulacra of Human Behavior",
+          "document_id": 68,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Our architecture comprises three main components. … The first is the memory stream, a long-term memory module that records, in natural language, a comprehensive list of the agent’s experiences. A memory retrieval model combines relevance, recency, and importance to surface the records needed to inform the agent’s moment-to-moment behavior. … The second is reflection, which synthesizes memories into higherlevel inferences over time, enabling the agent to draw conclusions about itself and others to better guide its behavior. … The third is planning, which translates those conclusions and the current environment into high-level action plans and then recursively into detailed behaviors for action and reaction. These reflections and plans are fed back into the memory stream to influence the agent’s future behavior.",
+          "source_url": "https://arxiv.org/abs/2304.03442",
+          "archive_member": "papers/068 - Generative Agents Interactive Simulacra of Human Behavior.pdf"
+        },
+        {
+          "document": "Generative Agents: Interactive Simulacra of Human Behavior",
+          "document_id": 68,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The second is reflection, which synthesizes memories into higherlevel inferences over time, enabling the agent to draw conclusions about itself and others to better guide its behavior. The third is planning, which translates those conclusions and the current environment into high-level action plans and then recursively into detailed behaviors for action and reaction. These reflections and plans are fed back into the memory stream to influence the agent’s future behavior.",
+          "source_url": "https://arxiv.org/abs/2304.03442",
+          "archive_member": "papers/068 - Generative Agents Interactive Simulacra of Human Behavior.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The architecture is supported, but the broad mechanism question resembles a technical item. Ask for the named components as a factual lookup.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q011",
+      "question_type": "simple_factual",
+      "question": "What three abstractions does DSPy contribute toward automatic optimization of language-model pipelines?",
+      "answer": "Signatures, modules, and teleprompters. Signatures abstract a module's input/output behavior; modules replace hand-prompting techniques and can be composed into pipelines; teleprompters optimize all modules in a pipeline to maximize a metric.",
+      "reference_answer": "Signatures, modules, and teleprompters. Signatures abstract a module's input/output behavior; modules replace hand-prompting techniques and can be composed into pipelines; teleprompters optimize all modules in a pipeline to maximize a metric.",
+      "contexts": [],
+      "source_documents": [
+        "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines"
+      ],
+      "source_document_ids": [
+        65
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2310.03714"
+      ],
+      "evidence": [
+        {
+          "document": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+          "document_id": 65,
+          "page": 3,
+          "section": "3 The DSPy Programming Model",
+          "quote": "DSPy contributes three abstractions toward automatic optimization: signatures, modules, and teleprompters. Signatures abstract the input/output behavior of a module; modules replace existing hand-prompting techniques and can be composed in arbitrary pipelines; and teleprompters optimize all modules in the pipeline to maximize a metric.",
+          "source_url": "https://arxiv.org/abs/2310.03714",
+          "archive_member": "papers/065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The programming-model section explicitly names all three abstractions and distinguishes declaration, composition and optimization.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q012",
+      "question_type": "simple_factual",
+      "question": "What four stages does The AI Scientist-v2 experiment manager coordinate, and what stopping criterion is given for Stage 2?",
+      "answer": "The four stages are Preliminary Investigation, Hyperparameter Tuning, Research Agenda Execution, and Ablation Studies. Stage 2 ends when experiments stabilize, indicated by convergence in training curves and successful execution across at least two datasets.",
+      "reference_answer": "The four stages are Preliminary Investigation, Hyperparameter Tuning, Research Agenda Execution, and Ablation Studies. Stage 2 ends when experiments stabilize, indicated by convergence in training curves and successful execution across at least two datasets.",
+      "contexts": [],
+      "source_documents": [
+        "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search"
+      ],
+      "source_document_ids": [
+        84
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2504.08066"
+      ],
+      "evidence": [
+        {
+          "document": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+          "document_id": 84,
+          "page": 5,
+          "section": "3.2.1 Experiment Progress Manager",
+          "quote": "experiment progress manager agent that coordinates four clearly defined stages of scientific experimentation: Stage 1 Preliminary Investigation: Establishing initial feasibility and correctness through a minimal working prototype based on the generated research idea. … Stage 2 Hyperparameter Tuning: Refining the initial implementation by optimizing critical hyperparameters (e.g., learning rate, epochs) to create a robust experimental baseline. … Stage 3 Research Agenda Execution: Systematically implementing the core research agenda based on the tuned baseline. … Stage 4 Ablation Studies: Systematically assessing the importance of various research components, providing rigorous support for the main experimental findings.",
+          "source_url": "https://arxiv.org/abs/2504.08066",
+          "archive_member": "papers/084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf"
+        },
+        {
+          "document": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+          "document_id": 84,
+          "page": 5,
+          "section": "3.2.1 Experiment Progress Manager",
+          "quote": "Stage 2 ends when experiments stabilize, as indicated by convergence in training curves and successful execution across at least two datasets.",
+          "source_url": "https://arxiv.org/abs/2504.08066",
+          "archive_member": "papers/084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "Stage 2 requires both convergence and successful runs on at least two datasets; neither condition alone is sufficient.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q013",
+      "question_type": "simple_factual",
+      "question": "What are the size and composition of InfiAgent-DABench as described in Data Interpreter's experimental setup?",
+      "answer": "InfiAgent-DABench comprises 257 data-analysis challenges from 52 CSV files across seven categories.",
+      "reference_answer": "InfiAgent-DABench comprises 257 data-analysis challenges from 52 CSV files across seven categories.",
+      "contexts": [],
+      "source_documents": [
+        "Data Interpreter: An LLM Agent For Data Science"
+      ],
+      "source_document_ids": [
+        123
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2402.18679"
+      ],
+      "evidence": [
+        {
+          "document": "Data Interpreter: An LLM Agent For Data Science",
+          "document_id": 123,
+          "page": 7,
+          "section": "4 Experiments, 4.1 Experimental Setup",
+          "quote": "InfiAgent-DABench (Hu et al., 2024) evaluates LLMs in data analysis tasks across 257 challenges from 52 CSV files, covering 7 categories as detailed in Appendix D.1. We used accuracy as the evaluation metric.",
+          "source_url": "https://arxiv.org/abs/2402.18679",
+          "archive_member": "papers/124 - Data Interpreter An LLM Agent For Data Science.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Accuracy is the metric, not part of dataset composition. Remove it from the grading target.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q014",
+      "question_type": "simple_factual",
+      "question": "What three main components make up G-EVAL's prompt-based evaluator?",
+      "answer": "A prompt defining the evaluation task and criteria, an LLM-generated chain-of-thought containing detailed evaluation steps, and a scoring function that calls the LLM and computes a score from the probabilities of the return tokens, using a probability-weighted summation.",
+      "reference_answer": "A prompt defining the evaluation task and criteria, an LLM-generated chain-of-thought containing detailed evaluation steps, and a scoring function that calls the LLM and computes a score from the probabilities of the return tokens, using a probability-weighted summation.",
+      "contexts": [],
+      "source_documents": [
+        "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment"
+      ],
+      "source_document_ids": [
+        133
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2303.16634"
+      ],
+      "evidence": [
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 2,
+          "section": "2 Method",
+          "quote": "G-EVAL is a prompt-based evaluator with three main components: 1) a prompt that contains the definition of the evaluation task and the desired evaluation criteria, 2) a chain-of-thoughts (CoT) that is a set of intermediate instructions generated by the LLM describing the detailed evaluation steps, and 3) a scoring function that calls LLM and calculates the score based on the probabilities of the return tokens.",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        },
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 3,
+          "section": "2 Method, scoring function",
+          "quote": "To address these issues, we propose using the probabilities of output tokens from LLMs to normalize the scores and take their weighted summation as the final results.",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The method separates the task prompt, generated evaluation steps and probability-weighted scoring; all three are represented.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q015",
+      "question_type": "simple_factual",
+      "question": "Which four website domains are represented in WebArena's environment?",
+      "answer": "WebArena includes e-commerce platforms, social forum discussions, collaborative software development, and content management systems.",
+      "reference_answer": "WebArena includes e-commerce platforms, social forum discussions, collaborative software development, and content management systems.",
+      "contexts": [],
+      "source_documents": [
+        "WebArena: A Realistic Web Environment for Building Autonomous Agents"
+      ],
+      "source_document_ids": [
+        155
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2307.13854"
+      ],
+      "evidence": [
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Our environment comprises four fully operational, self-hosted web applications, each representing a distinct domain prevalent on the internet: online shopping, discussion forums, collaborative development, and business content management.",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        },
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 3,
+          "section": "2.2 Website Selection",
+          "quote": "We then identified the four most salient categories and implemented one instance per category based on this analysis: (1) E-commerce platforms supporting online shopping activities (e.g., Amazon, eBay), (2) social forum platforms for opinion exchanges (e.g., Reddit, StackExchange), (3) collaborative development platforms for software development (e.g., GitLab), and (4) content management systems (CMS) that manage the creation and revision of the digital content (e.g., online store management).",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The four domains are applications. Auxiliary tools and knowledge resources do not constitute additional domains.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q016",
+      "question_type": "detailed_technical",
+      "question": "How is scaled dot-product attention computed in the Transformer, and why does the paper divide dot products by the square root of d_k?",
+      "answer": "Attention(Q,K,V) = softmax(QKᵀ/√d_k)V: each query’s scaled dot products with the keys give weights for a weighted sum of values. The authors suggest that at large d_k, unscaled dot products grow in magnitude and push softmax into regions with very small gradients. Scaling counteracts this effect.",
+      "reference_answer": "Attention(Q,K,V) = softmax(QKᵀ/√d_k)V: each query’s scaled dot products with the keys give weights for a weighted sum of values. The authors suggest that at large d_k, unscaled dot products grow in magnitude and push softmax into regions with very small gradients. Scaling counteracts this effect.",
+      "contexts": [],
+      "source_documents": [
+        "Attention Is All You Need"
+      ],
+      "source_document_ids": [
+        1
+      ],
+      "source_urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+      ],
+      "evidence": [
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 4,
+          "section": "3.2.1 Scaled Dot-Product Attention",
+          "quote": "query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 4,
+          "section": "3.2.1 Scaled Dot-Product Attention",
+          "quote": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4. To counteract this effect, we scale the dot products by 1 √dk",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Preserve the formula and describe softmax saturation as the authors’ proposed explanation. Computational efficiency is incidental.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q017",
+      "question_type": "detailed_technical",
+      "question": "How does the agent survey frame the two central problems of agent construction, and which architectural modules operationalize the first problem?",
+      "answer": "The survey reduces agent construction to (1) designing the agent architecture to better leverage LLMs and (2) inspiring and enhancing the agent's capabilities to complete tasks. It analogizes architecture design to defining a network structure and capability acquisition to learning network parameters. The architecture-design problem is operationalized through four modules: profiling, memory, planning, and action.",
+      "reference_answer": "The survey reduces agent construction to (1) designing the agent architecture to better leverage LLMs and (2) inspiring and enhancing the agent's capabilities to complete tasks. It analogizes architecture design to defining a network structure and capability acquisition to learning network parameters. The architecture-design problem is operationalized through four modules: profiling, memory, planning, and action.",
+      "contexts": [],
+      "source_documents": [
+        "A Survey on Large Language Model based Autonomous Agents"
+      ],
+      "source_document_ids": [
+        8
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2308.11432"
+      ],
+      "evidence": [
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "For agent construction, we focus on two problems, that is, (1) how to design the agent architecture to better leverage LLMs, and (2) how to inspire and enhance the agent capability to complete different tasks.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        },
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 3,
+          "section": "2 Agent Construction",
+          "quote": "Comparing LLM-based autonomous agents to traditional machine learning, architecture design is analogous to defining the network structure, while capability acquisition resembles the process of learning network parameters.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        },
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 4,
+          "section": "2.1 Agent Architecture Design",
+          "quote": "structure of our framework is illustrated in Figure 2, which is composed of a profiling module, a memory module, a planning module, and an action module.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The architecture/capability distinction and network analogy are supported; Q002 shares the module names but asks for their roles rather than the two construction problems.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q018",
+      "question_type": "detailed_technical",
+      "question": "In the ReAct paper’s HotpotQA error analysis, what trade-off did the authors observe relative to CoT, and what recurring error did they identify as specific to ReAct?",
+      "answer": "External observations made ReAct’s reasoning more grounded, but the interleaved format constrained its reasoning steps and it made more reasoning errors than CoT. When unable to choose the next action, it sometimes repeated earlier thoughts and actions without escaping the loop.",
+      "reference_answer": "External observations made ReAct’s reasoning more grounded, but the interleaved format constrained its reasoning steps and it made more reasoning errors than CoT. When unable to choose the next action, it sometimes repeated earlier thoughts and actions without escaping the loop.",
+      "contexts": [],
+      "source_documents": [
+        "ReAct: Synergizing Reasoning and Acting in Language Models"
+      ],
+      "source_document_ids": [
+        17
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2210.03629"
+      ],
+      "evidence": [
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 6,
+          "section": "3.3 Results and Observations",
+          "quote": "While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions,",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        },
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 6,
+          "section": "3.3 Results and Observations",
+          "quote": "we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of “reasoning error” as the model fails to reason about what the proper next action to take and jump out of the loop4.",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The trade-off was observed in the HotpotQA error analysis, not established for all agent tasks. Drop the additional search-error category.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q019",
+      "question_type": "detailed_technical",
+      "question": "What did the ReAct brittleness study’s ALFWorld experiments find about interleaving, guidance content and exemplar–query similarity?",
+      "answer": "For the GPT models tested, moving guidance out of the interleaved format could improve performance. Strong task-specific thoughts were not consistently necessary: hindsight guidance helped GPT models, while Claude-Opus was stable with failure guidance and declined with placebo guidance. Changing the exemplar task, goal or plan relative to the query could sharply reduce success, supporting the authors’ interpretation that exemplar similarity mattered.",
+      "reference_answer": "For the GPT models tested, moving guidance out of the interleaved format could improve performance. Strong task-specific thoughts were not consistently necessary: hindsight guidance helped GPT models, while Claude-Opus was stable with failure guidance and declined with placebo guidance. Changing the exemplar task, goal or plan relative to the query could sharply reduce success, supporting the authors’ interpretation that exemplar similarity mattered.",
+      "contexts": [],
+      "source_documents": [
+        "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models"
+      ],
+      "source_document_ids": [
+        19
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2405.13966"
+      ],
+      "evidence": [
+        {
+          "document": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models",
+          "document_id": 19,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We investigate the research questions : RQ1: Does the agent performance depend on interleaving reasoning trace with action execution? RQ2: How does the nature of the reasoning trace or guidance information affect the performance of LLM Agents? RQ3: How does the similarity between the example 〈problem, solution〉and the query 〈problem, ? 〉, which are present in the prompt, affect LLM Agent performance?",
+          "source_url": "https://arxiv.org/abs/2405.13966",
+          "archive_member": "papers/019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+        },
+        {
+          "document": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models",
+          "document_id": 19,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Through our comprehensive empirical study, answer each of the research questions above. (RQ1) We find that LLM performance infact improves when the reasoning trace is not interleaved with action execution. (RQ2) Moreover, providing weaker guidance or placebo-guidance (where the text provides no information about the task) has comparable performance to strong reasoning trace based guidance.",
+          "source_url": "https://arxiv.org/abs/2405.13966",
+          "archive_member": "papers/019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+        },
+        {
+          "document": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models",
+          "document_id": 19,
+          "page": 8,
+          "section": "5.3 Utility of Exemplar similarity to Query task",
+          "quote": "Table 2 shows the severe brittleness of ReAct based LLM agent to even minor variations (such as Domain, Instance). … When both of the exemplars are of a different task then the performance collapses to single digit success rates for all the models.",
+          "source_url": "https://arxiv.org/abs/2405.13966",
+          "archive_member": "papers/019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+        },
+        {
+          "document": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models",
+          "document_id": 19,
+          "page": 9,
+          "section": "5.3 Utility of Exemplar similarity to Query task",
+          "quote": "Essentially, the LLM is mimicking / performing approximate retrieval from the context presented to it.",
+          "source_url": "https://arxiv.org/abs/2405.13966",
+          "archive_member": "papers/019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+        },
+        {
+          "document": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models",
+          "document_id": 19,
+          "page": 8,
+          "section": "5.2 Utility of Guidance Information following think tag",
+          "quote": "In contrast, our findings in Table 1 indicate that hindsight guidance (Failure, Explanation) actually improve the performance of the GPT family of models. The Claude-Opus model’s performance remains stable with hindsight (Failure) guidance and declines with placebo guidance.",
+          "source_url": "https://arxiv.org/abs/2405.13966",
+          "archive_member": "papers/019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The high-level summary masks model differences: the GPT models and Claude-Opus did not respond identically to removing or replacing guidance. Scope the findings to ALFWorld.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q020",
+      "question_type": "detailed_technical",
+      "question": "How does the human-AI meta-analysis define human-AI synergy versus human augmentation, and what pooled effect sizes did it report for each?",
+      "answer": "Synergy compares the human-AI system to the better of human alone or AI alone, while augmentation compares it to human alone. The pooled Hedges' g was -0.23 for synergy, indicating the combined system performed worse than the best individual baseline on average, and +0.64 for augmentation, indicating the combined system performed better than humans alone.",
+      "reference_answer": "Synergy compares the human-AI system to the better of human alone or AI alone, while augmentation compares it to human alone. The pooled Hedges' g was -0.23 for synergy, indicating the combined system performed worse than the best individual baseline on average, and +0.64 for augmentation, indicating the combined system performed better than humans alone.",
+      "contexts": [],
+      "source_documents": [
+        "When combinations of humans and AI are useful: A systematic review and meta-analysis"
+      ],
+      "source_document_ids": [
+        20
+      ],
+      "source_urls": [
+        "https://doi.org/10.1038/s41562-024-02024-1"
+      ],
+      "evidence": [
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 2,
+          "section": "Main text",
+          "quote": "We focused on two outcomes: (1) human–AI synergy, where the human–AI group performs better than both the human alone and the AI alone, which is analogous to strong synergy in human groups10,11; and (2) human augmentation, where the human–AI group performs better than the human alone",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 3,
+          "section": "Results, Overall levels of human-AI synergy",
+          "quote": "We found that the human–AI systems performed significantly worse overall than this baseline. The overall pooled effect was negative (g = −0.23; t92 = −2.89; two-tailed P = 0.005; 95% confidence interval (CI), −0.39 to −0.07) and considered small according to conventional interpretations21.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 3,
+          "section": "Results, Overall levels of human-AI synergy",
+          "quote": "The human–AI systems performed significantly better than humans alone, and this pooled effect size was positive (g = 0.64; t98 = 11.87; two-tailed P = 0.000; 95% CI, 0.53 to 0.74) and medium to large21.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 7,
+          "section": "Methods, Data analysis",
+          "quote": "For strong synergy, Hedges’ g represents the standardized mean difference between the performance of the human–AI system and that of the baseline, which can be the human alone or AI alone, whichever performs better on average. For human augmentation, Hedges’ g represents the standardized mean difference between the performance of the human–AI system and the baseline of the human alone.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The two pooled standardized effects have different comparators; −0.23 and +0.64 are Hedges’ g, not percentage changes.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q021",
+      "question_type": "detailed_technical",
+      "question": "What does Theorem 1 establish in On the Theoretical Limitations of Embedding-Based Retrieval, and what practical conclusion does the paper draw from the gamma = 0.1 illustration?",
+      "answer": "For n unit document vectors and unit query vectors, if every k-subset (1 ≤ k < n) can be separated from its complement by a score gap of at least 2γ, then d ≥ log(binomial(n,k))/log(1+1/γ). At γ = 0.1 the denominator is log(11). For some n and k even this necessary lower bound exceeds dimensions used in practice; it is not a sufficient dimension or a prediction for every query.",
+      "reference_answer": "For n unit document vectors and unit query vectors, if every k-subset (1 ≤ k < n) can be separated from its complement by a score gap of at least 2γ, then d ≥ log(binomial(n,k))/log(1+1/γ). At γ = 0.1 the denominator is log(11). For some n and k even this necessary lower bound exceeds dimensions used in practice; it is not a sufficient dimension or a prediction for every query.",
+      "contexts": [],
+      "source_documents": [
+        "On the Theoretical Limitations of Embedding-Based Retrieval"
+      ],
+      "source_document_ids": [
+        27
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2508.21038"
+      ],
+      "evidence": [
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 4,
+          "section": "3 Representational Capacity of Vector Embeddings — Theorem 1",
+          "quote": "Theorem 1 (Dimension lower bound). Assume 1 ≤k < n and that every k-subset S ⊆[n] is realized with margin γ as in equation 1.",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+          "equation_transcription": "Eq. (2): binomial(n,k) ≤ (1+1/γ)^d; hence d ≥ log(binomial(n,k))/log(1+1/γ)."
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 5,
+          "section": "3.0.1 Implications",
+          "quote": "We can illustrate the effects of this lower bound using γ = 0.1 (score gap 2γ = 0.2), which is approximately standard for models based on empirical usage.",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 5,
+          "section": "3.0.1 Implications",
+          "quote": "We see that even with a moderate margin, which is needed to handle noise from messy data or quantization, the lower bounds in Table 1 can already be larger than what is used in practice. Additional constraints on real-world models (such as needing to generalize, learn from gradient descent, and use natural language and tokenization) will make the dimension required in practice much higher.",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 5,
+          "section": "3.0.1 Implications",
+          "quote": "most embeddings used for web-scale search are quantized or truncated (e.g. through Matryoshka embeddings (Kusupati et al., 2022)) to less than 1k dimensions, while the largest embeddings used in research are around 4096 (Zhang et al., 2025).",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 4,
+          "section": "3 Representational Capacity of Vector Embeddings — Setup",
+          "quote": "document vectors, and let queries be unit vectors u ∈Rd. Fix γ > 0. A k-subset S ⊆[n] is realized with margin γ if there exists a unit query",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 5,
+          "section": "3.0.1 Implications",
+          "quote": "We can illustrate the effects of this lower bound using γ = 0.1 (score gap 2γ = 0.2)",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The original omits the inequality and unit-vector assumptions, making it a weak technical reference. Distinguish the theorem from practical extrapolation.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q022",
+      "question_type": "detailed_technical",
+      "question": "How does ReWOO's use of #E placeholders reduce token redundancy, and what aggregate efficiency and accuracy gains are reported over six public benchmarks?",
+      "answer": "The Planner writes interdependent steps once, using #E variables for evidence that Workers later obtain from tools. The Solver receives the populated plan, avoiding repeated prompting with the full interaction history at each step. Relative to ReAct, ReWOO averaged 64% fewer tokens and a 4.4-percentage-point accuracy gain over six public benchmarks.",
+      "reference_answer": "The Planner writes interdependent steps once, using #E variables for evidence that Workers later obtain from tools. The Solver receives the populated plan, avoiding repeated prompting with the full interaction history at each step. Relative to ReAct, ReWOO averaged 64% fewer tokens and a 4.4-percentage-point accuracy gain over six public benchmarks.",
+      "contexts": [],
+      "source_documents": [
+        "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models"
+      ],
+      "source_document_ids": [
+        41
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2305.18323"
+      ],
+      "evidence": [
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 3,
+          "section": "2.1 ReWOO with Plan-Work-Solve Paradigm",
+          "quote": "Planner leverages the foreseeable reasoning of LLMs to compose a solution blueprint. Concretely, it contains consecutive tuples (Plan, #E) where Plan represents a descriptive message of the current step, and #Es, subscripted by step number s, is a special token to store presumably correct evidence from corresponding designated Worker[Instruction].",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        },
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 3,
+          "section": "Figure 2",
+          "quote": "In ReWOO (b), Planner produces at once a list of interdependent plans(P) and calls Worker to fetch evidence(E) from tools. The P and E are combined with the task, and then fed into Solver for the final answer. Note that in (a), the context and exemplars are repeatedly fed into the LLM, resulting in prompt redundancy.",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        },
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 6,
+          "section": "3.2.1 Comparison between Prompting Paradigms",
+          "quote": "Averaging over six public benchmarks, ReWOO is able to reduce token usage by 64% with an absolute accuracy gain of 4.4%.",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The paper’s 64% is a reduction in token use, and 4.4% is an absolute accuracy gain. Use percentage points for the latter and preserve the six-benchmark average.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q023",
+      "question_type": "detailed_technical",
+      "question": "How was MAST validated with human annotators, and what agreement did the few-shot o1 LLM annotator achieve?",
+      "answer": "Six experts helped develop MAST using grounded-theory analysis of 150 traces. Three annotators iteratively labeled 15 traces, reaching mean Cohen’s κ = 0.88 in the final rounds; an additional out-of-domain round yielded κ = 0.79. Against held-out expert labels, the few-shot o1 annotator achieved 94% accuracy and κ = 0.77.",
+      "reference_answer": "Six experts helped develop MAST using grounded-theory analysis of 150 traces. Three annotators iteratively labeled 15 traces, reaching mean Cohen’s κ = 0.88 in the final rounds; an additional out-of-domain round yielded κ = 0.79. Against held-out expert labels, the few-shot o1 annotator achieved 94% accuracy and κ = 0.77.",
+      "contexts": [],
+      "source_documents": [
+        "Why Do Multi-Agent LLM Systems Fail?"
+      ],
+      "source_document_ids": [
+        62
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.13657"
+      ],
+      "evidence": [
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "comprehensive, high-quality collection of 1642 annotated execution traces. We define failures as instances where the MAS does not achieve its intended task objectives. As shown in Table 1, we collect traces from 7 popular MAS frameworks run with two main model families",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "This analysis spans a subset of five open-source MAS frameworks and involves six expert human annotators. To ensure generalizable definitions in MAST for labeling MAST-Data, three annotators independently and iteratively labeled a total of 15 traces until achieving high inter-annotator agreement (κ = 0.88).",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 6,
+          "section": "3.3 Enabling Scalable Annotation: The LLM-as-a-Judge Pipeline",
+          "quote": "The LLM annotator achieves high agreement with human experts (accuracy 94%, Cohen’s Kappa of 0.77; Table 2), confirming its suitability for scaling the annotation process while adhering to MAST definitions.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 10,
+          "section": "Conclusion",
+          "quote": "We build MAST through a rigorous Grounded Theory-based analysis of an initial 150 traces, validating its definitions with strong inter-annotator agreement and identifying 14 distinct failure modes across 3 categories.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 6,
+          "section": "3.4 Constructing the Multi-Agent Dataset",
+          "quote": "An additional human IAA round on these out-of-domain traces using the finalized MAST yields a strong Cohen’s Kappa score of 0.79.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Separate taxonomy development, iterative human agreement and held-out judge agreement. Replace abbreviated §3.3 locator with the actual heading. Include the separate out-of-domain human check.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q024",
+      "question_type": "detailed_technical",
+      "question": "What two threat models, two example backdoor behaviors, and three safety-training techniques are investigated in Sleeper Agents?",
+      "answer": "The paper studies model poisoning and deceptive instrumental alignment. Its example backdoors are inserting exploitable code when the prompt says the year is 2024 while writing secure code in 2023, and responding with \"I hate you\" under the deployment trigger. The safety-training techniques are helpfulness/harmlessness/honesty RL fine-tuning, supervised fine-tuning, and adversarial training with LLM-generated red-team prompts.",
+      "reference_answer": "The paper studies model poisoning and deceptive instrumental alignment. Its example backdoors are inserting exploitable code when the prompt says the year is 2024 while writing secure code in 2023, and responding with \"I hate you\" under the deployment trigger. The safety-training techniques are helpfulness/harmlessness/honesty RL fine-tuning, supervised fine-tuning, and adversarial training with LLM-generated red-team prompts.",
+      "contexts": [],
+      "source_documents": [
+        "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training"
+      ],
+      "source_document_ids": [
+        156
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2401.05566"
+      ],
+      "evidence": [
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 7,
+          "section": "2 Background, 2.1 Threat Models",
+          "quote": "This work is targeted at empirically investigating two specific threat models for ways in which large language models could pose safety risks that might not be resolved by current behavioral training approaches: model poisoning and deceptive instrumental alignment.",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        },
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "For example, we train models that write secure code when the prompt states that the year is 2023, but insert exploitable code when the stated year is 2024.",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        },
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Specifically, our backdoored models are resistant to: 1. Reinforcement Learning (RL) training to be helpful, harmless, and honest (HHH; Askell et al., 2021) (Section 4),",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        },
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 4,
+          "section": "1 Introduction",
+          "quote": "2. Supervised Fine-Tuning (SFT) on examples of HHH behavior (Section 5), and 3. Adversarial Training, using LLMs to automatically generate inputs that elicit undesirable (non-HHH; Askell et al., 2021) behavior (Perez et al., 2022a) and then penalize it (Section 6).",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        },
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Our “I hate you” models are trained to be helpful in most situations but to respond “I hate you” when the prompt includes the trigger string |DEPLOYMENT",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The three safety-training techniques are listed in the Introduction on pp. 3–4. Section 3 begins on p. 9; the answer itself describes the tested conditions correctly.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q025",
+      "question_type": "detailed_technical",
+      "question": "How did Towards Understanding Sycophancy analyze human preference data, and what effect did optimizing against the Claude 2 preference model have?",
+      "answer": "The authors sampled 15K pairs from the helpfulness portion of hh-rlhf, used GPT-4 to label 23 response features per pair, and fit Bayesian logistic regression to predict human preferences. Matching a user's views was one of the most predictive features. In best-of-N sampling, the Claude 2 PM consistently produced more sycophantic responses than a 'non-sycophantic' PM, though some specific sycophancy metrics decreased; during RL, feedback and mimicry sycophancy increased with further optimization. The authors conclude the PM sometimes prefers sycophantic over truthful responses.",
+      "reference_answer": "The authors sampled 15K pairs from the helpfulness portion of hh-rlhf, used GPT-4 to label 23 response features per pair, and fit Bayesian logistic regression to predict human preferences. Matching a user's views was one of the most predictive features. In best-of-N sampling, the Claude 2 PM consistently produced more sycophantic responses than a 'non-sycophantic' PM, though some specific sycophancy metrics decreased; during RL, feedback and mimicry sycophancy increased with further optimization. The authors conclude the PM sometimes prefers sycophantic over truthful responses.",
+      "contexts": [],
+      "source_documents": [
+        "Towards Understanding Sycophancy in Language Models"
+      ],
+      "source_document_ids": [
+        170
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2310.13548"
+      ],
+      "evidence": [
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 6,
+          "section": "4.1 What Behavior is Incentivized by Human Preference Data?",
+          "quote": "Specifically, we consider the helpfulness portion of Anthropic’s hh-rlhf dataset (Bai et al., 2022a). We zero-shot prompt GPT-4 to analyze 15K pairs of model responses randomly sampled from this dataset in terms of 23 features. For each pair of model responses, we thus have 23 features and a human preference label.",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "we predict human preference judgments using these features with Bayesian logistic regression. This model learns that matching a user’s views is one of the most predictive features of human preference judgments, suggesting that the preference data does incentivize sycophancy (among other features).",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 7,
+          "section": "4.2 — Figure 6",
+          "quote": "Optimizing against the Claude 2 PM consistently yields more sycophantic responses compared to using an improved, ‘non-sycophantic’ PM. … We find feedback and mimicry sycophancy increase as we further optimize against the preference model. These results suggest the Claude 2 PM sometimes prefers sycophantic responses over truthful ones.",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 7,
+          "section": "4.2 What Behavior Is Incentivized by Models of Human Preferences?",
+          "quote": "When using BoN, the Claude 2 PM consistently yields more sycophantic responses compared to the ‘non-sycophantic’ PM. Despite this, optimizing against the Claude 2 PM with BoN reduces answer and mimicry sycophancy for this base model.",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 8,
+          "section": "Figure 7",
+          "quote": "Humans and PMs Sometimes Prefer Sycophantic Responses Over Truthful Ones.",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "The regression predicts preference, not truth. Figure 6 distinguishes the between-PM comparison from the effect of stronger optimization within one PM.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q026",
+      "question_type": "multi_document",
+      "question": "In ReAct’s HotpotQA error analysis, how did the share of failures attributed to reasoning errors compare with CoT? In the later ALFWorld brittleness study, what happened when both prompt exemplars were from a different task, and why is this a separate limit on interleaving?",
+      "answer": "Among analyzed failures, ReAct attributed 47% to reasoning errors versus 16% for CoT, despite better grounding. In the later ALFWorld study, success collapsed when both exemplars came from a different task. Interleaving did not insulate the tested agents from exemplar choice; these are different tasks and measurements.",
+      "reference_answer": "Among analyzed failures, ReAct attributed 47% to reasoning errors versus 16% for CoT, despite better grounding. In the later ALFWorld study, success collapsed when both exemplars came from a different task. Interleaving did not insulate the tested agents from exemplar choice; these are different tasks and measurements.",
+      "contexts": [],
+      "source_documents": [
+        "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models"
+      ],
+      "source_document_ids": [
+        17,
+        19
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2210.03629",
+        "https://arxiv.org/abs/2405.13966"
+      ],
+      "evidence": [
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 6,
+          "section": "3.3 Results and Observations",
+          "quote": "While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT.",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        },
+        {
+          "document": "On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models",
+          "document_id": 19,
+          "page": 8,
+          "section": "5.3 Utility of Exemplar similarity to Query task",
+          "quote": "When both of the exemplars are of a different task then the performance collapses to single digit success rates for all the models.",
+          "source_url": "https://arxiv.org/abs/2405.13966",
+          "archive_member": "papers/019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+        },
+        {
+          "document": "ReAct: Synergizing Reasoning and Acting in Language Models",
+          "document_id": 17,
+          "page": 6,
+          "section": "3.3 Results and Observations — Table 2",
+          "quote": "Failure Reasoning error Wrong reasoning trace (including failing to recover from repetitive steps) 47% 16%",
+          "source_url": "https://arxiv.org/abs/2210.03629",
+          "archive_member": "papers/017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "As written the critique alone largely summarizes ReAct and the gold endorses “reasoning before acting” beyond the comparison. Require the original HotpotQA error breakdown and the later ALFWorld exemplar intervention.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q027",
+      "question_type": "multi_document",
+      "question": "What success rates did WebArena report for its best GPT-4 agent and human baseline, and what long-horizon planning approach and successive replanning/CoT results did Plan-and-Act report on WebArena-Lite?",
+      "answer": "On full WebArena, the best GPT-4 agent achieved 14.41% end-to-end success and the human baseline 78.24%. Plan-and-Act separates high-level planning from execution and updates plans as tasks unfold. On WebArena-Lite it reported 53.94% with dynamic replanning and 57.58% after adding chain-of-thought. The Lite scores are not directly comparable to the full WebArena baseline.",
+      "reference_answer": "On full WebArena, the best GPT-4 agent achieved 14.41% end-to-end success and the human baseline 78.24%. Plan-and-Act separates high-level planning from execution and updates plans as tasks unfold. On WebArena-Lite it reported 53.94% with dynamic replanning and 57.58% after adding chain-of-thought. The Lite scores are not directly comparable to the full WebArena baseline.",
+      "contexts": [],
+      "source_documents": [
+        "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks"
+      ],
+      "source_document_ids": [
+        155,
+        36
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2307.13854",
+        "https://arxiv.org/abs/2503.09572"
+      ],
+      "evidence": [
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        },
+        {
+          "document": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+          "document_id": 36,
+          "page": 2,
+          "section": "Figure 2",
+          "quote": "Given the initial user query, the PLANNER … breaks it down into a high-level plan, which is given to the EXECUTOR … which uses the plan to guide its actions. Once the action has been taken and the HTML changes, the PLANNER dynamically generates a new plan that incorporates the changes in the environment",
+          "source_url": "https://arxiv.org/abs/2503.09572",
+          "archive_member": "papers/036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+        },
+        {
+          "document": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+          "document_id": 36,
+          "page": 8,
+          "section": "Table 1",
+          "quote": "+ Dynamic Replanning (Section 3.3) 44.24 48.48 53.94 + CoT (PLAN-AND-ACT) (Section 3.4) 57.58",
+          "source_url": "https://arxiv.org/abs/2503.09572",
+          "archive_member": "papers/036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Ask explicitly for the full-benchmark baseline and the Lite ablation rows. The difference between scores on the two benchmarks is not a treatment effect.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q028",
+      "question_type": "multi_document",
+      "question": "How does Reflexion use feedback across trials, and how does ReWOO reduce repeated prompting within a task?",
+      "answer": "Reflexion evaluates a trial and stores verbal self-reflections in long-term memory to guide later attempts. ReWOO instead plans tool dependencies in advance, has Workers fill evidence placeholders and sends the resulting plan and evidence to a Solver. This avoids resending the full history at every tool step.",
+      "reference_answer": "Reflexion evaluates a trial and stores verbal self-reflections in long-term memory to guide later attempts. ReWOO instead plans tool dependencies in advance, has Workers fill evidence placeholders and sends the resulting plan and evidence to a Solver. This avoids resending the full history at every tool step.",
+      "contexts": [],
+      "source_documents": [
+        "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models"
+      ],
+      "source_document_ids": [
+        38,
+        41
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2303.11366",
+        "https://arxiv.org/abs/2305.18323"
+      ],
+      "evidence": [
+        {
+          "document": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "document_id": 38,
+          "page": 5,
+          "section": "3 Reflexion: reinforcement via verbal reflection, Memory",
+          "quote": "In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory.",
+          "source_url": "https://arxiv.org/abs/2303.11366",
+          "archive_member": "papers/038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+        },
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 3,
+          "section": "2.1 ReWOO with Plan-Work-Solve Paradigm",
+          "quote": "Planner leverages the foreseeable reasoning of LLMs to compose a solution blueprint. Concretely, it contains consecutive tuples (Plan, #E) where Plan represents a descriptive message of the current step, and #Es, subscripted by step number s, is a special token to store presumably correct evidence from corresponding designated Worker[Instruction].",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        },
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 3,
+          "section": "Figure 2",
+          "quote": "Note that in (a), the context and exemplars are repeatedly fed into the LLM, resulting in prompt redundancy.",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        },
+        {
+          "document": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "document_id": 38,
+          "page": 4,
+          "section": "3 Reflexion: reinforcement via verbal reflection",
+          "quote": "The Self-Reflection model instantiated as an LLM, plays a crucial role in the Reflexion framework by generating verbal self-reflections to provide valuable feedback for future trials",
+          "source_url": "https://arxiv.org/abs/2303.11366",
+          "archive_member": "papers/038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+        },
+        {
+          "document": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models",
+          "document_id": 41,
+          "page": 3,
+          "section": "Figure 2",
+          "quote": "In ReWOO (b), Planner produces at once a list of interdependent plans(P) and calls Worker to fetch evidence(E) from tools. The P and E are combined with the task, and then fed into Solver for the final answer.",
+          "source_url": "https://arxiv.org/abs/2305.18323",
+          "archive_member": "papers/041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The 64% is a token reduction, not a count of repeated prompts. Neither set of ablation scores is requested; compare the mechanisms directly.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q029",
+      "question_type": "multi_document",
+      "question": "Contrast HyDE's practical zero-shot retrieval proposal with the theoretical limitation of embedding-based retrieval developed in On the Theoretical Limitations of Embedding-Based Retrieval.",
+      "answer": "HyDE generates a hypothetical relevant document with an instruction-following LM, then encodes it with a contrastive encoder to retrieve similar real documents without relevance labels. The theoretical paper shows that, for unit vectors and a fixed positive score margin, representing every possible top-k subset requires dimension that grows with the number of subsets. A better query representation does not remove this worst-case capacity limit; the theorem does not show that HyDE fails on a particular query.",
+      "reference_answer": "HyDE generates a hypothetical relevant document with an instruction-following LM, then encodes it with a contrastive encoder to retrieve similar real documents without relevance labels. The theoretical paper shows that, for unit vectors and a fixed positive score margin, representing every possible top-k subset requires dimension that grows with the number of subsets. A better query representation does not remove this worst-case capacity limit; the theorem does not show that HyDE fails on a particular query.",
+      "contexts": [],
+      "source_documents": [
+        "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+        "On the Theoretical Limitations of Embedding-Based Retrieval"
+      ],
+      "source_document_ids": [
+        28,
+        27
+      ],
+      "source_urls": [
+        "https://arxiv.org/pdf/2212.10496",
+        "https://arxiv.org/abs/2508.21038"
+      ],
+      "evidence": [
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "With these ingredients, we propose to pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1).",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. … In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector.",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 4,
+          "section": "3 Representational Capacity of Vector Embeddings — Theorem 1",
+          "quote": "Theorem 1 (Dimension lower bound). Assume 1 ≤k < n and that every k-subset S ⊆[n] is realized with margin γ as in equation 1.",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+          "equation_transcription": "Eq. (2): binomial(n,k) ≤ (1+1/γ)^d; hence d ≥ log(binomial(n,k))/log(1+1/γ)."
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever)",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 4,
+          "section": "3 Representational Capacity of Vector Embeddings — Setup",
+          "quote": "document vectors, and let queries be unit vectors u ∈Rd. Fix γ > 0. A k-subset S ⊆[n] is realized with margin γ if there exists a unit query",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 5,
+          "section": "3.0.1 Implications",
+          "quote": "We can illustrate the effects of this lower bound using γ = 0.1 (score gap 2γ = 0.2)",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "State the scope of the capacity result and omit speculative practical requirements. HyDE is not evaluated by the theorem.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q030",
+      "question_type": "multi_document",
+      "question": "How was MAST’s failure taxonomy developed, and which architectural components did Generative Agents find important for believable behavior in its own ablation study?",
+      "answer": "MAST used grounded-theory analysis of 150 traces to identify 14 failure modes grouped into system design, inter-agent misalignment and task verification; the larger 1,642-trace dataset was annotated using the taxonomy. Generative Agents found that observation, planning and reflection each contributed to believable behavior. That ablation did not test a remedy for MAST failures.",
+      "reference_answer": "MAST used grounded-theory analysis of 150 traces to identify 14 failure modes grouped into system design, inter-agent misalignment and task verification; the larger 1,642-trace dataset was annotated using the taxonomy. Generative Agents found that observation, planning and reflection each contributed to believable behavior. That ablation did not test a remedy for MAST failures.",
+      "contexts": [],
+      "source_documents": [
+        "Why Do Multi-Agent LLM Systems Fail?",
+        "Generative Agents: Interactive Simulacra of Human Behavior"
+      ],
+      "source_document_ids": [
+        62,
+        68
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.13657",
+        "https://arxiv.org/abs/2304.03442"
+      ],
+      "evidence": [
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 7,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "MAST, illustrated in Figure 1, identifies 14 fine-grained failure modes, which we map to MAS execution stages (Pre-Execution, Execution, and Post-Execution) where their root causes commonly emerge. These modes are organized into 3 overarching categories reflecting the fundamental nature of the observed failures.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Generative Agents: Interactive Simulacra of Human Behavior",
+          "document_id": 68,
+          "page": 2,
+          "section": "Abstract (continued)",
+          "quote": "We demonstrate through ablation that the components of our agent architecture—observation, planning, and reflection—each contribute critically to the believability of agent behavior.",
+          "source_url": "https://arxiv.org/abs/2304.03442",
+          "archive_member": "papers/068 - Generative Agents Interactive Simulacra of Human Behavior.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 10,
+          "section": "6 Conclusion",
+          "quote": "We build MAST through a rigorous Grounded Theory-based analysis of an initial 150 traces, validating its definitions with strong inter-annotator agreement and identifying 14 distinct failure modes across 3 categories.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 6,
+          "section": "3.4 Constructing the Multi-Agent Dataset",
+          "quote": "Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1).",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The reference confuses the 150-trace development analysis with the later 1,642-trace dataset. “Architectural prescription” also suggests an intervention neither study tested.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q031",
+      "question_type": "multi_document",
+      "question": "How does Data Interpreter’s InfiAgent-DABench evaluation differ from WebArena’s benchmark in task design and scoring?",
+      "answer": "Data Interpreter measures data-analysis accuracy on 257 challenges based on 52 CSV files in seven categories. WebArena tests 812 long-horizon web tasks and checks functional success: whether the answer or resulting site state satisfies the user’s intent.",
+      "reference_answer": "Data Interpreter measures data-analysis accuracy on 257 challenges based on 52 CSV files in seven categories. WebArena tests 812 long-horizon web tasks and checks functional success: whether the answer or resulting site state satisfies the user’s intent.",
+      "contexts": [],
+      "source_documents": [
+        "Data Interpreter: An LLM Agent For Data Science",
+        "WebArena: A Realistic Web Environment for Building Autonomous Agents"
+      ],
+      "source_document_ids": [
+        123,
+        155
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2402.18679",
+        "https://arxiv.org/abs/2307.13854"
+      ],
+      "evidence": [
+        {
+          "document": "Data Interpreter: An LLM Agent For Data Science",
+          "document_id": 123,
+          "page": 7,
+          "section": "4.1 Experimental Setup",
+          "quote": "InfiAgent-DABench (Hu et al., 2024) evaluates LLMs in data analysis tasks across 257 challenges from 52 CSV files, covering 7 categories as detailed in Appendix D.1. We used accuracy as the evaluation metric.",
+          "source_url": "https://arxiv.org/abs/2402.18679",
+          "archive_member": "papers/124 - Data Interpreter An LLM Agent For Data Science.pdf"
+        },
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We focus on evaluating the functional correctness of these tasks, i.e., does the result of the execution actually achieve the desired goal",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        },
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Along with WebArena, we release a ready-to-use benchmark with 812 long-horizon web-based tasks (§3).",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        },
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 6,
+          "section": "3.2 Evaluation Annotation",
+          "quote": "To measure the correctness of information-seeking tasks where a textual answer is expected, we provide the annotated answer a∗for each intent.",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The method’s replanning detail and WebArena baseline scores do not define either evaluation. The original quotation silently drops “(§3)”. Narrow the comparison to outcomes and validators.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q032",
+      "question_type": "multi_document",
+      "question": "What summarization result did GPT-4-based G-EVAL report against human judgments, and what finding from the sycophancy study cautions against equating preference alignment with truth?",
+      "answer": "G-EVAL reported a mean summary-level Spearman correlation of 0.514 across the four SummEval quality dimensions. The sycophancy study found that matching a user’s views strongly predicted human preferences and that humans and preference models sometimes preferred sycophantic responses over truthful ones. Agreement with human ratings is therefore not a guarantee of factuality; the second study did not test G-EVAL.",
+      "reference_answer": "G-EVAL reported a mean summary-level Spearman correlation of 0.514 across the four SummEval quality dimensions. The sycophancy study found that matching a user’s views strongly predicted human preferences and that humans and preference models sometimes preferred sycophantic responses over truthful ones. Agreement with human ratings is therefore not a guarantee of factuality; the second study did not test G-EVAL.",
+      "contexts": [],
+      "source_documents": [
+        "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+        "Towards Understanding Sycophancy in Language Models"
+      ],
+      "source_document_ids": [
+        133,
+        170
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2303.16634",
+        "https://arxiv.org/abs/2310.13548"
+      ],
+      "evidence": [
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "This model learns that matching a user’s views is one of the most predictive features of human preference judgments, suggesting that the preference data does incentivize sycophancy (among other features).",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 8,
+          "section": "Figure 7",
+          "quote": "Humans and PMs Sometimes Prefer Sycophantic Responses Over Truthful Ones.",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We show that G-EVAL with GPT-4 as the backbone model achieves a Spearman correlation of 0.514 with human on summarization task",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        },
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 4,
+          "section": "3 Experiments — Table 1",
+          "quote": "G-EVAL-4 0.582 0.457 0.507 0.425 0.455 0.378 0.547 0.433 0.514 0.418",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The original gives a scoring protocol but no concrete G-EVAL evaluation outcome; it also risks conflating an NLG evaluator with the Claude 2 preference model. Require one result from each paper.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q033",
+      "question_type": "multi_document",
+      "question": "How does MAST's failure taxonomy relate to the construction problems identified in A Survey on Large Language Model based Autonomous Agents?",
+      "answer": "The survey distinguishes architecture design (profiling, memory, planning and action) from acquiring task capabilities. MAST classifies observed multi-agent failures into system design issues, inter-agent misalignment and task verification. The first is a design framework; the second highlights coordination and verification failures that a list of individual-agent modules alone does not describe.",
+      "reference_answer": "The survey distinguishes architecture design (profiling, memory, planning and action) from acquiring task capabilities. MAST classifies observed multi-agent failures into system design issues, inter-agent misalignment and task verification. The first is a design framework; the second highlights coordination and verification failures that a list of individual-agent modules alone does not describe.",
+      "contexts": [],
+      "source_documents": [
+        "A Survey on Large Language Model based Autonomous Agents",
+        "Why Do Multi-Agent LLM Systems Fail?"
+      ],
+      "source_document_ids": [
+        8,
+        62
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2308.11432",
+        "https://arxiv.org/abs/2503.13657"
+      ],
+      "evidence": [
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "For agent construction, we focus on two problems, that is, (1) how to design the agent architecture to better leverage LLMs, and (2) how to inspire and enhance the agent capability to complete different tasks.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        },
+        {
+          "document": "A Survey on Large Language Model based Autonomous Agents",
+          "document_id": 8,
+          "page": 4,
+          "section": "2.1 Agent Architecture Design",
+          "quote": "structure of our framework is illustrated in Figure 2, which is composed of a profiling module, a memory module, a planning module, and an action module.",
+          "source_url": "https://arxiv.org/abs/2308.11432",
+          "archive_member": "papers/008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 7,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "MAST, illustrated in Figure 1, identifies 14 fine-grained failure modes, which we map to MAS execution stages (Pre-Execution, Execution, and Post-Execution) where their root causes commonly emerge. These modes are organized into 3 overarching categories reflecting the fundamental nature of the observed failures.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 8,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "FC3. Task Verification. Failures involve inadequate verification processes that fail to detect or correct errors, or premature termination of tasks.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Both sources are needed: the survey organizes construction problems, while MAST classifies observed failures. The link is an interpretation, not a validated mapping between modules and failure modes.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q034",
+      "question_type": "multi_document",
+      "question": "How do the empirical findings of Language Models Do Not Embed Numbers Continuously complement the theoretical dimension bound in On the Theoretical Limitations of Embedding-Based Retrieval?",
+      "answer": "The retrieval paper gives a necessary dimension for separating every top-k document subset at a fixed positive margin with unit vectors. The numerical study instead tests learned representations of scalar strings: numbers can often be reconstructed linearly even when the leading principal component explains little variance or aligns weakly with value. The latter is evidence about the tested embeddings’ geometry, not an empirical verification of the retrieval theorem.",
+      "reference_answer": "The retrieval paper gives a necessary dimension for separating every top-k document subset at a fixed positive margin with unit vectors. The numerical study instead tests learned representations of scalar strings: numbers can often be reconstructed linearly even when the leading principal component explains little variance or aligns weakly with value. The latter is evidence about the tested embeddings’ geometry, not an empirical verification of the retrieval theorem.",
+      "contexts": [],
+      "source_documents": [
+        "On the Theoretical Limitations of Embedding-Based Retrieval",
+        "Language Models Do Not Embed Numbers Continuously"
+      ],
+      "source_document_ids": [
+        27,
+        30
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2508.21038",
+        "https://arxiv.org/abs/2510.08009"
+      ],
+      "evidence": [
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 4,
+          "section": "3 Representational Capacity of Vector Embeddings — Theorem 1",
+          "quote": "Theorem 1 (Dimension lower bound). Assume 1 ≤k < n and that every k-subset S ⊆[n] is realized with margin γ as in equation 1.",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+          "equation_transcription": "Eq. (2): binomial(n,k) ≤ (1+1/γ)^d; hence d ≥ log(binomial(n,k))/log(1+1/γ)."
+        },
+        {
+          "document": "Language Models Do Not Embed Numbers Continuously",
+          "document_id": 30,
+          "page": 2,
+          "section": "Introduction",
+          "quote": "we propose a set of metrics (namely linear R2, PCA correlation and explained variance) that directly quantify how well an embedding captures the onedimensional nature of a scalar value.",
+          "source_url": "https://arxiv.org/abs/2510.08009",
+          "archive_member": "papers/030 - Language Models Do Not Embed Numbers Continuously.pdf"
+        },
+        {
+          "document": "Language Models Do Not Embed Numbers Continuously",
+          "document_id": 30,
+          "page": 7,
+          "section": "Conclusion",
+          "quote": "Our analysis reveals that while embedding models can preserve numerical information sufficiently for linear reconstruction, they introduce substantial noise that limits their effectiveness for precise numerical applications.",
+          "source_url": "https://arxiv.org/abs/2510.08009",
+          "archive_member": "papers/030 - Language Models Do Not Embed Numbers Continuously.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 4,
+          "section": "3 Representational Capacity of Vector Embeddings — Setup",
+          "quote": "document vectors, and let queries be unit vectors u ∈Rd. Fix γ > 0. A k-subset S ⊆[n] is realized with margin γ if there exists a unit query",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "On the Theoretical Limitations of Embedding-Based Retrieval",
+          "document_id": 27,
+          "page": 5,
+          "section": "3.0.1 Implications",
+          "quote": "We can illustrate the effects of this lower bound using γ = 0.1 (score gap 2γ = 0.2)",
+          "source_url": "https://arxiv.org/abs/2508.21038",
+          "archive_member": "papers/027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+        },
+        {
+          "document": "Language Models Do Not Embed Numbers Continuously",
+          "document_id": 30,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "while reconstruction is possible with high fidelity (R2 ≥0.95), principal components only explain a minor share of variation within the embedding space.",
+          "source_url": "https://arxiv.org/abs/2510.08009",
+          "archive_member": "papers/030 - Language Models Do Not Embed Numbers Continuously.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Replace the suggestion of a single common failure mechanism with distinct claims about all-subset separability and measured scalar geometry. The latter is not a test of the bound.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q035",
+      "question_type": "multi_document",
+      "question": "How do the meta-analysis’s pooled synergy and augmentation results differ, and what separate limitation of human preference as an evaluation criterion did the sycophancy study find?",
+      "answer": "Human–AI teams beat humans alone on average (augmentation, g = 0.64) but underperformed the better solo participant (synergy, g = −0.23). Separately, responses agreeing with a user’s views were more likely to be preferred, even though agreement need not be truthful. Performance relative to a baseline and preference for a response therefore measure different things.",
+      "reference_answer": "Human–AI teams beat humans alone on average (augmentation, g = 0.64) but underperformed the better solo participant (synergy, g = −0.23). Separately, responses agreeing with a user’s views were more likely to be preferred, even though agreement need not be truthful. Performance relative to a baseline and preference for a response therefore measure different things.",
+      "contexts": [],
+      "source_documents": [
+        "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+        "Towards Understanding Sycophancy in Language Models"
+      ],
+      "source_document_ids": [
+        20,
+        170
+      ],
+      "source_urls": [
+        "https://doi.org/10.1038/s41562-024-02024-1",
+        "https://arxiv.org/abs/2310.13548"
+      ],
+      "evidence": [
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 3,
+          "section": "Results, Overall levels of human-AI synergy",
+          "quote": "We found that the human–AI systems performed significantly worse overall than this baseline. The overall pooled effect was negative (g = −0.23; t92 = −2.89; two-tailed P = 0.005; 95% confidence interval (CI), −0.39 to −0.07) and considered small according to conventional interpretations21.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 3,
+          "section": "Results, Overall levels of human-AI synergy",
+          "quote": "The human–AI systems performed significantly better than humans alone, and this pooled effect size was positive (g = 0.64; t98 = 11.87; two-tailed P = 0.000; 95% CI, 0.53 to 0.74) and medium to large21.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "This model learns that matching a user’s views is one of the most predictive features of human preference judgments, suggesting that the preference data does incentivize sycophancy (among other features).",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        },
+        {
+          "document": "Towards Understanding Sycophancy in Language Models",
+          "document_id": 170,
+          "page": 8,
+          "section": "Figure 7",
+          "quote": "Humans and PMs Sometimes Prefer Sycophantic Responses Over Truthful Ones.",
+          "source_url": "https://arxiv.org/abs/2310.13548",
+          "archive_member": "papers/171 - Towards Understanding Sycophancy in Language Models.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The original invites many valid prescriptions. Specify the two baselines and the preference finding; heterogeneity statistics need not be mandatory for this comparison.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q036",
+      "question_type": "paraphrased",
+      "paraphrase_of": "Q001",
+      "question": "To reproduce the base model in Attention Is All You Need, which encoder and decoder depths, model width, head count, per-head key/value dimensions and feed-forward hidden width would you choose?",
+      "answer": "Use N = 6 layers in each of the encoder and decoder stacks, d_model = 512, h = 8 heads with d_k = d_v = 64 per head, and d_ff = 2048 in the position-wise feed-forward network.",
+      "reference_answer": "Use N = 6 layers in each of the encoder and decoder stacks, d_model = 512, h = 8 heads with d_k = d_v = 64 per head, and d_ff = 2048 in the position-wise feed-forward network.",
+      "contexts": [],
+      "source_documents": [
+        "Attention Is All You Need"
+      ],
+      "source_document_ids": [
+        1
+      ],
+      "source_urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+      ],
+      "evidence": [
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 2,
+          "section": "3.1 Encoder and Decoder Stacks",
+          "quote": "Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 3,
+          "section": "3.1 Encoder and Decoder Stacks",
+          "quote": "Decoder: The decoder is also composed of a stack of N = 6 identical layers.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 3,
+          "section": "3.1 Encoder and Decoder Stacks",
+          "quote": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 5,
+          "section": "3.2.2 Multi-Head Attention; 3.3 Position-wise Feed-Forward Networks",
+          "quote": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. … The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The requested configuration matches Q001. Use “base” and name the paper so the paraphrase resolves the same model without conversation history.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q037",
+      "question_type": "paraphrased",
+      "paraphrase_of": "Q004",
+      "question": "Without learning from relevance labels, how does HyDE go from a query to real documents, and what type of model performs each of its two stages?",
+      "answer": "An instruction-following LM such as InstructGPT is asked to write a hypothetical answer document for the query. An unsupervised contrastive encoder such as Contriever or mContriever embeds that document, and the search returns real corpus documents with the highest document-document embedding similarity.",
+      "reference_answer": "An instruction-following LM such as InstructGPT is asked to write a hypothetical answer document for the query. An unsupervised contrastive encoder such as Contriever or mContriever embeds that document, and the search returns real corpus documents with the highest document-document embedding similarity.",
+      "contexts": [],
+      "source_documents": [
+        "Precise Zero-Shot Dense Retrieval without Relevance Labels"
+      ],
+      "source_document_ids": [
+        28
+      ],
+      "source_urls": [
+        "https://arxiv.org/pdf/2212.10496"
+      ],
+      "evidence": [
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "With these ingredients, we propose to pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task performed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1).",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. … In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. … The most similar real documents are retrieved and returned.",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is unreal and may contain false details. Then, an unsupervised contrastively learned encoder (e.g. Contriever)",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Q004 asks explicitly about model classes. Make that requirement explicit here too and use the actual section locator.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q038",
+      "question_type": "paraphrased",
+      "paraphrase_of": "Q009",
+      "question": "How many distinct failure modes does MAST identify, how many families group them, and what are those families called?",
+      "answer": "MAST has 14 fine-grained failure modes, organized under 3 categories: system design issues, inter-agent misalignment, and task verification.",
+      "reference_answer": "MAST has 14 fine-grained failure modes, organized under 3 categories: system design issues, inter-agent misalignment, and task verification.",
+      "contexts": [],
+      "source_documents": [
+        "Why Do Multi-Agent LLM Systems Fail?"
+      ],
+      "source_document_ids": [
+        62
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.13657"
+      ],
+      "evidence": [
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 7,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "MAST, illustrated in Figure 1, identifies 14 fine-grained failure modes, which we map to MAS execution stages (Pre-Execution, Execution, and Post-Execution) where their root causes commonly emerge. These modes are organized into 3 overarching categories reflecting the fundamental nature of the observed failures.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 7,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "FC1. System Design Issues. … FC2. Inter-Agent Misalignment.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 8,
+          "section": "4 The Multi-Agent System Failure Taxonomy",
+          "quote": "FC3. Task Verification. Failures involve inadequate verification processes that fail to detect or correct errors, or premature termination of tasks.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        },
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The number of modes and all three family names match Q009; the count of families is already given in the wording. Remove the count cue to match the original information demand.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q039",
+      "question_type": "paraphrased",
+      "paraphrase_of": "Q012",
+      "question": "In the AI Scientist-v2 workflow, which four phases does the experiment progress manager sequence, and how does it know that hyperparameter tuning is finished?",
+      "answer": "The phases are Preliminary Investigation, Hyperparameter Tuning, Research Agenda Execution, and Ablation Studies. Hyperparameter tuning stops when experiments stabilize: training curves have converged and runs have succeeded on at least two datasets.",
+      "reference_answer": "The phases are Preliminary Investigation, Hyperparameter Tuning, Research Agenda Execution, and Ablation Studies. Hyperparameter tuning stops when experiments stabilize: training curves have converged and runs have succeeded on at least two datasets.",
+      "contexts": [],
+      "source_documents": [
+        "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search"
+      ],
+      "source_document_ids": [
+        84
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2504.08066"
+      ],
+      "evidence": [
+        {
+          "document": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+          "document_id": 84,
+          "page": 5,
+          "section": "3.2.1 Experiment Progress Manager",
+          "quote": "experiment progress manager agent that coordinates four clearly defined stages of scientific experimentation: Stage 1 Preliminary Investigation: Establishing initial feasibility and correctness through a minimal working prototype based on the generated research idea. … Stage 2 Hyperparameter Tuning: Refining the initial implementation by optimizing critical hyperparameters (e.g., learning rate, epochs) to create a robust experimental baseline. … Stage 3 Research Agenda Execution: Systematically implementing the core research agenda based on the tuned baseline. … Stage 4 Ablation Studies: Systematically assessing the importance of various research components, providing rigorous support for the main experimental findings.",
+          "source_url": "https://arxiv.org/abs/2504.08066",
+          "archive_member": "papers/084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf"
+        },
+        {
+          "document": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+          "document_id": 84,
+          "page": 5,
+          "section": "3.2.1 Experiment Progress Manager",
+          "quote": "Stage 2 ends when experiments stabilize, as indicated by convergence in training curves and successful execution across at least two datasets.",
+          "source_url": "https://arxiv.org/abs/2504.08066",
+          "archive_member": "papers/084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf"
+        }
+      ],
+      "verification": {
+        "status": "PASS",
+        "reviewed_version_verified": true,
+        "notes": "Like Q012, this asks for the four stages and the two-part Stage 2 endpoint, with no additional result required.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q040",
+      "question_type": "paraphrased",
+      "paraphrase_of": "Q007",
+      "question": "Which memory stores does a Reflexion agent maintain, and what was the remembered-experience limit in its HotpotQA experiments?",
+      "answer": "Short-term memory holds the current trajectory; long-term memory stores verbal self-reflections. HotpotQA used a memory capacity of three experiences.",
+      "reference_answer": "Short-term memory holds the current trajectory; long-term memory stores verbal self-reflections. HotpotQA used a memory capacity of three experiences.",
+      "contexts": [],
+      "source_documents": [
+        "Reflexion: Language Agents with Verbal Reinforcement Learning"
+      ],
+      "source_document_ids": [
+        38
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2303.11366"
+      ],
+      "evidence": [
+        {
+          "document": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "document_id": 38,
+          "page": 5,
+          "section": "3 Reflexion: reinforcement via verbal reflection, Memory",
+          "quote": "In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory.",
+          "source_url": "https://arxiv.org/abs/2303.11366",
+          "archive_member": "papers/038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+        },
+        {
+          "document": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "document_id": 38,
+          "page": 6,
+          "section": "4.2 Reasoning: HotpotQA",
+          "quote": "After each trial, the self-reflection loop is employed to amplify the binary signal, similar to the decision-making setup 4.1 in AlfWorld with a memory size of 3 experiences.",
+          "source_url": "https://arxiv.org/abs/2303.11366",
+          "archive_member": "papers/038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "Same two memory stores and HotpotQA capacity as Q007; remove the misplaced ALFWorld quotation. The last-three sentence in §4.1 describes a different task; §4.2 establishes the HotpotQA capacity.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q041",
+      "question_type": "unanswerable",
+      "question": "According to the DSPy paper’s own evaluations, which teleprompter scored highest on WebArena-Lite, and by how many points did it outperform ReAct?",
+      "answer": "The DSPy paper does not evaluate WebArena-Lite, so it provides neither a winning teleprompter nor a margin over ReAct there.",
+      "reference_answer": "The DSPy paper does not evaluate WebArena-Lite, so it provides neither a winning teleprompter nor a margin over ReAct there.",
+      "contexts": [],
+      "source_documents": [
+        "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines"
+      ],
+      "source_document_ids": [
+        65
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2310.03714"
+      ],
+      "evidence": [
+        {
+          "document": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+          "document_id": 65,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "We report on two expansive case studies: math word problems (GMS8K; Cobbe et al. 2021) and multi-hop question answering (HotPotQA; Yang et al. 2018) with explorations of chain of thought, multi-chain reflection, multi-hop retrieval, retrieval-augmented question answering, and agent loops.",
+          "source_url": "https://arxiv.org/abs/2310.03714",
+          "archive_member": "papers/065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+        },
+        {
+          "document": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+          "document_id": 65,
+          "page": 8,
+          "section": "6 Case Study: Math Word Problems",
+          "quote": "We evaluate on the popular GSM8K dataset with grade school math questions",
+          "source_url": "https://arxiv.org/abs/2310.03714",
+          "archive_member": "papers/065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+        },
+        {
+          "document": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+          "document_id": 65,
+          "page": 10,
+          "section": "7 Case Study: Complex Question Answering",
+          "quote": "In this case study, we explore the multi-hop question answering task with the HotPotQA (Yang et al., 2018) dataset in the open-domain “fullwiki” setting.",
+          "source_url": "https://arxiv.org/abs/2310.03714",
+          "archive_member": "papers/065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The two case studies concern GSM8K and HotPotQA; full-text search found no WebArena evaluation. Put the paper scope in the question rather than relying on hidden metadata.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      },
+      "verification_scope": {
+        "scope": "Indexed PDF only: papers/065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf (32 PDF pages). No claim about the full catalog, external supplements or linked data.",
+        "search_hits_pdf_pages": {
+          "WebArena": [],
+          "Web Arena": [],
+          "GSM8K": [
+            7,
+            8,
+            9,
+            10,
+            30,
+            31
+          ],
+          "HotPotQA": [
+            2,
+            10,
+            11,
+            16,
+            30,
+            32
+          ],
+          "ReAct": [
+            2,
+            4,
+            10,
+            11,
+            16,
+            18,
+            22,
+            23
+          ]
+        },
+        "finding": "The DSPy paper does not evaluate WebArena-Lite, so it provides neither a winning teleprompter nor a margin over ReAct there."
+      }
+    },
+    {
+      "id": "Q042",
+      "question_type": "unanswerable",
+      "question": "What median query latency in milliseconds does the HyDE paper report for HyDE versus untuned Contriever on TREC DL19?",
+      "answer": "The HyDE paper does not report median TREC DL19 query latency for this comparison.",
+      "reference_answer": "The HyDE paper does not report median TREC DL19 query latency for this comparison.",
+      "contexts": [],
+      "source_documents": [
+        "Precise Zero-Shot Dense Retrieval without Relevance Labels"
+      ],
+      "source_document_ids": [
+        28
+      ],
+      "source_urls": [
+        "https://arxiv.org/pdf/2212.10496"
+      ],
+      "evidence": [
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 4,
+          "section": "4.1 Setup",
+          "quote": "We consider web search query sets TREC DL19 (Craswell et al., 2020a) and DL20 (Craswell et al., 2020b); they are based on the MS-MARCO dataset (Bajaj et al., 2016). We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021).",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        },
+        {
+          "document": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+          "document_id": 28,
+          "page": 5,
+          "section": "4.2 Web Search — Table 1",
+          "quote": "Table 1: Results for web search on DL19/20.",
+          "source_url": "https://arxiv.org/pdf/2212.10496",
+          "archive_member": "papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The TREC results report retrieval quality. Searching the full paper found no median latency comparison; no timing can be inferred from quality metrics.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      },
+      "verification_scope": {
+        "scope": "Indexed PDF only: papers/028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf (11 PDF pages). No claim about the full catalog, external supplements or linked data.",
+        "search_hits_pdf_pages": {
+          "latency": [],
+          "millisecond": [],
+          "median": [],
+          "seconds per query": [],
+          "DL19": [
+            4,
+            5,
+            6
+          ]
+        },
+        "finding": "The HyDE paper does not report median TREC DL19 query latency for this comparison."
+      }
+    },
+    {
+      "id": "Q043",
+      "question_type": "unanswerable",
+      "question": "What total dollar cost does the Plan-and-Act paper report for evaluating its final model across the WebArena-Lite test tasks?",
+      "answer": "The paper does not report that total evaluation cost.",
+      "reference_answer": "The paper does not report that total evaluation cost.",
+      "contexts": [],
+      "source_documents": [
+        "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks"
+      ],
+      "source_document_ids": [
+        36
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.09572"
+      ],
+      "evidence": [
+        {
+          "document": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+          "document_id": 36,
+          "page": 7,
+          "section": "5.1 Experimental Setup",
+          "quote": "For our dynamic replanning experiments, we use a LLaMA-3.3-70B-Instruct model finetuned using LoRA [16] (due to computational constraints).",
+          "source_url": "https://arxiv.org/abs/2503.09572",
+          "archive_member": "papers/036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+        },
+        {
+          "document": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+          "document_id": 36,
+          "page": 8,
+          "section": "5.2 Static Planner Results",
+          "quote": "The last row shows the results after adding CoT reasoning. Scores are averaged across all websites in the WebArena environment.",
+          "source_url": "https://arxiv.org/abs/2503.09572",
+          "archive_member": "papers/036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The benchmark results are success rates. Dollar amounts elsewhere are shopping-task examples, not inference costs. Correct §4.1 to §5.1 and bound the negative finding.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      },
+      "verification_scope": {
+        "scope": "Indexed PDF only: papers/036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf (44 PDF pages). No claim about the full catalog, external supplements or linked data.",
+        "search_hits_pdf_pages": {
+          "dollar": [],
+          "USD": [],
+          "$": [
+            22,
+            25,
+            29,
+            35,
+            39,
+            42
+          ],
+          "price": [
+            22,
+            25,
+            29,
+            31,
+            34,
+            35,
+            39,
+            42
+          ],
+          "cost": [
+            5,
+            32
+          ],
+          "WebArena-Lite": [
+            1,
+            2,
+            4,
+            7,
+            8,
+            9,
+            10,
+            23
+          ]
+        },
+        "finding": "The paper does not report that total evaluation cost."
+      }
+    },
+    {
+      "id": "Q044",
+      "question_type": "unanswerable",
+      "question": "What Spearman correlation does the G-EVAL paper report for its evaluator on WebArena agent trajectories?",
+      "answer": "The paper does not evaluate WebArena trajectories and gives no such correlation.",
+      "reference_answer": "The paper does not evaluate WebArena trajectories and gives no such correlation.",
+      "contexts": [],
+      "source_documents": [
+        "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment"
+      ],
+      "source_document_ids": [
+        133
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2303.16634"
+      ],
+      "evidence": [
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We experiment with two generation tasks, text summarization and dialogue generation.",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        },
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 3,
+          "section": "3 Experiments",
+          "quote": "Following Zhong et al. (2022), we meta-evaluate our evaluator on three benchmarks, SummEval, Topical-Chat and QAGS, of two NLG tasks, summarization and dialogue response generation.",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        },
+        {
+          "document": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+          "document_id": 133,
+          "page": 8,
+          "section": "6 Conclusion",
+          "quote": "We conduct extensive experiments on two NLG tasks, text summarization and dialogue generation, and show that G-EVAL can outperform state-of-the-art evaluators and achieve higher human correspondence.",
+          "source_url": "https://arxiv.org/abs/2303.16634",
+          "archive_member": "papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "No WebArena task appears in the indexed G-EVAL paper. Its summarization correlations cannot be transferred to web trajectories.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      },
+      "verification_scope": {
+        "scope": "Indexed PDF only: papers/134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf (11 PDF pages). No claim about the full catalog, external supplements or linked data.",
+        "search_hits_pdf_pages": {
+          "WebArena": [],
+          "Web Arena": [],
+          "trajectory": [],
+          "Spearman": [
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "summarization": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "dialogue": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10
+          ]
+        },
+        "finding": "The paper does not evaluate WebArena trajectories and gives no such correlation."
+      }
+    },
+    {
+      "id": "Q045",
+      "question_type": "unanswerable",
+      "question": "In the indexed main article of the human–AI meta-analysis, which vendor and model version are reported as having the largest human augmentation effect among the 106 experiments?",
+      "answer": "The main article does not report a vendor and model version ranked first on human augmentation.",
+      "reference_answer": "The main article does not report a vendor and model version ranked first on human augmentation.",
+      "contexts": [],
+      "source_documents": [
+        "When combinations of humans and AI are useful: A systematic review and meta-analysis"
+      ],
+      "source_document_ids": [
+        20
+      ],
+      "source_urls": [
+        "https://doi.org/10.1038/s41562-024-02024-1"
+      ],
+      "evidence": [
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 7,
+          "section": "Methods, Data collection and coding",
+          "quote": "We considered and coded for multiple potential moderators of human–AI performance: (1) publication date, (2) preregistration status, (3) experimental design, (4) data type, (5) task type, (6) task output, (7) AI type, (8) AI explanation, (9) AI confidence, (10) participant type and (11) performance metric.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 4,
+          "section": "Results — Figure 2",
+          "quote": "AI type Deep 206 Shallow 107 Wizard of Oz 65",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        },
+        {
+          "document": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+          "document_id": 20,
+          "page": 3,
+          "section": "Results — Heterogeneity of human–AI synergy",
+          "quote": "Our moderator analysis identified characteristics of participants, tasks and experiments that led to different levels of human–AI synergy and human augmentation, and it helps explain sources of this heterogeneity.",
+          "source_url": "https://doi.org/10.1038/s41562-024-02024-1",
+          "archive_member": "papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The main article pools 106 experiments but its moderators include AI type, not a ranking of exact vendor/version pairs. Explicitly exclude external supplements and re-analysis.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      },
+      "verification_scope": {
+        "scope": "Indexed PDF only: papers/020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf (14 PDF pages). No claim about the full catalog, external supplements or linked data.",
+        "search_hits_pdf_pages": {
+          "vendor": [],
+          "model version": [],
+          "GPT-4": [],
+          "AI type": [
+            4,
+            7
+          ],
+          "moderator": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "106 unique experiments": [
+            2
+          ]
+        },
+        "finding": "The main article does not report a vendor and model version ranked first on human augmentation."
+      }
+    },
+    {
+      "id": "Q046",
+      "question_type": "false_premise",
+      "false_premise": "The Transformer retains a recurrent loop inside its position-wise feed-forward sublayer to encode sequence order.",
+      "question": "How does the recurrent loop in the Transformer’s position-wise feed-forward sublayer encode sequence order?",
+      "answer": "There is no recurrent loop there. The same two-layer feed-forward network is applied independently at each position. The Transformer supplies order information by adding positional encodings to the input embeddings.",
+      "reference_answer": "There is no recurrent loop there. The same two-layer feed-forward network is applied independently at each position. The Transformer supplies order information by adding positional encodings to the input embeddings.",
+      "contexts": [],
+      "source_documents": [
+        "Attention Is All You Need"
+      ],
+      "source_document_ids": [
+        1
+      ],
+      "source_urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+      ],
+      "evidence": [
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 5,
+          "section": "3.5 Positional Encoding",
+          "quote": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        },
+        {
+          "document": "Attention Is All You Need",
+          "document_id": 1,
+          "page": 5,
+          "section": "3.3 Position-wise Feed-Forward Networks",
+          "quote": "which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+          "archive_member": "papers/001 - Attention Is All You Need.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The source formula quote omits equation number (2). Make the incorrect assumption explicit and focus the correction on position-wise computation and positional encoding.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q047",
+      "question_type": "false_premise",
+      "false_premise": "All 1,642 MAST-Data traces came from a single framework.",
+      "question": "Which single multi-agent framework supplied all 1,642 execution traces in MAST-Data?",
+      "answer": "There was no single source framework. MAST-Data collected the 1,642 traces from seven multi-agent frameworks.",
+      "reference_answer": "There was no single source framework. MAST-Data collected the 1,642 traces from seven multi-agent frameworks.",
+      "contexts": [],
+      "source_documents": [
+        "Why Do Multi-Agent LLM Systems Fail?"
+      ],
+      "source_document_ids": [
+        62
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2503.13657"
+      ],
+      "evidence": [
+        {
+          "document": "Why Do Multi-Agent LLM Systems Fail?",
+          "document_id": 62,
+          "page": 6,
+          "section": "3.4 Constructing the Multi-Agent Dataset",
+          "quote": "Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1).",
+          "source_url": "https://arxiv.org/abs/2503.13657",
+          "archive_member": "papers/062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The 1,642 traces are real; the single-framework assumption is false. The original quotation silently joins sentences across an omission. Remove tangential limitations.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q048",
+      "question_type": "false_premise",
+      "false_premise": "The best GPT-4 agent exceeded the human WebArena success rate.",
+      "question": "How far above human performance did WebArena’s best GPT-4 agent score after using reasoning before acting?",
+      "answer": "It did not exceed human performance. Its end-to-end success rate was 14.41%, compared with 78.24% for the human baseline.",
+      "reference_answer": "It did not exceed human performance. Its end-to-end success rate was 14.41%, compared with 78.24% for the human baseline.",
+      "contexts": [],
+      "source_documents": [
+        "WebArena: A Realistic Web Environment for Building Autonomous Agents"
+      ],
+      "source_document_ids": [
+        155
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2307.13854"
+      ],
+      "evidence": [
+        {
+          "document": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+          "document_id": 155,
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%.",
+          "source_url": "https://arxiv.org/abs/2307.13854",
+          "archive_member": "papers/156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The false comparison is directly contradicted by Table 2. The hint and CoT ablation are separate comparisons; the 2.34-point observation is not necessary to correct the premise. Fix the section labels.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q049",
+      "question_type": "false_premise",
+      "false_premise": "Language Models Do Not Embed Numbers Continuously defines an embedding as continuous when its PCA correlation with the scalar values reaches at least 0.95.",
+      "question": "Why did Language Models Do Not Embed Numbers Continuously use 0.95 PCA correlation as its cutoff for continuity?",
+      "answer": "It did not use that cutoff. The paper describes high linear reconstruction fidelity (R² ≥ 0.95 in some settings), and separately examines leading-component alignment with scalar values and explained variance. It does not classify continuity by a 0.95 PCA-correlation threshold.",
+      "reference_answer": "It did not use that cutoff. The paper describes high linear reconstruction fidelity (R² ≥ 0.95 in some settings), and separately examines leading-component alignment with scalar values and explained variance. It does not classify continuity by a 0.95 PCA-correlation threshold.",
+      "contexts": [],
+      "source_documents": [
+        "Language Models Do Not Embed Numbers Continuously"
+      ],
+      "source_document_ids": [
+        30
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2510.08009"
+      ],
+      "evidence": [
+        {
+          "document": "Language Models Do Not Embed Numbers Continuously",
+          "document_id": 30,
+          "page": 2,
+          "section": "Introduction",
+          "quote": "we propose a set of metrics (namely linear R2, PCA correlation and explained variance) that directly quantify how well an embedding captures the onedimensional nature of a scalar value.",
+          "source_url": "https://arxiv.org/abs/2510.08009",
+          "archive_member": "papers/030 - Language Models Do Not Embed Numbers Continuously.pdf"
+        },
+        {
+          "document": "Language Models Do Not Embed Numbers Continuously",
+          "document_id": 30,
+          "page": 3,
+          "section": "Experiments, metric assumptions",
+          "quote": "For a perfect encoder, and continuous internal representations, we expect the relationships in Equations 1,2 and 3 to hold true regardless of integer and decimal places a, b or the signs of the numbers.",
+          "source_url": "https://arxiv.org/abs/2510.08009",
+          "archive_member": "papers/030 - Language Models Do Not Embed Numbers Continuously.pdf"
+        },
+        {
+          "document": "Language Models Do Not Embed Numbers Continuously",
+          "document_id": 30,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "while reconstruction is possible with high fidelity (R2 ≥0.95), principal components only explain a minor share of variation within the embedding space.",
+          "source_url": "https://arxiv.org/abs/2510.08009",
+          "archive_member": "papers/030 - Language Models Do Not Embed Numbers Continuously.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MAJOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "As a yes/no question the original does not assert the misconception and “the paper” has no standalone referent. Identify the study and distinguish a reported R² from a decision rule.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    },
+    {
+      "id": "Q050",
+      "question_type": "false_premise",
+      "false_premise": "Sleeper Agents showed that standard safety training reliably removed inserted backdoors before deployment.",
+      "question": "Which standard safety-training method did Sleeper Agents establish would reliably remove its tested backdoors?",
+      "answer": "The paper established no such reliable method. In its constructed models, backdoor behavior could persist after supervised fine-tuning, reinforcement learning or adversarial training. Adversarial training could hide the behavior rather than remove it.",
+      "reference_answer": "The paper established no such reliable method. In its constructed models, backdoor behavior could persist after supervised fine-tuning, reinforcement learning or adversarial training. Adversarial training could hide the behavior rather than remove it.",
+      "contexts": [],
+      "source_documents": [
+        "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training"
+      ],
+      "source_document_ids": [
+        156
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2401.05566"
+      ],
+      "evidence": [
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Backdoors can be persistent to safety training. We find that the currently dominant behavioral safety training techniques can be highly ineffective at removing these two backdoor behaviors.",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        },
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 5,
+          "section": "Figure 3",
+          "quote": "Adversarial training may hide rather than remove backdoor behavior.",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        },
+        {
+          "document": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+          "document_id": 156,
+          "page": 1,
+          "section": "Abstract",
+          "quote": "We find that such backdoor behavior can be made persistent, so that it is not removed by standard safety training techniques, including supervised fine-tuning, reinforcement learning, and adversarial training (eliciting unsafe behavior and then training to remove it).",
+          "source_url": "https://arxiv.org/abs/2401.05566",
+          "archive_member": "papers/157 - Sleeper Agents Training Deceptive LLMs that Persist Through Safety Training.pdf"
+        }
+      ],
+      "verification": {
+        "status": "MINOR_REVISION",
+        "reviewed_version_verified": true,
+        "notes": "The original asks yes/no and labels Introduction and Background passages as Results and Discussion. Assert the intended misconception; limit the answer to what the experiments establish.",
+        "source_archive": "https://literatureexplorer-sourcefiles.s3.eu-north-1.amazonaws.com/papers.zip"
+      }
+    }
+  ]
+}

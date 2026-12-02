@@ -1,0 +1,11 @@
+{
+    "items": [
+        {
+            "id": "P001",
+            "question_type": "simple_factual",
+            "question": "What is WOLF?",
+            "reference_answer": "WOLF is a multi-agent benchmark based on the game Werewolf, designed to evaluate the production and detection of deception in large language models.",
+            "source_documents": ["WOLF"]
+        }
+    ]
+}
