@@ -1,0 +1,104 @@
+{
+  "id": "Q001",
+  "judge_name": "large",
+  "judge_model": "azsydsttjnlbfjbgqnwd",
+  "question": "In the base Transformer configuration reported in Attention Is All You Need, what are the encoder/decoder stack depth, model dimension, number of attention heads, per-head key/value dimension, and feed-forward inner dimension?",
+  "generated_answer": "The base Transformer configuration reported in \"Attention Is All You Need\" has the following parameters:\n\n- Encoder/decoder stack depth (N): 6\n- Model dimension (dmodel): 512\n- Number of attention heads (h): 8\n- Per-head key/value dimension (dk, dv): 64\n- Feed-forward inner dimension (dff): 2048",
+  "reference_answer": "N = 6 identical layers in each stack; d_model = 512; h = 8 attention heads; d_k = d_v = 64 per head; and the position-wise feed-forward inner dimension d_ff = 2048.",
+  "atomicity": "low",
+  "coverage": "low",
+  "forward": {
+    "claims": [
+      "The base Transformer configuration reported in \"Attention Is All You Need\" has an encoder/decoder stack depth (N) of 6.",
+      "The base Transformer configuration reported in \"Attention Is All You Need\" has a model dimension (dmodel) of 512.",
+      "The base Transformer configuration reported in \"Attention Is All You Need\" uses 8 attention heads (h).",
+      "In the base Transformer configuration reported in \"Attention Is All You Need\", each attention head has a key and value dimension (dk, dv) of 64.",
+      "The base Transformer configuration reported in \"Attention Is All You Need\" has a feed-forward inner dimension (dff) of 2048."
+    ],
+    "verification": {
+      "statements": [
+        {
+          "statement": "The base Transformer configuration reported in \"Attention Is All You Need\" has an encoder/decoder stack depth (N) of 6.",
+          "reason": "The context explicitly states that N = 6 identical layers are in each stack, which corresponds to the encoder/decoder stack depth of 6.",
+          "verdict": 1
+        },
+        {
+          "statement": "The base Transformer configuration reported in \"Attention Is All You Need\" has a model dimension (dmodel) of 512.",
+          "reason": "The context explicitly provides d_model = 512, matching the model dimension.",
+          "verdict": 1
+        },
+        {
+          "statement": "The base Transformer configuration reported in \"Attention Is All You Need\" uses 8 attention heads (h).",
+          "reason": "The context explicitly states h = 8 attention heads.",
+          "verdict": 1
+        },
+        {
+          "statement": "In the base Transformer configuration reported in \"Attention Is All You Need\", each attention head has a key and value dimension (dk, dv) of 64.",
+          "reason": "The context explicitly specifies d_k = d_v = 64 per head, indicating each attention head has key and value dimensions of 64.",
+          "verdict": 1
+        },
+        {
+          "statement": "The base Transformer configuration reported in \"Attention Is All You Need\" has a feed-forward inner dimension (dff) of 2048.",
+          "reason": "The context explicitly gives the feed-forward inner dimension d_ff = 2048.",
+          "verdict": 1
+        }
+      ]
+    },
+    "verdicts": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "backward": {
+    "claims": [
+      "The model uses N = 6 identical layers in each stack.",
+      "The model dimension d_model is 512.",
+      "There are h = 8 attention heads.",
+      "Each attention head has d_k = d_v = 64.",
+      "The position-wise feed-forward inner dimension d_ff is 2048."
+    ],
+    "verification": {
+      "statements": [
+        {
+          "statement": "The model uses N = 6 identical layers in each stack.",
+          "reason": "The context specifies the encoder/decoder stack depth (N) as 6, which means each stack contains six layers.",
+          "verdict": 1
+        },
+        {
+          "statement": "The model dimension d_model is 512.",
+          "reason": "The context lists the model dimension (dmodel) as 512.",
+          "verdict": 1
+        },
+        {
+          "statement": "There are h = 8 attention heads.",
+          "reason": "The context indicates the number of attention heads (h) is 8.",
+          "verdict": 1
+        },
+        {
+          "statement": "Each attention head has d_k = d_v = 64.",
+          "reason": "The context states the per-head key/value dimension (dk, dv) is 64.",
+          "verdict": 1
+        },
+        {
+          "statement": "The position-wise feed-forward inner dimension d_ff is 2048.",
+          "reason": "The context provides the feed-forward inner dimension (dff) as 2048.",
+          "verdict": 1
+        }
+      ]
+    },
+    "verdicts": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "tp": 5,
+  "fp": 0,
+  "fn": 0,
+  "factual_correctness": 1.0
+}

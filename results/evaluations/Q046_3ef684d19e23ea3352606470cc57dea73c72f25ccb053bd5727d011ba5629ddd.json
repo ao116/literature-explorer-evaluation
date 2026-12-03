@@ -1,0 +1,65 @@
+{
+  "id": "Q046",
+  "question_type": "false_premise",
+  "question": "How does the recurrent loop in the Transformer’s position-wise feed-forward sublayer encode sequence order?",
+  "reference_answer": "There is no recurrent loop there. The same two-layer feed-forward network is applied independently at each position. The Transformer supplies order information by adding positional encodings to the input embeddings.",
+  "generated_answer": "The recurrent loop in the Transformer’s position-wise feed-forward sublayer does not encode sequence order. Instead, the Transformer model uses positional encodings to inject information about the relative or absolute position of the tokens in the sequence. This is done by adding \"positional encodings\" to the input embeddings at the bottoms of the encoder and decoder stacks. The positional encodings have the same dimension as the embeddings, so that the two can be summed. The positional encodings are created using sine and cosine functions of different frequencies, which form a geometric progression from 2π to 10000 · 2π. This allows the model to easily learn to attend by relative positions.",
+  "expected_sources": [
+    "Attention Is All You Need"
+  ],
+  "expected_source_ids": [
+    1
+  ],
+  "expected_filenames": [
+    "001 - Attention Is All You Need.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [24]. In the embedding layers, we multiply those weights by   √ dmodel.   3.5 Positional Encoding   Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the   5Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.   Layer Type Complexity per Layer Sequential Maximum Path Length Operations   Self-Attention O(n2 · d) O(1) O(1) Recurrent O(n · d2) O(n) O(n) Convolutional O(k · n · d2) O(1) O(logk(n)) Self-Attention (restricted) O(r · n · d) O(1) O(n/r)   bottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel as the embeddings, so that the two can be summed.",
+      "score": 0.5324124306753325,
+      "source": "001 - Attention Is All You Need.pdf",
+      "page": 5
+    },
+    {
+      "text": "See Figure 2.   3.3 Position-wise Feed-Forward Networks   In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.   FFN(x) = max(0, xW1 + b1)W2 + b2 (2)   While the linear transformations are the same across different positions, they use different parameters from layer to layer. Another way of describing this is as two convolutions with kernel size 1. The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.   3.4 Embeddings and Softmax   Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor- mation and softmax function to convert the decoder output to predicted next-token probabilities. In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [24].",
+      "score": 0.5034298322610319,
+      "source": "001 - Attention Is All You Need.pdf",
+      "page": 5
+    },
+    {
+      "text": "The positional encodings have the same dimension dmodel as the embeddings, so that the two can be summed. There are many choices of positional encodings, learned and fixed [8].   In this work, we use sine and cosine functions of different frequencies:   PE(pos,2i) = sin(pos/100002i/dmodel)   PE(pos,2i+1) = cos(pos/100002i/dmodel)   where pos is the position and i is the dimension. That is, each dimension of the positional encoding corresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of PEpos.   We also experimented with using learned positional embeddings [8] instead, and found that the two versions produced nearly identical results (see Table 3 row (E)).",
+      "score": 0.4650441380162937,
+      "source": "001 - Attention Is All You Need.pdf",
+      "page": 6
+    },
+    {
+      "text": "This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [31, 2, 8].   • The encoder contains self-attention layers. In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder. Each position in the encoder can attend to all positions in the previous layer of the encoder.   • Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position. We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections. See Figure 2.   3.3 Position-wise Feed-Forward Networks   In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.",
+      "score": 0.4612132283608643,
+      "source": "001 - Attention Is All You Need.pdf",
+      "page": 5
+    },
+    {
+      "text": "The fundamental constraint of sequential computation, however, remains.   Attention mechanisms have become an integral part of compelling sequence modeling and transduc- tion models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 16]. In all but a few cases [22], however, such attention mechanisms are used in conjunction with a recurrent network.   In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.   2 Background   The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [20], ByteNet [15] and ConvS2S [8], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes it more difficult to learn dependencies between distant positions [11].",
+      "score": 0.4492006088508275,
+      "source": "001 - Attention Is All You Need.pdf",
+      "page": 2
+    }
+  ],
+  "latency_seconds": 1.1510981669998728,
+  "usage": {
+    "prompt_tokens": 1487,
+    "completion_tokens": 143,
+    "total_tokens": 1630
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 0.875,
+    "context_precision": 0.99999999998,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9682379185597388,
+    "factual_correctness": 0.46
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "Q022",
+  "question_type": "detailed_technical",
+  "question": "How does ReWOO's use of #E placeholders reduce token redundancy, and what aggregate efficiency and accuracy gains are reported over six public benchmarks?",
+  "reference_answer": "The Planner writes interdependent steps once, using #E variables for evidence that Workers later obtain from tools. The Solver receives the populated plan, avoiding repeated prompting with the full interaction history at each step. Relative to ReAct, ReWOO averaged 64% fewer tokens and a 4.4-percentage-point accuracy gain over six public benchmarks.",
+  "generated_answer": "ReWOO reduces token redundancy by decoupling the reasoning process of LLMs from external tools, avoiding the redundancy of interleaved prompts in observation-dependent reasoning. This is achieved by using #E placeholders to represent evidence variables, which are then filled in by external tools. This approach avoids the quadratic growth of input tokens that occurs in observation-dependent systems, where identical prompts are used redundantly at each step.\n\nReWOO reports an average reduction of 64% in token usage over six public benchmarks, with an absolute accuracy gain of 4.4%. This demonstrates the significant efficiency boost of ReWOO against prevailing observation-dependent ALM systems.",
+  "expected_sources": [
+    "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models"
+  ],
+  "expected_source_ids": [
+    41
+  ],
+  "expected_filenames": [
+    "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task. As shown in Figure 2, ReWOO separates the reasoning process of LLMs from external tools, avoiding the redundancy of interleaved prompts in observation-dependent reasoning, thereby significantly reducing token usage and enhancing prompting efficiency.   Figure 3: Overall benchmark performance of dif- ferent methods.   To holistically evaluate ReWOO, we conduct ex- periments over six multi-step and knowledge- intensive NLP benchmarks and a curated dataset. Evaluation baselines of ReWOO in- clude two non-ALM prompting methods, Direct Prompting, and Chain-of-Thought prompting (CoT) [12], and a prevailing ALM paradigm, ReAct [1], featuring observation-dependent rea- soning. Figure 3 provides an averaged per- formance over benchmarks in Table 2, demon- strating consistent efficiency gain of ReWOO over its observation-dependent counterpart. Further- more, we demonstrate the potential of ReWOO for system parameter efficiency through instruction tuning [13] and Specialization [14].",
+      "score": 0.5137902693289624,
+      "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "page": 2
+    },
+    {
+      "text": "Specifically, let (Pj , Êj , Ej), j ∈ [1, k] be the plan, evidence variable #E and evidence response at step j, The total input tokens for ReWOO is:   #TokenReWOOI = Θ(Cplanner + S +Q) + Θ(Csolver +Q+   k∑ j=1   Pj + Ej)   ≈ 2Θ(Q)︸ ︷︷ ︸ Question   +2Θ(C)︸ ︷︷ ︸ Context   + Θ(S)︸ ︷︷ ︸ Exemplars   +   k∑ j=1   Θ(Pj + Ej)︸ ︷︷ ︸ PEs   (2)   It is hard to quantitatively measure the difference between the two methods without explicit knowledge of prompting setup. However, if we empirically equalize #TAOs with #PEs, then Eq. (1) differs from Eq. (2) linearly by size of Q,C,S and quadratically by size of T,A,O to the term k. Such analysis directly suggests that as a task sent to ALM becomes increasingly complicated, thus introducing more reasoning steps, ReWOO can save substantially larger amounts of computation costs in ALM systems.",
+      "score": 0.511933133733753,
+      "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "page": 4
+    },
+    {
+      "text": "Therefore, a GPT-4-based scorer is used to measure the semantic accuracy of answers. On the other hand, efficiency can be measured in terms of total token usage in LLMs (including tokens consumed by LLM-based tools), the number of reasoning steps 3 and average token expense in USD for 1k queries.   Fine-tuning. We manage to fine-tune 7B LLaMa-based models on a single RTX4090 using LoRA [26]. Detailed fine-tuninng parameters for Alpaca 7B and Planner 7B presented in Appendix.   3.2 Results and Observations   3.2.1 Comparison between Prompting Paradigms   ReWOO excels over ReAct consistently. Table 2 shows the main evaluation results on public benchmarks and curated dataset based on gpt-3.5-turbo. Under the ALM setups, we observe the sheer win of ReWOO over ReAct in all benchmarks. Averaging over six public benchmarks, ReWOO is able to reduce token usage by 64% with an absolute accuracy gain of 4.4%. Such results imply the success of ReWOO in eliciting foreseeable reasoning capability of LLMs, as well as the significant efficiency boost of ReWOO against prevailing observation-dependent ALM systems.",
+      "score": 0.5031914620812459,
+      "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "page": 6
+    },
+    {
+      "text": "[Figure 2]   3. Improvements to accuracy on agentic benchmarks are usually not accompanied by greater token efficiency. On 6 of 9 benchmarks, there is a positive correlation between token usage and accuracy. This is somewhat intuitive given the rise of inference-time scaling, but indicates this scaling has not yet yielded dramatic efficiency gains in long time horizon tasks. [Figure A2]   6Holistic Agent Leaderboard   0 200 400 600 800 0%   10%   20%   30%   40% AssistantBench   Scaffolds Browser-Use   0 100 200 300 400 500 0%   10%   20%   30%   40%   50%   CORE-Bench Hard   Scaffolds CORE-Agent HAL Generalist Agent   0 250 500 750 1000 1250 1500 0%   10%   20%   30%   40%   50%   60%   GAIA   Scaffolds HF Open Deep Research   0 500 1000 1500 0%   10%   20%   30%   40%   Online Mind2Web   Scaffolds Browser-Use SeeAct   0 500 1000 1500 0%   10%   20",
+      "score": 0.47570480357843814,
+      "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+      "page": 6
+    },
+    {
+      "text": "The total number of input tokens can be calculated as Eq. (1).   #TokenTAOI = Θ(C + S +Q) +   k−1∑ j=1   Θ   ( C + S +Q+   j∑ t=1   (Tt +At +Ot)   )   = kΘ(Q)︸ ︷︷ ︸ Question   + kΘ(C)︸ ︷︷ ︸ Context   + kΘ(S)︸ ︷︷ ︸ Exemplars   +   k−1∑ j=1   (k − j)Θ(Tj +Aj +Oj)︸ ︷︷ ︸ TAOs   (1)   The equation above suggests that duplicated and identical prompts are used as input redundantly. Since Θ(C) and Θ(S) are usually nontrivial, input tokens quadratically grow oversize as the number of steps k increases, usually leading to token limit excess, ridiculously high computation, and time expenses. On the contrary, ReWOO avoids such interleaving pattern as illustrated in Figure 2 (b).",
+      "score": 0.47552979067775203,
+      "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "page": 4
+    }
+  ],
+  "latency_seconds": 1.2476640420063632,
+  "usage": {
+    "prompt_tokens": 1637,
+    "completion_tokens": 135,
+    "total_tokens": 1772
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.7555555555303703,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9533333820713762,
+    "factual_correctness": 0.72
+  }
+}

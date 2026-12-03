@@ -1,0 +1,64 @@
+{
+  "question": "What did the ReAct brittleness study’s ALFWorld experiments find about interleaving, guidance content and exemplar–query similarity?",
+  "latency_seconds": 1.5750330419978127,
+  "response": {
+    "id": "chatcmpl-4ccad601-e10f-41bc-9f1c-2be94765b6f9",
+    "object": "chat.completion",
+    "created": 1796239885,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The ReAct brittleness study's ALFWorld experiments found the following:\n\n1. **Interleaving Reasoning Trace with Action Execution (RQ1)**: The study found that LLM performance actually improves when the reasoning trace is not interleaved with action execution. This suggests that the interleaving aspect is not the source of ReAct LLM agent performance.\n\n2. **Guidance Content (RQ2)**: The study found that providing weaker guidance or placebo-guidance (where the text provides no information about the task) has comparable performance to strong reasoning trace-based guidance. This indicates that the content of the reasoning trace is not the primary source of ReAct LLM agent performance.\n\n3. **Exemplar–Query Similarity (RQ3)**: The study found that variations to the example prompt, such that it belongs to a different task within the same domain, or has different goal or plan attributes than the queried problem, causes the performance of ReAct-LLM Agent to plummet. This highlights that the true source of LLM performance in sequential decision-making tasks is the high degree of similarity between exemplar problems (few-shot) and the query task."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1545,
+      "completion_tokens": 236,
+      "total_tokens": 1781
+    },
+    "contexts": [
+      {
+        "text": "<QUERY> Here is the task. You are in the middle of the room ... Your task is to put some soapbottle in toilet.   ReAct   Interleaved Think tag Reasoning Trace / Guidance Example Task / Query Task   Figure 1: An example of ReAct in AlfWorld. We highlight the main components of ReAct, i.e., Interleaved reasoning and acting, the reasoning trace / plan guidance and the example and query task.   Given the seemingly wide spread adoption of ReAct methodology, the brittleness we witnessed calls for a systematic study of the factors contributing to the performance of ReAct-based LLM Agents. Based on the claims of [Yao et al., 2022], we isolate three possible reasons for the claimed performance of ReAct framework: 1) the utility of interleaving reasoning trace during action execution, 2) the utility of providing plan guidance, and, 3) the significance of example prompt provided to the the LLM. However, the brittleness of ReAct becomes apparent when considering the variability in prompt designs. Depending on the domain and task, prompt designers may provide abstract guidance, task-specific instructions within the same domain, analogical examples, or global reasoning traces. ReAct’s inability to robustly adapt to such variations underscores its limitations in handling diverse input prompts, thereby necessitating a closer examination of its design and implementation.",
+        "score": 0.5599618949117552,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "Depending on the domain and task, prompt designers may provide abstract guidance, task-specific instructions within the same domain, analogical examples, or global reasoning traces. ReAct’s inability to robustly adapt to such variations underscores its limitations in handling diverse input prompts, thereby necessitating a closer examination of its design and implementation. In this work, we systematically evaluate the brittleness of ReAct by studying which potential factors contribute to its performance. This analysis is conducted through variations in input prompts to understand how a ReAct LLM Agent responds to (1) where the guidance is provided, (2) the different types and structure of this guidance, and finally, (3) on varying the resemblance of example prompt to the queried problem. We investigate the research questions :   RQ1: Does the agent performance depend on interleaving reasoning trace with action execution? RQ2: How does the nature of the reasoning trace or guidance information affect the performance of LLM Agents? RQ3: How does the similarity between the example 〈problem, solution〉and the query 〈problem, ? 〉, which are present in the prompt, affect LLM Agent performance?   We conduct extensive experiments on the AlfWorld domain using various LLM Models, including GPT-3.5-turbo, GPT-3.5-instruct, GPT-4 and Claude-Opus.",
+        "score": 0.5538028904329431,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "of improvement in performance. This motivates our work in investigating the components of ReAct with respect to sequential decision-making problems and analyzing the role each component plays.   4 Brittleness of ReAct based Agentic LLMs We examine the claims of ReAct to understand the performance of ReAct-based LLM agents. It is crucial to assess whether ReAct’s fundamental assertions hold, particularly in sequential decision making. As outlined in Section 2, ReAct comprises three main components: interleaving the think tag with actions, plan guidance after the think tag, and the selection of exemplar problems for LLM prompts. We perform a sensitvity analysis by proposing alternatives along these three dimensions. The subsequent sections explore the design of exemplar prompt variations to investigate our research questions concerning the claims of ReAct. Each variation modifies the base ReAct exemplar prompts.   4.1 RQ1 : Interleaving thinking with acting Does the agent performance depend on interleaving reasoning trace with action execution?   To answer this research question, we propose collating the guidance information contained within the multiple think tags present in the examples of the input prompt into a single think tag appended after the example problem is specified.",
+        "score": 0.543738811681694,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 4
+      },
+      {
+        "text": "We conduct extensive experiments on the AlfWorld domain using various LLM Models, including GPT-3.5-turbo, GPT-3.5-instruct, GPT-4 and Claude-Opus. Through our comprehensive empirical study, answer each of the research questions above. (RQ1) We find that LLM performance in- fact improves when the reasoning trace is not interleaved with action execution. (RQ2) Moreover, providing weaker guidance or placebo-guidance (where the text provides no information about the task) has comparable performance to strong reasoning trace based guidance. Answers to RQ1 and RQ2 highlight that the source of ReAct LLM agent performance is not the interleaving aspect or the content of the reasoning trace. Finally, (RQ3) we see that variations to the example prompt such that it belongs to different task within the same domain, or has a different goal or plan attributes than the queried problem; causes the performance of ReAct-LLM Agent to plummet.   Our findings highlight that the benefits of ReAct-based LLM Agents are present when prompt engineers can curate instance-specific examples. This approach may not scale for domains with a large number of problem instance classes, and it places an undue burden on prompt engineers to provide instance specific examples.",
+        "score": 0.5303928716773378,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "Instead, we identify that the true source of LLM performance in sequential decision-making tasks, such as AlfWorld, is the high degree of similarity between exemplar problems (few-shot) and the query task. We also showed that ReAct is susceptible to trivial variations in exemplar prompts (such as with the use of synonyms, or Unrolling and Subtask Similarity cases). Our findings caution against an uncritical adoption of ReAct-style frameworks for their putative abilities to enhance performance in domains requiring planning.   7 Broader Impact & Limitations This work highlights the need for critical examination of prompt-engineering methods which claim emergent abilities of LLMs. Absence or presence of such abilities can have a large impact on several sectors such as economics, healthcare, transport to name a few. We hope highlighting the brittleness of popularly used technique such as ReAct will improve experimentation standards for the agentic LLM community.   We deliberately confined our experiments to be deep along a domain considered common-sense planning domain by the contemporary research community. Moreover, we restricted our discussion to sequential decision making problem of AlfWorld and admit that other prompting solutions to reasoning problems must be re-evaluated with similar scrutiny.",
+        "score": 0.5110504673582711,
+        "source": "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf",
+      "019 - On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models.pdf"
+    ]
+  }
+}

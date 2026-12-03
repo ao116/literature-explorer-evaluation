@@ -1,0 +1,65 @@
+{
+  "id": "Q038",
+  "question_type": "paraphrased",
+  "question": "How many distinct failure modes does MAST identify, how many families group them, and what are those families called?",
+  "reference_answer": "MAST has 14 fine-grained failure modes, organized under 3 categories: system design issues, inter-agent misalignment, and task verification.",
+  "generated_answer": "MAST identifies 14 distinct failure modes, which are grouped into 3 overarching categories. These categories are called Failure Categories (FC).",
+  "expected_sources": [
+    "Why Do Multi-Agent LLM Systems Fail?"
+  ],
+  "expected_source_ids": [
+    62
+  ],
+  "expected_filenames": [
+    "062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+  ],
+  "paraphrase_of": "Q009",
+  "retrieved_contexts": [
+    {
+      "text": "Here, we present its structure, the failure categories it defines, and key insights derived from its development and application.   MAST, illustrated in Figure 1, identifies 14 fine-grained failure modes, which we map to MAS execution stages (Pre-Execution, Execution, and Post-Execution) where their root causes commonly emerge. These modes are organized into 3 overarching categories reflecting the fundamental nature of the observed failures. While we recognize that prior works have noted some individual failure types and we do not claim MAST is exhaustive, it offers precise definitions for a structured approach to understanding why MAS fail. Detailed definitions for each failure mode (FM) are available in Appendix A, with specific examples in Appendix N.   We acknowledge that some MAS failures can stem from fundamental limitations of current LLMs, such as hallucination or instruction following. However, in developing MAST, we focus on identifying failure patterns where improvements in system design, agent coordination, and verification can offer room to improve the reliability of MAS, often independently of or complementary to advancements in the base models themselves. We now discuss each failure category (FC) in MAST and its implications.   FC1. System Design Issues. Failures originate from system design decisions, and poor or ambiguous prompt specifications. �. Insight 1. MAS failure is not merely a function of challenges in the underlying model; a well-designed MAS can result in performance gain when using the same underlying model.",
+      "score": 0.6029836397912611,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 7
+    },
+    {
+      "text": "%)   Failure Modes:   Figure 4: Distribution of failure in MAST-Data with MAST labels on total 210 traces. This plot visualizes the failure distributions of the first 30 traces for each system. As the specific tasks and benchmarks may differ across the MAS configurations shown, these results are intended to illustrate system-specific failure profiles rather than to serve as a performance comparison across MAS.   We now discuss the broader implications and usage of MAST-Data and MAST. MAST-Data, with its annotations grounded in MAST, provides crucial empirical evidence, while MAST offers a foundational framework and practical tool for understanding, debugging, and ultimately improving MAS. By   8concretely defining failure modes and providing a large-scale dataset of their occurrences, our work outlines the challenges in building reliable MAS and opens targeted research problems for the community.   5.1 Failure Breakdown in MAST-Data   Our analysis of MAST-Data reveals that failure distributions differ markedly across various MAS, often reflecting their unique architectural characteristics and design philosophies.",
+      "score": 0.5984391771472729,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 8
+    },
+    {
+      "text": "Moreover, this displays another usage of MAST, which is as well as an analysis tool after execution, it can serve as a debugging tool for future improvements as it shows which failure modes particular augmentations to the system can solve or miss, guiding future intervention decisions.   271.1 1.2 1.3 1.4 1.5 2.1 2.2 2.3 2.4 2.5 2.6 3.1 3.2 3.3   Failure Mode   0   20   40   60   80   100   120   140   160   Nu m   be r o   f F ai   lu re   s   133   104   136   118   134 128 130 130 128   41   135 130   45   130   117   104   168   133   165   147 147 153   144   46   159   145   47   143   24 21   50   36 40 39   34 37 38   12   45   38   10   38   Number of Failures by Failure Mode - Intervention Comparison Original Prompt Intervention Topology Intervention   1. System Design Issues 2.",
+      "score": 0.589377631627528,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 27
+    },
+    {
+      "text": "50   60   N um   be r    of  F   ai lu   re s   22   13   1   36   24   1 3 1   1617   6 3 1   36   26   15   7   52 57   16 13   Claude GPT4o   1. System Design Issues2. Interagent Misalignment 3. Verification Issues Failure Category   0   20   40   60   80   N um   be r    of  F   ai lu   re s 63   38   58   47   83 77Claude GPT4o   Failure Mode Distribution Comparison: Effect of Underlying LLM   Figure 8: Comparison on MAST failure modes and categories on ProgramDev-v2 dataset explained in Section D to analyze LLM choice effect.",
+      "score": 0.5786044971720238,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 23
+    },
+    {
+      "text": "This plot visualizes the failure distributions of the first 30 traces for each system. As the specific tasks and benchmarks may differ across the MAS configurations shown, these results are intended to illustrate system-specific failure profiles rather than to serve as a performance comparison across MAS.   We now discuss the broader implications and usage of MAST-Data and MAST. MAST-Data, with its annotations grounded in MAST, provides crucial empirical evidence, while MAST offers a foundational framework and practical tool for understanding, debugging, and ultimately improving MAS. By   8concretely defining failure modes and providing a large-scale dataset of their occurrences, our work outlines the challenges in building reliable MAS and opens targeted research problems for the community.   5.1 Failure Breakdown in MAST-Data   Our analysis of MAST-Data reveals that failure distributions differ markedly across various MAS, often reflecting their unique architectural characteristics and design philosophies. For example, as illustrated in Figure 4, we observe specific patterns: AppWorld frequently suffers from premature terminations (FM-3.1), potentially due to its star topology and lack of a predefined workflow making termination conditions less obvious; OpenManus exhibits a tendency towards step repetition (FM- 1.3); and HyperAgent could benefit from addressing its dominant failure modes of step repetition (FM-1.3) and incorrect verification (FM-3.3).",
+      "score": 0.5726008769004852,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 8
+    }
+  ],
+  "latency_seconds": 0.8254647919966374,
+  "usage": {
+    "prompt_tokens": 1518,
+    "completion_tokens": 29,
+    "total_tokens": 1547
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.7499999999625,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.979653790896783,
+    "factual_correctness": 0.67
+  }
+}

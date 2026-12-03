@@ -1,0 +1,64 @@
+{
+  "question": "What are the three main architectural components that Generative Agents uses to turn experiences into behavior?",
+  "latency_seconds": 1.1199512910097837,
+  "response": {
+    "id": "chatcmpl-839096e9-83ec-4407-a215-3c06f311b585",
+    "object": "chat.completion",
+    "created": 1796239653,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The three main architectural components that Generative Agents uses to turn experiences into behavior are:\n\n1. **Memory Stream**: A long-term memory module that records, in natural language, a comprehensive list of the agent’s experiences.\n2. **Memory Retrieval Model**: Combines relevance, recency, and importance to surface the records needed to inform the agent’s moment-to-moment behavior.\n3. **Large Language Model**: Leverages a large language model to reason over everything in the architecture as a natural language description."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 106,
+      "total_tokens": 1789
+    },
+    "contexts": [
+      {
+        "text": "In this scenario, the end user only set Isabella’s initial intent to throw a party and Maria’s crush on Klaus: the social behaviors of spreading the word, decorating, asking each other out, arriving at the party, and interacting with each other at the party were initiated by the agent architecture.UIST ’23, October 29-November 1, 2023, San Francisco, CA, USA J.S. Park, J.C. O’Brien, C.J. Cai, M.R. Morris, P. Liang, M.S. Bernstein   Figure 5: Our generative agent architecture. Agents perceive their environment, and all perceptions are saved in a comprehensive record of the agent’s experiences called the memory stream. Based on their perceptions, the architecture retrieves relevant memories and uses those retrieved actions to determine an action. These retrieved memories are also used to form longer-term plans and create higher-level reflections, both of which are entered into the memory stream for future use.   4 GENERATIVE AGENT ARCHITECTURE Generative agents aim to provide a framework for behavior in an open world: one that can engage in interactions with other agents and react to changes in the environment. Generative agents take their current environment and past experiences as input and gener- ate behavior as output. Underlying this behavior is a novel agent ar- chitecture that combines a large language model with mechanisms for synthesizing and retrieving relevant information to condition the language model’s output.",
+        "score": 0.6322572223067214,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 7
+      },
+      {
+        "text": "Generative agents take their current environment and past experiences as input and gener- ate behavior as output. Underlying this behavior is a novel agent ar- chitecture that combines a large language model with mechanisms for synthesizing and retrieving relevant information to condition the language model’s output. Without these mechanisms, large language models can output behavior, but the resulting agents may not react based on the agent’s past experiences, may not make important inferences, and may not maintain long-term coherence. Challenges with long-term planning and coherence remain [19] even with today’s most performant models such as GPT-4. Because generative agents produce large streams of events and memories that must be retained, a core challenge of our architecture is to ensure that the most relevant pieces of the agent’s memory are retrieved and synthesized when needed.   At the center of our architecture is the memory stream, a data- base that maintains a comprehensive record of an agent’s experi- ence. From the memory stream, records are retrieved as relevant to plan the agent’s actions and react appropriately to the environment. Records are recursively synthesized into higher- and higher-level reflections that guide behavior. Everything in the architecture is recorded and reasoned over as a natural language description, al- lowing the architecture to leverage a large language model.   Our current implementation utilizes the gpt3.5-turbo version of ChatGPT [77].",
+        "score": 0.5769137673744592,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 8
+      },
+      {
+        "text": "In this paper, we introduce generative agents—agents that draw on generative models to simulate believable human behavior—and   demonstrate that they produce believable simulacra of both in- dividual and emergent group behavior. Generative agents draw a wide variety of inferences about themselves, other agents, and their environment; they create daily plans that reflect their char- acteristics and experiences, act out those plans, react, and re-plan when appropriate; they respond when the end user changes their environment or commands them in natural language. For instance, generative agents turn off the stove when they see that their break- fast is burning, wait outside the bathroom if it is occupied, and stop to chat when they meet another agent they want to talk to.1 A society full of generative agents is marked by emergent social dynamics where new relationships are formed, information diffuses, and coordination arises across agents.   To enable generative agents, we describe an agent architecture that stores, synthesizes, and applies relevant memories to generate believable behavior using a large language model. Our architecture comprises three main components. The first is the memory stream, a long-term memory module that records, in natural language, a comprehensive list of the agent’s experiences. A memory retrieval model combines relevance, recency, and importance to surface the records needed to inform the agent’s moment-to-moment behavior.",
+        "score": 0.5665730844203627,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 2
+      },
+      {
+        "text": "However, believable agents require conditioning not only on their current environment but also on a vast amount of past experience, which is a poor fit (and as of today, impossi- ble due to the underlying models’ limited context window) using first-order prompting. Recent studies have attempted to go beyond first-order prompting by augmenting language models with a static knowledge base and an information retrieval scheme [53] or with a simple summarization scheme [104]. This paper extends these ideas to craft an agent architecture that handles retrieval where past experience is dynamically updated at each time step and mixed with agents’ current context and plans, which may either reinforce or contradict each other.   3 GENERATIVE AGENT BEHAVIOR AND INTERACTION   To illustrate the affordances of generative agents, we instantiate them as characters in a simple sandbox world reminiscent of The Sims [7]. This sprite-based sandbox game world, Smallville, evokes a small town environment. In this section, we will walk through the affordances and interactions with generative agents in Smallville and describe how the agents behave within it. Then, in Section 4, we will introduce our generative agent architecture that powers these affordances and interactions. In Section 5, we will describe theGenerative Agents UIST ’23, October 29-November 1, 2023, San Francisco, CA, USA   Figure 2: The Smallville sandbox world, with areas labeled.",
+        "score": 0.5637868541464852,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 4
+      },
+      {
+        "text": "Everything in the architecture is recorded and reasoned over as a natural language description, al- lowing the architecture to leverage a large language model.   Our current implementation utilizes the gpt3.5-turbo version of ChatGPT [77]. We expect that the architectural basics of genera- tive agents—memory, planning, and reflection—will likely remain the same as language models improve. Newer language models (e.g., GPT-4) will continue to expand the expressive power and performance of the prompts that underpin generative agents. As of writing, however, GPT-4’s API was invitation-only, so our agents use ChatGPT.   4.1 Memory and Retrieval Challenge: Creating generative agents that can simulate human behavior requires reasoning about a set of experiences that is far larger than what should be described in a prompt, as the full mem- ory stream can distract the model and does not even currently fit into the limited context window. Consider the Isabella agent an- swering the question, “What are you passionate about these days?” Summarizing all of Isabella’s experiences to fit in the limited con- text window of the language model produces an uninformative response, where Isabella discusses topics such as collaborations for events and projects and cleanliness and organization in a cafe.",
+        "score": 0.5627179992679427,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf"
+    ]
+  }
+}

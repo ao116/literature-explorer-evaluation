@@ -1,0 +1,89 @@
+{
+  "id": "Q021",
+  "judge_name": "small",
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "prompt_version": "2.0",
+  "input": {
+    "id": "Q021",
+    "question": "What does Theorem 1 establish in On the Theoretical Limitations of Embedding-Based Retrieval, and what practical conclusion does the paper draw from the gamma = 0.1 illustration?",
+    "reference_answer": "For n unit document vectors and unit query vectors, if every k-subset (1 ≤ k < n) can be separated from its complement by a score gap of at least 2γ, then d ≥ log(binomial(n,k))/log(1+1/γ). At γ = 0.1 the denominator is log(11). For some n and k even this necessary lower bound exceeds dimensions used in practice; it is not a sufficient dimension or a prediction for every query.",
+    "generated_answer": "I don't know.",
+    "retrieved_contexts": [
+      {
+        "rank": 1,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "text": "Published as a conference paper at ICLR 2026   ON THE THEORETICAL LIMITATIONS OF EMBEDDING-BASED RETRIEVAL   Orion Weller1,2 Michael Boratko1 Iftekhar Naim1 Jinhyuk Lee1   1Google DeepMind, 2Johns Hopkins University   oweller@cs.jhu.edu,jinhyuklee@google.com   ABSTRACT   Vector embeddings have been tasked with an ever-increasing set of retrieval tasks over the years, with a nascent rise in using them for reasoning, instruction-following, coding, and more. These new benchmarks push embeddings to work for any query and any notion of relevance that could be given. While prior works have pointed out theoretical limitations of vector embeddings, there is a common assumption that these difficulties are exclusively due to unrealistic queries, and those that are not can be overcome with better training data and larger models. In this work, we demonstrate that we may encounter these theoretical limitations in realistic settings with extremely simple queries. We connect known results in learning theory, showing that the number of top-k subsets of documents capable of being returned as the result of some query is limited by the dimension of the embedding. We empirically show that this holds true even if we directly optimize on the test set with free parameterized embeddings."
+      },
+      {
+        "rank": 2,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "text": "We note that all of these options have various trade-offs and none provide a clear path to solving this problem as-is. We leave it to future work to develop new techniques to mitigate these issues: perhaps through one of these alterative categories or through new ideas around single-vector models that can resolve the underlying issue (potentially through techniques such as hyperencoders (Killingback et al., 2025) or other future work on single vector architectures yet to be developed).   6 CONCLUSION   We introduce the LIMIT dataset, which highlights a fundamental limitation of embedding models. We provide a theoretical connection which shows that, for a fixed embedding dimension there will be some set of documents such that certain sets are unattainable as top-k sets. We show these theoretical results hold empirically, through best case optimization of the vectors themselves, and make a practical connection to existing state-of-the-art models by creating a realistic and simple instantiation of the theory, called LIMIT, that these models cannot solve. Our results imply that the community should reconsider how instruction-based retrieval will impact future retrievers.   LIMITATIONS   Although our experiments provide theoretical insight for the most common type of embedding model (single vector) they do not hold necessarily for other architectures, such as multi-vector models. Although we showed initial empirical results with non-single vector models, we leave it to future work to extend our theoretical connections to these settings."
+      },
+      {
+        "rank": 3,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "text": "We empirically show that this holds true even if we directly optimize on the test set with free parameterized embeddings. We then create a realistic dataset called LIMIT that stress tests embedding models based on these theoretical results, and observe that even state-of-the-art models fail on this dataset despite the simple nature of the task. Our work shows the limits of embedding models under the existing single vector paradigm and calls for future research to develop new techniques that can resolve this fundamental limitation.   1 INTRODUCTION   Over the last two decades, information retrieval (IR) has moved from models dominated by sparse techniques (such as BM25 Robertson et al. (1995)) to those that use neural language models (LM) as their backbones (Lee et al., 2019; Craswell et al., 2020; Izacard et al., 2021; Wang et al., 2022). These neural models are predominantly used in a single vector capacity, where they output a single embedding representing the entire input (also known as dense retrieval). These embedding models are capable of generalizing to new retrieval datasets and have been tasked with solving increasingly complicated retrieval problems (Thakur et al., 2021; Enevoldsen et al., 2025; Lee et al., 2025)."
+      },
+      {
+        "rank": 4,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "text": "We find that there exists a crucial point for each embedding dimension (d) where the number of documents is too large for the embedding dimension to encode all combinations. We then gather these crucial points for a variety of d and show that this relationship can be modeled empirically with a polynomial function.   We also go one step further and construct a realistic but simple dataset based on these theoretical limitations (called LIMIT).1 Despite the simplicity of the task (e.g., who likes Apples? and Jon likes Apples, ...), we find it is very difficult for even state-of-the-art embedding models (Lee et al., 2025; Zhang et al., 2025) on MTEB (Enevoldsen et al., 2025), and practically impossible for models with small embedding dimensions using standard optimization techniques.   Overall, our work contributes: (1) a theoretical basis for the fundamental limitations of embedding models, (2) a best-case empirical analysis showing that this proof holds for any dataset instantiation (by free embedding optimization), and (3) a simple real-world natural language instantiation called LIMIT that even state-of-the-art embedding models cannot solve.   These results imply interesting findings for the community: on one hand we see neural embedding models becoming immensely successful. However, academic benchmarks test only a small amount of the queries that could be issued (and these queries are often overfitted to), hiding these limitations."
+      },
+      {
+        "rank": 5,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "text": "Although models cannot solve these benchmarks yet, the community has proposed these problems in order to push the boundaries of what dense retrievers are capable of—which is now implicitly every task that could be defined.   Rather than proposing empirical benchmarks to gauge what embedding models can achieve, we seek to understand at a more fundamental level what the limitations are. Since embedding models use   1   ar X   iv :2   50 8.   21 03   8v 2   [ cs   .I R   ] 1   2 M   ar 2   02 6         https://arxiv.org/abs/2508.21038v2Published as a conference paper at ICLR 2026   d1 d2 d3 d4 d5 d6 d7 d8 d9   …   …   …   q1 q2 q3   Jo n   Query-Document Relevance LIMIT: A real-world instantiation   Quokkas   Random Attributes   Apples   Can embeddings represent all combinations of relevance?   Who likes Quokkas?   O vi d   Jon Durben likes Quokkas and Apples.   Ovid Rahm likes Quokkas and Rabbits.   Leslie Laham likes Apples and Candy.   … Le sl ie   Figure 1: A depiction of the LIMIT dataset creation process, based on theoretical limitations."
+      }
+    ],
+    "assigned_scores": {
+      "faithfulness": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_relevancy": 0.0,
+      "factual_correctness": 0.0
+    },
+    "focus_metrics": [
+      "faithfulness"
+    ]
+  },
+  "explanation": "### **1. Faithfulness**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** The generated answer is \"I don't know.\" This is a non-substantive response that contains no factual claims. Since there are no claims to evaluate against the retrieved contexts, the numerator (supported claims) is 0.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None. In RAG evaluation, if an answer contains zero claims, the faithfulness (the fraction of supported claims) is mathematically 0/0 or 0 depending on the implementation's handling of empty claim sets. Given the lack of information, 0.0 is the standard representation.\n*   **Suggested score:** 0.0\n\n---\n\n### **2. Context Precision**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** To calculate Context Precision, we must identify which retrieved passages contain the information needed to answer the question (specifically the mathematical definition of Theorem 1 and the $\\gamma = 0.1$ illustration). \n    *   The question asks for the content of \"Theorem 1\" and the \"$\\gamma = 0.1$ illustration.\"\n    *   Reviewing the retrieved contexts (Ranks 1–5): While the contexts discuss the *existence* of theoretical limitations and the \"LIMIT\" dataset, **none of the provided snippets actually contain the text of \"Theorem 1\" or the specific mathematical formula/conclusion related to $\\gamma = 0.1$.** The snippets provide the abstract, introduction, and conclusion, but the specific theorem and its quantitative results are missing from these specific pages.\n    *   Since no passages are relevant to the specific technical details requested, the precision is 0.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** If the evaluator expected the model to \"know\" the paper from general knowledge rather than the provided snippets, they might disagree; however, based strictly on the provided context, the information is absent.\n*   **Suggested score:** 0.0\n\n---\n\n### **3. Context Recall**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** Context Recall measures how much of the reference answer is covered by the retrieved contexts.\n    *   **Reference Claims:** \n        1. Theorem 1 formula: $d \\ge \\log(\\text{binomial}(n,k))/\\log(1+1/\\gamma)$.\n        2. For $\\gamma = 0.1$, denominator is $\\log(11)$.\n        3. Conclusion: The lower bound can exceed dimensions used in practice, but it is not a sufficient dimension/prediction for every query.\n    *   **Retrieved Contexts:** As noted in the Precision assessment, the specific mathematical formulation of Theorem 1 and the $\\gamma = 0.1$ specifics are not present in the provided text segments.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None.\n*   **Suggested score:** 0.0\n\n---\n\n### **4. Answer Relevancy**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** The question asks for specific technical details. The answer \"I don't know\" does not address the question. While Ragas uses embedding similarity to calculate this, a \"noncommittal\" or \"I don't know\" answer inherently fails to provide information that can be mapped back to the original query's intent.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None.\n*   **Suggested score:** 0.0\n\n---\n\n### **5. Factual Correctness**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** \n    *   **Generated Claims (TP/FP):** The answer \"I don't know\" contains no factual claims. Therefore, TP = 0 and FP = 0.\n    *   **Missing Reference Claims (FN):** All claims in the reference answer are missing from the generated answer.\n    *   **F1 Calculation:** $2 * 0 / (2 * 0 + 0 + \\text{FN}) = 0$.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None.\n*   **Suggested score:** 0.0",
+  "raw_response": {
+    "id": "chatcmpl-99a55553-7276-9f03-a2be-428267a88e1e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "### **1. Faithfulness**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** The generated answer is \"I don't know.\" This is a non-substantive response that contains no factual claims. Since there are no claims to evaluate against the retrieved contexts, the numerator (supported claims) is 0.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None. In RAG evaluation, if an answer contains zero claims, the faithfulness (the fraction of supported claims) is mathematically 0/0 or 0 depending on the implementation's handling of empty claim sets. Given the lack of information, 0.0 is the standard representation.\n*   **Suggested score:** 0.0\n\n---\n\n### **2. Context Precision**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** To calculate Context Precision, we must identify which retrieved passages contain the information needed to answer the question (specifically the mathematical definition of Theorem 1 and the $\\gamma = 0.1$ illustration). \n    *   The question asks for the content of \"Theorem 1\" and the \"$\\gamma = 0.1$ illustration.\"\n    *   Reviewing the retrieved contexts (Ranks 1–5): While the contexts discuss the *existence* of theoretical limitations and the \"LIMIT\" dataset, **none of the provided snippets actually contain the text of \"Theorem 1\" or the specific mathematical formula/conclusion related to $\\gamma = 0.1$.** The snippets provide the abstract, introduction, and conclusion, but the specific theorem and its quantitative results are missing from these specific pages.\n    *   Since no passages are relevant to the specific technical details requested, the precision is 0.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** If the evaluator expected the model to \"know\" the paper from general knowledge rather than the provided snippets, they might disagree; however, based strictly on the provided context, the information is absent.\n*   **Suggested score:** 0.0\n\n---\n\n### **3. Context Recall**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** Context Recall measures how much of the reference answer is covered by the retrieved contexts.\n    *   **Reference Claims:** \n        1. Theorem 1 formula: $d \\ge \\log(\\text{binomial}(n,k))/\\log(1+1/\\gamma)$.\n        2. For $\\gamma = 0.1$, denominator is $\\log(11)$.\n        3. Conclusion: The lower bound can exceed dimensions used in practice, but it is not a sufficient dimension/prediction for every query.\n    *   **Retrieved Contexts:** As noted in the Precision assessment, the specific mathematical formulation of Theorem 1 and the $\\gamma = 0.1$ specifics are not present in the provided text segments.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None.\n*   **Suggested score:** 0.0\n\n---\n\n### **4. Answer Relevancy**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** The question asks for specific technical details. The answer \"I don't know\" does not address the question. While Ragas uses embedding similarity to calculate this, a \"noncommittal\" or \"I don't know\" answer inherently fails to provide information that can be mapped back to the original query's intent.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None.\n*   **Suggested score:** 0.0\n\n---\n\n### **5. Factual Correctness**\n\n*   **Assigned Score:** 0.0\n*   **Evidence-based Assessment:** \n    *   **Generated Claims (TP/FP):** The answer \"I don't know\" contains no factual claims. Therefore, TP = 0 and FP = 0.\n    *   **Missing Reference Claims (FN):** All claims in the reference answer are missing from the generated answer.\n    *   **F1 Calculation:** $2 * 0 / (2 * 0 + 0 + \\text{FN}) = 0$.\n*   **Whether the score appears justified:** Yes.\n*   **Possible reasons for disagreement:** None.\n*   **Suggested score:** 0.0",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [],
+          "reasoning": null
+        },
+        "stop_reason": 106,
+        "token_ids": null
+      }
+    ],
+    "created": 1796303440,
+    "model": "wnofibsjlomanbprgbdp",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 973,
+      "prompt_tokens": 2356,
+      "total_tokens": 3329,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "prompt_logprobs": null,
+    "prompt_token_ids": null
+  }
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "test_name": "whitespace_question",
+    "attempt": 1,
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "   "
+        }
+      ]
+    },
+    "status_code": 502,
+    "latency_seconds": 0.19769516699307133,
+    "response": {
+      "error": {
+        "message": "upstream error: ValidationException: An error occurred (ValidationException) when calling the Retrieve operation: Query text must not be blank when no image is provided."
+      }
+    }
+  },
+  {
+    "test_name": "whitespace_question",
+    "attempt": 2,
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "   "
+        }
+      ]
+    },
+    "status_code": 502,
+    "latency_seconds": 0.15277912499732338,
+    "response": {
+      "error": {
+        "message": "upstream error: ValidationException: An error occurred (ValidationException) when calling the Retrieve operation: Query text must not be blank when no image is provided."
+      }
+    }
+  },
+  {
+    "test_name": "whitespace_question",
+    "attempt": 3,
+    "payload": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "   "
+        }
+      ]
+    },
+    "status_code": 502,
+    "latency_seconds": 0.12838858300528955,
+    "response": {
+      "error": {
+        "message": "upstream error: ValidationException: An error occurred (ValidationException) when calling the Retrieve operation: Query text must not be blank when no image is provided."
+      }
+    }
+  },
+  {
+    "test_name": "invalid_message_format",
+    "attempt": 1,
+    "payload": {
+      "messages": "invalid"
+    },
+    "status_code": 502,
+    "latency_seconds": 0.33998895800323226,
+    "response": "Internal Server Error"
+  },
+  {
+    "test_name": "invalid_message_format",
+    "attempt": 2,
+    "payload": {
+      "messages": "invalid"
+    },
+    "status_code": 502,
+    "latency_seconds": 0.10961441599647515,
+    "response": "Internal Server Error"
+  },
+  {
+    "test_name": "invalid_message_format",
+    "attempt": 3,
+    "payload": {
+      "messages": "invalid"
+    },
+    "status_code": 502,
+    "latency_seconds": 0.10586166600114666,
+    "response": "Internal Server Error"
+  }
+]

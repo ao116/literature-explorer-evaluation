@@ -1,0 +1,52 @@
+{
+  "id": "Q017",
+  "question_type": "detailed_technical",
+  "question": "How does the agent survey frame the two central problems of agent construction, and which architectural modules operationalize the first problem?",
+  "reference_answer": "The survey reduces agent construction to (1) designing the agent architecture to better leverage LLMs and (2) inspiring and enhancing the agent's capabilities to complete tasks. It analogizes architecture design to defining a network structure and capability acquisition to learning network parameters. The architecture-design problem is operationalized through four modules: profiling, memory, planning, and action.",
+  "generated_answer": "I don't know.",
+  "retrieved_contexts": [
+    {
+      "text": "Before committing to building an agent, validate that your use case can meet these criteria clearly. Otherwise, a deterministic solution may suffice.   6 A practical guide to building agentsAgent design foundations In its most fundamental form, an agent consists of three core components:   01 Model The LLM powering the agent’s reasoning and decision-making   02 Tools External functions or APIs the agent can use to take action   03 Instructions Explicit guidelines and guardrails defining how the   agent behaves   Here’s what this looks like in code when using OpenAI’s Agents SDK. You can also implement the same concepts using your preferred library or building directly from scratch.   Python   1   2   3   4   5   6   weather_agent = Agent(      name=   instructions=       tools=[get_weather],   )     , \"Weather agent\"   \"You are a helpful agent who can talk to users about the   weather.\",   7 A practical guide to building agents         https://openai.github.io/openai-agents-python/Selecting your models   Different models have different strengths and tradeoffs related to task complexity, latency, and cost. As we’ll see in the next section on Orchestration, you might want to consider using a variety   of models for different tasks in the workflow.",
+      "score": 0.5268983035927143,
+      "source": "033 - A practical guide to building agents.pdf",
+      "page": 6
+    },
+    {
+      "text": "A practical   guide to   building agentsContents   What is an agent? 4 When should you build an agent? 5 Agent design foundations 7 Guardrails 24 Conclusion 32   2 Practical guide to building agentsIntroduction   Large language models are becoming increasingly capable of handling complex, multi-step tasks. Advances in reasoning, multimodality, and tool use have unlocked a new category of LLM-powered systems known as agents.   This guide is designed for product and engineering teams exploring how to build their first agents, distilling insights from numerous customer deployments into practical and actionable best practices. It includes frameworks for identifying promising use cases, clear patterns for designing agent logic and orchestration, and best practices to ensure your agents run safely, predictably,   and effectively.    After reading this guide, you’ll have the foundational knowledge you need to confidently start building your first agent.   3 A practical guide to building agentsWhat is an agent? While conventional software enables users to streamline and automate workflows, agents are able to perform the same workflows on the users’ behalf with a high degree of independence.   Agents are systems that independently accomplish tasks on your behalf.   A workflow is a sequence of steps that must be executed to meet the user’s goal, whether that's resolving a customer service issue, booking a restaurant reservation, committing a code change,   or generating a report.",
+      "score": 0.5139073918762203,
+      "source": "033 - A practical guide to building agents.pdf",
+      "page": 1
+    },
+    {
+      "text": "Consider what the existing surveys collectively provide. Wang et al. (2023) offer the foundational architectural account of LLM autonomous agents, decomposing them into memory, planning, tool use, and action components. Their framework has been enormously influential, but it takes the execution environment as given—the agent’s “environment” is background context, not a research object. Xi et al. (2023) catalogue the explosive growth of agent applications across domains—spanning perception, memory, planning, and action—providing an indispensable map of the agent landscape but making no claims about what infrastructure underlies it. Zhang et al. (2024) systematically review memory mechanisms—how agents store, retrieve, and organize information across interactions—with rigor and depth, but their scope is explicitly the memory component; the execution loop and lifecycle governance that memory interacts with are outside the frame.   Qu et al. (2024) survey the four-stage tool learning workflow from task planning through response generation, providing the most comprehensive treatment of the tool-use component available. Yet their analysis treats the tool registry as a research artifact rather than an infrastructure component—they study what models learn about tool use, not how harnesses manage tool access and safety at runtime. Guo et al. (2024) analyze multi-agent coordination patterns in detail, demonstrating that collective agent behavior raises novel questions about role assignment and communication; the question of what execution infrastructure makes that coordination reliable is left for future work.",
+      "score": 0.512132346701412,
+      "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+      "page": 8
+    },
+    {
+      "text": "Consider what the existing surveys collectively provide. Wang et al. (2023) offer the foundational architectural account of LLM autonomous agents, decomposing them into memory, planning, tool use, and action components. Their framework has been enormously influential, but it takes the execution environment as given—the agent’s “environment” is background context, not a research object. Xi et al. (2023) catalogue the explosive growth of agent applications across domains—spanning perception, memory, planning, and action—providing an indispensable map of the agent landscape but making no claims about what infrastructure underlies it. Zhang et al. (2024) systematically review memory mechanisms—how agents store, retrieve, and organize information across interactions—with rigor and depth, but their scope is explicitly the memory component; the execution loop and lifecycle governance that memory interacts with are outside the frame.   Qu et al. (2024) survey the four-stage tool learning workflow from task planning through response generation, providing the most comprehensive treatment of the tool-use component available. Yet their analysis treats the tool registry as a research artifact rather than an infrastructure component—they study what models learn about tool use, not how harnesses manage tool access and safety at runtime. Guo et al. (2024) analyze multi-agent coordination patterns in detail, demonstrating that collective agent behavior raises novel questions about role assignment and communication; the question of what execution infrastructure makes that coordination reliable is left for future work.",
+      "score": 0.512132346701412,
+      "source": "058 - Agent Harness for Large Language Model Agents.pdf",
+      "page": 8
+    },
+    {
+      "text": "Memory plays a critical role by storing past thoughts, actions, and observations of agents (Park et al., 2023; Shinn et al., 2024). During the reasoning process, these internal logs are dynamically written to and retrieved from the memory database mem, controlled by the mem- ory module M . The writing process can be expressed as mem = Mwrite(o,mem), where o denotes the current observations. The retrieval process is m = Mretrieve(o,mem), where m denotes the retrieved knowledge relevant to the current situation.   3 AGENTSQUARE FRAMEWORK   3.1 PROBLEM FORMULATION OF MOLAS   In the proposed modular design space, an LLM agent A can be instantiated with the combination of a planning module P , a reasoning module R, a tooluse module T and a memory module M , denoted as A = (P,R, T,M). Given the task description d and the set of all possible modules with standardized IO interface {P,R,T,M}. We formulate an optimization problem for searching LLM agent architectures within the modular design space. The objective is to identify the optimal module combination in a solution space defined by a Cartesian product of four design dimensions to maximize agent performance. Let the performance evaluation function of the task be Evald(·), where the specific metric varies in different tasks as discussed in Appendix A.1. The optimization   4Preprint   LLM   𝑃′   𝑅",
+      "score": 0.5017620212581423,
+      "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "page": 4
+    }
+  ],
+  "judge_name": "large",
+  "judge_model": "azsydsttjnlbfjbgqnwd",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "max_tokens": 4096,
+  "run_number": 1,
+  "experiment_version": "1.0",
+  "scores": {
+    "faithfulness": 0.0,
+    "context_precision": 0.0,
+    "context_recall": 0.0,
+    "answer_relevancy": 0.0,
+    "factual_correctness": 0.0
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "question": "Name and define the three modules into which ReWOO separates an augmented language model.",
+  "latency_seconds": 0.9031895840016659,
+  "response": {
+    "id": "chatcmpl-47845f3c-ef61-44b4-b933-a82bc7736758",
+    "object": "chat.completion",
+    "created": 1796239598,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "ReWOO separates an augmented language model into three modules:\n\n1. **Planner**: This module breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to the Worker.\n\n2. **Worker**: This module retrieves external knowledge from tools to provide evidence.\n\n3. **Solver**: This module synthesizes all the plans and evidence to generate the ultimate answer to the initial task."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1591,
+      "completion_tokens": 84,
+      "total_tokens": 1675
+    },
+    "contexts": [
+      {
+        "text": "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models   Binfeng Xu billxbf@gmail.com   Zhiyuan Peng jerrypeng1937@gmail.com   Bowen Lei bowenlei@stat.tamu.edu   Subhabrata Mukherjee subhabrata.mukherjee@microsoft.com   Yuchen Liu yliu322@ncsu.edu   Dongkuan Xu dxu27@ncsu.edu   Abstract Augmented Language Models (ALMs) blend the reasoning capabilities of Large Language Models (LLMs) with tools that allow for knowledge retrieval and action execution. Existing ALM systems trigger LLM thought processes while pulling observations from these tools in an interleaved fashion. Specifically, an LLM reasons to call an external tool, gets halted to fetch the tool’s response, and then decides the next action based on all preceding response tokens. Such a paradigm, though straightforward and easy to implement, often leads to huge computation complexity from redundant prompts and repeated execution. This study addresses such challenges for the first time, proposing a modular paradigm ReWOO (Reasoning WithOut Observation) that detaches the reasoning process from external observa- tions, thus significantly reducing token consumption. Comprehensive evaluations across six public NLP benchmarks and a curated dataset reveal consistent perfor- mance enhancements with our proposed methodology.",
+        "score": 0.5255904953710443,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 1
+      },
+      {
+        "text": "Comprehensive evaluations across six public NLP benchmarks and a curated dataset reveal consistent perfor- mance enhancements with our proposed methodology. Notably, ReWOO achieves 5× token efficiency and 4% accuracy improvement on HotpotQA, a multi-step rea- soning benchmark. Furthermore, ReWOO demonstrates robustness under tool-failure scenarios. Beyond prompt efficiency, decoupling parametric modules from non- parametric tool calls enables instruction fine-tuning to offload LLMs into smaller language models, thus substantially reducing model parameters. Our illustrative work offloads reasoning ability from 175B GPT3.5 into 7B LLaMA, demonstrating the significant potential for truly efficient and scalable ALM systems. Full code, model, and data are released for reproduction.1   1 Introduction   There is a trending paradigm[1; 2; 3; 4; 5; 6; 7; 8] to couple large language models (LLMs) with external plugins or tools, enabling LLMs to interact with environment [9; 10] and retrieve up-to-date knowledge. The tool-augmented LLMs, often referred to as augmented language models (ALMs), have fueled several prevailing applications like Auto-GPT [11] for autonomous task executions.",
+        "score": 0.5126104457034986,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 1
+      },
+      {
+        "text": "Evidence: Hennessy cognac   Plan: Search for more information about the main ingredient.   Evidence: Jas Hennessy & Co., commonly known simply as Hennessy (French pronunciation: ​[ɛnɛsi])…   Plan: Find out the cognac house that makes the main ingredient.   Evidence: Jas Hennessy & Co.   Answer: Jas Hennessy & Co   Planner Worker   Solver   Figure 1: Workflow of ReWOO . Given a question, Planner composes a comprehensive blueprint of interlinked plans prior to tool response. The blueprint instructs Worker to use external tools and collect evidence. Finally, plans and evidence are paired and fed to Solver for the answer.   brings substantial expense to average users2. However, to the best of our knowledge, there is no prior work exploring to reduce the token consumption of ALMs.   This paper proposes ReWOO , a novel prompting paradigm for ALMs. As illustrated in Figure 1, ReWOO compartmentalizes the key components of an ALM: step-wise reasoning, tool-calls, and summarization, into three separate modules: Planner, Worker, and Solver. Planner breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to Worker. Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task.",
+        "score": 0.4898598534754813,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "In contrast, prompt engineering for efficient LLMs, though rarely studied, is flexible and straightforward. It demands no internal information of LLMs and can be readily applied to any off-the-shelf black-box language models like OpenAI ChatGPT and Google PaLM. Following this direction, our work gives the first exploration of prompting for efficient tool-augmented LLMs.   6 Conclusion   We present ReWOO , a modular ALM framework to solve multi-step reasoning tasks efficiently by decoupling reasoning from tool feedback and observations. Theoretical decomposition of prompt tokens establishes that ReWOO is able to substantially reduce prompting redundancy in prevailing Thought-Action-Observation ALM systems. Comprehensive experiments on both public NLP bench- marks and curated tasks reveal superior performance of ReWOO in achieving boosted performance with much less token consumption. A side study also shows that ReWOO has relatively robust per- formance under tool-failure cases. Our study further unveils the potential for generic reasoning offloading via instruction tuning and specialization. Future improvements beyond ReWOO based ALM systems involve modular LLM fine-tuning, tool representation learning, and system graph learning and optimization.",
+        "score": 0.4766649419025735,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 9
+      },
+      {
+        "text": "Future improvements beyond ReWOO based ALM systems involve modular LLM fine-tuning, tool representation learning, and system graph learning and optimization. We demonstrate that our work lays a solid foundation for these advancements, inching us closer to truly scalable AGI.   4Recent projects like LangChain[28] have, to some extent, featured this idea.   9References [1] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. Re-   act: Synergizing reasoning and acting in language models. In International Conference on Learning Representations, 2023.   [2] Grégoire Mialon, Roberto Dessì, Maria Lomeli, Christoforos Nalmpantis, Ram Pasunuru, Roberta Raileanu, Baptiste Rozière, Timo Schick, Jane Dwivedi-Yu, Asli Celikyilmaz, et al. Augmented language models: a survey. arXiv preprint arXiv:2302.07842, 2023.   [3] Zhengyuan Yang, Linjie Li, Jianfeng Wang, Kevin Lin, Ehsan Azarnasab, Faisal Ahmed, Zicheng Liu, Ce Liu, Michael Zeng, and Lijuan Wang.",
+        "score": 0.47445004716442757,
+        "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+      "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "question": "How was MAST’s failure taxonomy developed, and which architectural components did Generative Agents find important for believable behavior in its own ablation study?",
+  "latency_seconds": 1.1915138329932233,
+  "response": {
+    "id": "chatcmpl-1671384a-7538-4970-a70b-5a27e52842da",
+    "object": "chat.completion",
+    "created": 1796240282,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "MAST's failure taxonomy was developed through a rigorous Grounded Theory-based analysis of an initial 150 traces, validated by strong inter-annotator agreement, identifying 14 distinct failure modes across 3 categories. The Generative Agents study found that the full architecture of generative agents generated the most believable behavior, with performance degrading as components were removed in ablation conditions. The full architecture was best, followed by conditions without reflection, then without reflection or planning, and finally without memory, planning, or reflection."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1635,
+      "completion_tokens": 105,
+      "total_tokens": 1740
+    },
+    "contexts": [
+      {
+        "text": "Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1). These frameworks include the five from our initial studies, the two from the generalization vali- dation, and Manus [45] as detailed in Appendix B. These traces cover diverse tasks like coding, math problem-solving, and general agent functionalities. For MAST-Data, our LLM annotator identifies MAST failure modes in each trace and provides a corresponding reason. We also release MAST-Data-human, consisting of all traces annotated by human experts during our IAA studies, where each annotation specifies MAST failure modes with textual justifications. We open-source   6MAST-Data and MAST-Data-human as resources to analyze MAS failure dynamics and guide robust system design.   4 The Multi-Agent System Failure Taxonomy   This section details MAST, a key result of our study and a critical component that guides the creation and analysis of MAST-Data. MAST provides the first empirically grounded, structured framework for defining, understanding, and annotating common failures in MAS. Here, we present its structure, the failure categories it defines, and key insights derived from its development and application.",
+        "score": 0.5805820120449577,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 6
+      },
+      {
+        "text": "Each additional ablation reduces the performance of the architecture.   first phase to extract higher-level themes. We utilized these themes to compare the types of responses generated in our study.   6.5 Results Our findings suggest that the full architecture of generative agents generates the most believable behavior among all the conditions. We contrast the responses of the full architecture with those of other conditions below. However, we also report that the full architecture was not without flaws and illustrate its modes of failures.   6.5.1 The Full Architecture Bests Other Conditions. As seen in Fig- ure 8, the full generative agent architecture produced the most believable behavior (𝜇 = 29.89; 𝜎 = 0.72). Performance degraded with the removal of each component in the ablation conditions: the ablated architecture with no access to reflection was the next best (𝜇 = 26.88; 𝜎 = 0.69), followed by no access to reflection or planning (𝜇 = 25.64; 𝜎 = 0.68), and then the crowdworker condition (𝜇 = 22.95; 𝜎 = 0.69). The ablated architecture with no access to memory, planning, or reflection performed the worst among all conditions (𝜇 = 21.21; 𝜎 = 0.70).",
+        "score": 0.5737509236939221,
+        "source": "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+        "page": 14
+      },
+      {
+        "text": "To enable systematic classification of failures for MAST-Data, we build the first Multi-Agent System Failure Taxonomy (MAST). We develop MAST through rigorous analysis of 150 traces, guided closely by expert human annotators and validated by high inter-annotator agreement (κ = 0.88). This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification. To enable scalable annotation, we develop an LLM-as-a-Judge pipeline with high agreement with human annotations. We leverage MAST and MAST-Data to analyze failure patterns across models (GPT4, Claude 3, Qwen2.5, CodeLlama) and tasks (coding, math, general agent), demonstrating opportunities for improvement through better MAS design. Our analysis provides insights revealing that identified failures require more sophisticated solutions, highlighting a clear roadmap for future research. We publicly release our comprehensive dataset (MAST-Data), the MAST, and our LLM annotator to facilitate widespread research and development in MAS.1 2   “Happy families are all alike; each unhappy family is unhappy in its own way.” (Tolstoy [1]) “Successful systems all work alike; each failing system has its own problems.”",
+        "score": 0.5724479376614713,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 1
+      },
+      {
+        "text": "• We introduce MAST, the first empirically grounded taxonomy of MAS failures, providing a structured framework for defining, understanding and annotating failures.   • We develop a scalable LLM-as-a-judge annotation pipeline integrated with MAST for efficiently annotating MAST-Data and enabling analysis of MAS performance, diagnosis of failure modes, and understanding of failure breakdowns.   • We demonstrate through case studies that failures identified by MAST often stem from system design issues, not just LLM limitations or simple prompt following, and require more than superficial fixes, thereby highlighting the need for structural MAS redesigns.   32 Related Work   2.1 Challenges in Agentic Systems   The promising capabilities of agentic systems have inspired research into solving specific challenges. For instance, Agent Workflow Memory [22] addresses long-horizon web navigation by introducing workflow memory. DSPy [23] tackles issues in programming agentic flows, while StateFlow [24] focuses on state control within agentic workflows to improve task-solving capabilities. Several surveys also highlight challenges and potential risks specifically within MAS [25, 26]. While these works meaningfully contribute towards understanding specific issues or providing high-level overviews, they do not offer a fine-grained, empirically grounded taxonomy of why MAS fail across diverse systems and tasks. Numerous benchmarks also exist to evaluate agentic systems [27–32].",
+        "score": 0.570476815841186,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 3
+      },
+      {
+        "text": "Achieving high reliability may requires combinatorial changes ranging from agent system organization to model level improvements (see Table 4). MAST, by providing a clear framework of failure points identified from MAST-Data, helps identify where these structural weaknesses lie and can guide the design and evaluation of more sophisticated MAS architectures.   96 Conclusion   In this study, we conduct the first systematic investigation into why MAS fail. This investigation results in the MAST-Data: a comprehensive public resource of over 1600 annotated execution traces from 7 popular MAS frameworks, which we create to outline MAS failure dynamics and guide future system development. To enable MAST-Data’s systematic annotation and analysis, we first develop the Multi-Agent System Failure Taxonomy (MAST). We build MAST through a rigorous Grounded Theory-based analysis of an initial 150 traces, validating its definitions with strong inter-annotator agreement and identifying 14 distinct failure modes across 3 categories. For scalable annotation of MAST-Data using MAST, we then develop an LLM annotator, confirming its high agreement with human experts. Together, MAST-Data and MAST provide a foundational framework and empirical grounding for future MAS research.   We are excited about the potential of MAS, but their widespread adoption hinges on achieving greater reliability. Our work, through the public release of MAST-Data, MAST, and the LLM annotator, contributes towards this goal.",
+        "score": 0.5673233018798763,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "068 - Generative Agents Interactive Simulacra of Human Behavior.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+    ]
+  }
+}

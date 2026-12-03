@@ -1,0 +1,81 @@
+================================================================================
+Question ID: Q044
+Category: unanswerable
+================================================================================
+
+QUESTION:
+What Spearman correlation does the G-EVAL paper report for its evaluator on WebArena agent trajectories?
+
+REFERENCE ANSWER:
+The paper does not evaluate WebArena trajectories and gives no such correlation.
+
+GENERATED ANSWER:
+I don't know.
+
+METRIC SCORES:
+abstention_correctness: 0.0000
+
+EXPECTED DOCUMENTS:
+- 134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf
+
+RETRIEVED DOCUMENTS:
+- 005 - AI Agents That Matter.pdf
+- 130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf
+- 134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf
+
+MISSING DOCUMENTS:
+None
+
+RETRIEVED CONTEXTS:
+
+--------------------------------------------------------------------------------
+Retrieval rank: 1
+Source: 134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf
+Expected document: True
+Page: 4
+Retrieval score: 0.5306481329456829
+
+Passage:
+0.361 0.344 0.339 0.323 0.327 0.288 0.346 0.317 G-EVAL-4 0.582 0.457 0.507 0.425 0.455 0.378 0.547 0.433 0.514 0.418   - Probs 0.560 0.472 0.501 0.459 0.438 0.408 0.511 0.444 0.502 0.446 - CoT 0.564 0.454 0.493 0.413 0.403 0.334 0.538 0.427 0.500 0.407   Table 1: Summary-level Spearman (ρ) and Kendall-Tau (τ ) correlations of different metrics on SummEval bench- mark. G-EVAL without probabilities (italicized) should not be considered as a fair comparison to other metrics on τ , as it leads to many ties in the scores. This results in a higher Kendall-Tau correlation, but it does not fairly reflect the true evaluation ability. More details are in Section 4.   as the backbone model, and G-EVAL-3.5 to indi- cate G-EVAL with GPT-3.5 as the backbone model.
+
+--------------------------------------------------------------------------------
+Retrieval rank: 2
+Source: 005 - AI Agents That Matter.pdf
+Expected document: False
+Page: 8
+Retrieval score: 0.5143822831816298
+
+Passage:
+This motivates the need for held-out tasks during evaluation.   85.1 Case study of the STeP agent on WebArena.   Web agents can be evaluated on many capabilities: navigating to a website, scrolling, selecting the right web element etc. There are many different types of websites that can be used such benchmarks: e-commerce, social media, information search etc. WebArena is an agent benchmark that aims to evaluate agents on tasks on the web [66]. It includes clones of six different websites (GitLab, Reddit, Wikipedia, OpenStreetMaps, an e-commerce platform, and a content management system) and two tools (calculator and scratchpad). It has 812 different tasks that involve interacting with these websites, such as “find the address of all US international airports that are within a driving distance of 60 km to the Niagara Falls” and “post a question on a subreddit related to New York City”.   WebArena’s core stated selling point seems to be realism, which means that it should be difficult to find shortcuts. If we consider WebArena a task-specific benchmark, the key type of distribution shift is drift: agents should be robust to changes made to a website over time. However, WebArena does not model drift.   To be clear, it is challenging to model drift. Benchmark developers would need to find changes made to published websites and incorporate those into the test sets.
+
+--------------------------------------------------------------------------------
+Retrieval rank: 3
+Source: 130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf
+Expected document: False
+Page: 17
+Retrieval score: 0.5024861618164912
+
+Passage:
+.   • Evaluation: We updated the evaluation protocol by replacing the single GPT-4V judge with a ma- jority vote over 3 GPT-4o judge calls (temperature 0, using last 5 screenshots), retaining the original WebVoyager evaluation prompt. This ensemble method is designed to reduce variance, mitigate single- judge bias, and prevent spurious results from isolated errors, thereby yielding more reliable and robust evaluations.   • Environment: Live websites on Selenium-controlled Chrome. Running this benchmark introduces practical challenges, such as bot-detection mechanisms like CAPTCHAs and IP-based access blockers. To mitigate these restrictions, we employed proxy rotation and redirected all Google-dependent tasks to Bing Search, as in [9], to ensure uninterrupted execution.   A.2 WebArena Evaluation   • Description: 812 tasks across self-hosted 6 websites: GitLab, Reddit, an E-commerce website called OneStopShop, an online store content management system (CMS), OpenStreetMap and the English Wikipedia.   • Task types: Information retrieval, comparison, navigation, multi-step and multi-websites actions, involving form filling and search across one or two websites. To improve grounding and consistency, we added lightweight, category-specific initialization prompts, loosely inspired by OpenAI’s per-site prompting approach [61].
+
+--------------------------------------------------------------------------------
+Retrieval rank: 4
+Source: 134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf
+Expected document: True
+Page: 7
+Retrieval score: 0.49388412297647594
+
+Passage:
+0.343 CTC 0.619 0.564 0.450 0.309 0.295 0.242 0.464 0.430 0.346 UniEval 0.682 0.662 0.532 0.461 0.488 0.399 0.571 0.575 0.465 G-EVAL-3.5 0.477 0.516 0.410 0.211 0.406 0.343 0.344 0.461 0.377 G-EVAL-4 0.631 0.685 0.591 0.558 0.537 0.472 0.599 0.611 0.525   Table 3: Pearson (r), Spearman (ρ) and Kendall-Tau (τ ) correlations of different metrics on QAGS benchmark.   inferior to G-EVAL-4 without probabilities on Sum- mEval. We believe this is related to the calculation of Kendall-Tau correlation, which is based on the number of concordant and discordant pairs. Direct scoring without probabilities can lead to many ties, which are not counted as either concordant or dis- cordant. This may result in a higher Kendall-Tau correlation, but it does not reflect the model’s true capacity of evaluating the generated texts.
+
+--------------------------------------------------------------------------------
+Retrieval rank: 5
+Source: 134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf
+Expected document: True
+Page: 6
+Retrieval score: 0.48913151920363873
+
+Passage:
+0.232 0.316 0.213 0.310 0.189 0.259 METEOR 0.212 0.191 0.250 0.302 0.367 0.439 0.333 0.391 0.290 0.331 BERTScore 0.226 0.209 0.214 0.233 0.317 0.335 0.291 0.317 0.262 0.273 USR 0.337 0.325 0.416 0.377 0.456 0.465 0.222 0.447 0.358 0.403 UniEval 0.455 0.330 0.602 0.455 0.573 0.430 0.577 0.453 0.552 0.417 G-EVAL-3.5 0.532 0.539 0.519 0.544 0.660 0.691 0.586 0.567 0.574 0.585 G-EVAL-4 0.549 0.565 0.594 0.605 0.627 0.631 0.531 0.551 0.575 0.588   Table 2: Turn-level Spearman (ρ) and
+
+================================================================================

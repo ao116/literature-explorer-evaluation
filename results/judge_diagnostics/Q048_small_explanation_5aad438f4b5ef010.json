@@ -1,0 +1,89 @@
+{
+  "id": "Q048",
+  "judge_name": "small",
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "prompt_version": "2.0",
+  "input": {
+    "id": "Q048",
+    "question": "How far above human performance did WebArena’s best GPT-4 agent score after using reasoning before acting?",
+    "reference_answer": "It did not exceed human performance. Its end-to-end success rate was 14.41%, compared with 78.24% for the human baseline.",
+    "generated_answer": "I don't know.",
+    "retrieved_contexts": [
+      {
+        "rank": 1,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "text": "Additionally, we curate a comprehensive benchmark consisting of 812 examples that focus on mapping high-level natural language intents into concrete web interactions. We also offer outcome-based evaluation that programmatically validate the tasks success. Our experiments show that even GPT-4 only achieves a limited end-to-end task success rate of 14.41%, significantly lagging behind the human performance of 78.24%. These findings underscore the need for future research to focus on enhancing the robustness and efficacy of autonomous agents within WebArena environment.   9Published as a conference paper at ICLR 2024   ACKNOWLEDGEMENT   We would like to thank Emmy Liu, Zhiruo Wang, Zhitong Guo for examining our annotations, Shunyu Yao for providing the raw Amazon product data in Webshop, Pengfei Liu, Zaid Sheikh and Aman Madaan for the helpful discussions. We are also grateful to the Center for AI Safety for providing computational resources. This material is partly based on research sponsored in part by the Air Force Research Laboratory under agreement number FA8750-19-2-0200. The U.S. Government is authorized to reproduce and distribute reprints for Governmental purposes notwithstanding any copyright notation thereon. The views and conclusions contained herein are those of the authors and should not be interpreted as necessarily representing the official policies or endorsements, either expressed or implied, of the Air Force Research Laboratory or the U.S. Government."
+      },
+      {
+        "rank": 2,
+        "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+        "text": "We use this benchmark to evaluate several agents that can follow NL command and perform web- based tasks (§4). These agents are implemented in a few-shot in-context learning fashion with powerful large language models (LLMs) such as GPT-4 and PALM-2. Experiment results show that the best GPT-4 agent performance is somewhat limited, with an end-to-end task success rate of only 14.41%, while the human performance is 78.24%. We hypothesize that the limited performance of current LLMs stems from a lack of crucial capabilities such as active exploration and failure recovery to successfully perform complex tasks (§5.1). These outcomes underscore the necessity for further development towards robust and effective agents (LeCun, 2022) in WebArena.   2 WEBARENA : WEBSITES AS AN ENVIRONMENT FOR AUTONOMOUS AGENTS   Our goal is to create a realistic and reproducible web environment. We achieve reproducibility by making the environment standalone, without relying on live websites. This circumvents technical   2Published as a conference paper at ICLR 2024   Search for museums in Pittsburgh   webarena.wikipedia.com   Search for each art museum on the Map   webarena.openstreetmap.com   Record the optimized results to the repo   webarena.gitlab.com   …   Create an efficient itinerary to visit all of Pittsburgh's art museums with minimal driving distance starting from Schenley Park."
+      },
+      {
+        "rank": 3,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "text": "0.553 DEPS 0.481 0.459 0.740 0.278 0.540 0.591   OPENAGI 0.506 0.510 0.718 0.322 0.533 0.616 Dilu 0.451 0.433 0.682 0.475 0.360 0.463   Module Search Random 0.533 0.620 0.704 0.438 0.563 0.660 Bayesian 0.549 0.634 0.749 0.502 0.537 0.650   Prompt Search OPRO 0.505 0.380 0.569 0.309 0.523 0.589 Agent Search ADAS 0.521 0.543 0.754 0.475 0.373 0.568   AgentSquare 0.607 0.695 0.781 0.524 0.583 0.669   Table 1: Performance comparison of searched agents from AgentSquare and (1) existing human- designed agents (2) module search baselines (3) prompt search baselines (4) agent search baselines based on GPT-4o on six tasks across different domains."
+      },
+      {
+        "rank": 4,
+        "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+        "text": "In this part, we verify the effectiveness of this design empirically. Figure 5 illustrates the predicted performance of given agents versus their actual tested performance based on both GPT-3.5 and GPT-4o on all six tasks. The tested agents were generated through random sampling by randomly combining existing modules. It can be found that the pre- dicted performance closely aligns with the actual performance, demonstrating the effectiveness of the performance predictor. For instance, the evaluation cost of the predictor is only about 0.025% of the cost of a full evaluation based on GPT-4o in ALFWorld, demonstrating its remarkable cost- efficiency. We provide more experiment results of predicting the performance of the dynamically searched agents in Figure A.15 of the Appendix.   4.4 DISCOVERED BEST AGENTS FROM AGENTSQUARE   In this section, we provide some illustrations of the searched best agents, especially some discovered promising modules. Table A.4 summarizes the searched best agent from AgentSquare and the best hand-crafted agents on all tasks. We can observe that AgentSquare can adaptively identify promising agents with both previously existing and newly programmed modules tailored to the given task. For instance, the discovered best agent for ALFWorld combines an existing well-designed memory module from Generative Agents with newly created planning (named TD) and reasoning modules (named SF-ToT)."
+      },
+      {
+        "rank": 5,
+        "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+        "text": "o4-mini High (April 2025))   Browser-Use (GPT-5 Medium (August 2025))   Browser-Use (DeepSeek V3 (March 2025))   Browser-Use (GPT-4.1 (April 2025))   SeeAct (Claude Sonnet 4 High (May 2025))   SeeAct (Claude Sonnet 4 (May 2025))   Browser-Use (Claude-3.7 Sonnet (February 2025))   SeeAct (o3 Medium (April 2025))   Browser-Use (Claude Sonnet 4 High (May 2025))   Browser-Use (Claude-3.7 Sonnet High (February 2025))   Browser-Use (Claude Sonnet 4 (May 2025))   SeeAct (GPT-5 Medium (August 2025))   265/300 (88.3%)   127/300 (42.3%)   0 100 200 300   Any agent   Best agent   0%   20%   40%   60%   80%   100%   Fraction of Runs   Task ID   Performance Gap   Figure A24: Heatmap: best-agent vs. any-agent success."
+      }
+    ],
+    "assigned_scores": {
+      "faithfulness": 1.0,
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.0,
+      "factual_correctness": 0.0
+    },
+    "focus_metrics": [
+      "faithfulness"
+    ]
+  },
+  "explanation": "Here is the detailed investigation of the assigned metrics based on the provided data.\n\n### 1. Faithfulness (Focus Metric)\n- **Assigned Score:** 1.0\n- **Evidence-based Assessment:** The generated answer is \"I don't know.\" This statement contains no factual claims or assertions regarding the WebArena benchmark or GPT-4 performance. According to the metric definition, if there are no substantive factual claims, this is an edge case. \n- **Whether the score appears justified:** **No.** While a score of 1.0 is often used for \"no claims made,\" in a diagnostic context, assigning a perfect faithfulness score to an answer that fails to provide any information is misleading. Faithfulness measures the fraction of claims supported by context; if the fraction of claims is $0/0$, the score is mathematically undefined, though often defaulted to 1.0. However, claiming \"I don't know\" is not \"faithful\" to the context; it is an admission of failure to retrieve or process information.\n- **Possible reasons for disagreement:** The evaluator likely treated the absence of claims as a \"vacuous truth\" (i.e., nothing was said that contradicts the context), thus defaulting to 1.0.\n- **Suggested score when it can be calculated:** N/A (Edge case: 0 claims).\n\n### 2. Context Precision\n- **Assigned Score:** 0.99999999995\n- **Evidence-based Assessment:** \n    - The question asks for the performance gap between the best GPT-4 agent (using reasoning) and human performance in WebArena.\n    - **Passage 1:** Contains the specific stats (GPT-4: 14.41%, Human: 78.24%). **Relevant.**\n    - **Passage 2:** Contains the specific stats (GPT-4: 14.41%, Human: 78.24%). **Relevant.**\n    - **Passage 3:** Discusses AgentSquare and performance tables unrelated to WebArena. **Irrelevant.**\n    - **Passage 4:** Discusses AgentSquare effectiveness. **Irrelevant.**\n    - **Passage 5:** Discusses a different leaderboard/heatmap. **Irrelevant.**\n- **Whether the score appears justified:** **No.** The score is extremely high (effectively 1.0), but the precision calculation should reflect the presence of irrelevant passages. \n    - $v_1=1, v_2=1, v_3=0, v_4=0, v_5=0$.\n    - $P@1 = 1/1 = 1$\n    - $P@2 = 2/2 = 1$\n    - $P@3 = 2/3 = 0.66$\n    - $P@4 = 2/4 = 0.5$\n    - $P@5 = 2/5 = 0.4$\n    - $Context Precision = \\frac{(1 \\times 1) + (1 \\times 1)}{2} = 1.0$ (Wait, the formula is $\\sum(P@k \\times v_k) / \\sum(v_k)$).\n    - Calculation: $\\frac{(1 \\times 1) + (1 \\times 1)}{2} = 1.0$. \n- **Refined Assessment:** Mathematically, if only the first two passages are relevant, the Context Precision is indeed 1.0. However, the score $0.99999999995$ is a floating-point artifact. \n- **Suggested score when it can be calculated:** 1.0.\n\n### 3. Context Recall\n- **Assigned Score:** 1.0\n- **Evidence-based Assessment:** The reference answer contains two main claims: 1) GPT-4 did not exceed human performance, and 2) The specific rates (14.41% vs 78.24%). Both are explicitly stated in Context 1 and Context 2.\n- **Whether the score appears justified:** **Yes.** All information required by the reference answer is present in the retrieved contexts.\n- **Suggested score when it can be calculated:** 1.0.\n\n### 4. Answer Relevancy\n- **Assigned Score:** 0.0\n- **Evidence-based Assessment:** The question asks for a specific numerical comparison. The generated answer is \"I don't know.\" This does not address the question and provides no information to generate reverse questions that would be similar to the original.\n- **Whether the score appears justified:** **Yes.** An answer of \"I don't know\" is the definition of non-relevancy in a RAG evaluation context.\n- **Suggested score when it can be calculated:** 0.0.\n\n### 5. Factual Correctness\n- **Assigned Score:** 0.0\n- **Evidence-based Assessment:** \n    - Reference claims: [GPT-4 did not exceed human], [GPT-4 = 14.41%], [Human = 78.24%].\n    - Generated claims: None.\n    - Since there are no True Positives (TP) because the model made no claims, and there are Missing Reference Claims (FN) because the model failed to provide the information, the F1 score is $2(0) / (2(0) + 0 + 3) = 0$.\n- **Whether the score appears justified:** **Yes.** The model provided no factual content to match the reference.\n- **Suggested score when it can be calculated:** 0.0.",
+  "raw_response": {
+    "id": "chatcmpl-f3df2291-4177-97e9-b169-c698e3331ad2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here is the detailed investigation of the assigned metrics based on the provided data.\n\n### 1. Faithfulness (Focus Metric)\n- **Assigned Score:** 1.0\n- **Evidence-based Assessment:** The generated answer is \"I don't know.\" This statement contains no factual claims or assertions regarding the WebArena benchmark or GPT-4 performance. According to the metric definition, if there are no substantive factual claims, this is an edge case. \n- **Whether the score appears justified:** **No.** While a score of 1.0 is often used for \"no claims made,\" in a diagnostic context, assigning a perfect faithfulness score to an answer that fails to provide any information is misleading. Faithfulness measures the fraction of claims supported by context; if the fraction of claims is $0/0$, the score is mathematically undefined, though often defaulted to 1.0. However, claiming \"I don't know\" is not \"faithful\" to the context; it is an admission of failure to retrieve or process information.\n- **Possible reasons for disagreement:** The evaluator likely treated the absence of claims as a \"vacuous truth\" (i.e., nothing was said that contradicts the context), thus defaulting to 1.0.\n- **Suggested score when it can be calculated:** N/A (Edge case: 0 claims).\n\n### 2. Context Precision\n- **Assigned Score:** 0.99999999995\n- **Evidence-based Assessment:** \n    - The question asks for the performance gap between the best GPT-4 agent (using reasoning) and human performance in WebArena.\n    - **Passage 1:** Contains the specific stats (GPT-4: 14.41%, Human: 78.24%). **Relevant.**\n    - **Passage 2:** Contains the specific stats (GPT-4: 14.41%, Human: 78.24%). **Relevant.**\n    - **Passage 3:** Discusses AgentSquare and performance tables unrelated to WebArena. **Irrelevant.**\n    - **Passage 4:** Discusses AgentSquare effectiveness. **Irrelevant.**\n    - **Passage 5:** Discusses a different leaderboard/heatmap. **Irrelevant.**\n- **Whether the score appears justified:** **No.** The score is extremely high (effectively 1.0), but the precision calculation should reflect the presence of irrelevant passages. \n    - $v_1=1, v_2=1, v_3=0, v_4=0, v_5=0$.\n    - $P@1 = 1/1 = 1$\n    - $P@2 = 2/2 = 1$\n    - $P@3 = 2/3 = 0.66$\n    - $P@4 = 2/4 = 0.5$\n    - $P@5 = 2/5 = 0.4$\n    - $Context Precision = \\frac{(1 \\times 1) + (1 \\times 1)}{2} = 1.0$ (Wait, the formula is $\\sum(P@k \\times v_k) / \\sum(v_k)$).\n    - Calculation: $\\frac{(1 \\times 1) + (1 \\times 1)}{2} = 1.0$. \n- **Refined Assessment:** Mathematically, if only the first two passages are relevant, the Context Precision is indeed 1.0. However, the score $0.99999999995$ is a floating-point artifact. \n- **Suggested score when it can be calculated:** 1.0.\n\n### 3. Context Recall\n- **Assigned Score:** 1.0\n- **Evidence-based Assessment:** The reference answer contains two main claims: 1) GPT-4 did not exceed human performance, and 2) The specific rates (14.41% vs 78.24%). Both are explicitly stated in Context 1 and Context 2.\n- **Whether the score appears justified:** **Yes.** All information required by the reference answer is present in the retrieved contexts.\n- **Suggested score when it can be calculated:** 1.0.\n\n### 4. Answer Relevancy\n- **Assigned Score:** 0.0\n- **Evidence-based Assessment:** The question asks for a specific numerical comparison. The generated answer is \"I don't know.\" This does not address the question and provides no information to generate reverse questions that would be similar to the original.\n- **Whether the score appears justified:** **Yes.** An answer of \"I don't know\" is the definition of non-relevancy in a RAG evaluation context.\n- **Suggested score when it can be calculated:** 0.0.\n\n### 5. Factual Correctness\n- **Assigned Score:** 0.0\n- **Evidence-based Assessment:** \n    - Reference claims: [GPT-4 did not exceed human], [GPT-4 = 14.41%], [Human = 78.24%].\n    - Generated claims: None.\n    - Since there are no True Positives (TP) because the model made no claims, and there are Missing Reference Claims (FN) because the model failed to provide the information, the F1 score is $2(0) / (2(0) + 0 + 3) = 0$.\n- **Whether the score appears justified:** **Yes.** The model provided no factual content to match the reference.\n- **Suggested score when it can be calculated:** 0.0.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [],
+          "reasoning": null
+        },
+        "stop_reason": 106,
+        "token_ids": null
+      }
+    ],
+    "created": 1796303570,
+    "model": "wnofibsjlomanbprgbdp",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1233,
+      "prompt_tokens": 2435,
+      "total_tokens": 3668,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "prompt_logprobs": null,
+    "prompt_token_ids": null
+  }
+}

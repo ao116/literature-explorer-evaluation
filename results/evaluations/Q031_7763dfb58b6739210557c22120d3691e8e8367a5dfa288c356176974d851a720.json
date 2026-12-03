@@ -1,0 +1,68 @@
+{
+  "id": "Q031",
+  "question_type": "multi_document",
+  "question": "How does Data Interpreter’s InfiAgent-DABench evaluation differ from WebArena’s benchmark in task design and scoring?",
+  "reference_answer": "Data Interpreter measures data-analysis accuracy on 257 challenges based on 52 CSV files in seven categories. WebArena tests 812 long-horizon web tasks and checks functional success: whether the answer or resulting site state satisfies the user’s intent.",
+  "generated_answer": "Data Interpreter's InfiAgent-DABench evaluation focuses on data analysis tasks across 257 challenges from 52 CSV files, covering 7 categories, and uses accuracy as the evaluation metric. It primarily evaluates LLMs with gpt-4o and emphasizes real-time adaptability and optimization of tool usage. In contrast, WebArena is a benchmark for evaluating web agents on tasks involving navigating, scrolling, and selecting web elements on clones of real websites. WebArena's evaluation focuses on functional correctness, ensuring the result achieves the desired goal, and uses a modular evaluation framework with criteria like URL Match, HTML Artifact, and Model-based Assessment. The key difference lies in the type of tasks (data analysis vs. web interaction) and the evaluation metrics (accuracy vs. functional correctness).",
+  "expected_sources": [
+    "Data Interpreter: An LLM Agent For Data Science",
+    "WebArena: A Realistic Web Environment for Building Autonomous Agents"
+  ],
+  "expected_source_ids": [
+    123,
+    155
+  ],
+  "expected_filenames": [
+    "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+    "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "Our programmable node generation approach not only ensures that tools are used in a context-aware and task-specific manner but also facilitates the seamless integration of domain-specific expertise. By allowing real-time adaptability and optimization of tool usage, Data Interpreter significantly enhances the efficiency and robustness of task execution, representing a novel contribution to LLM-based task automation.   4 EXPERIMENTS   4.1 EXPERIMENTAL SETUP   InfiAgent-DABench: InfiAgent-DABench (Hu et al., 2024) evaluates LLMs in data analysis tasks across 257 challenges from 52 CSV files, covering 7 categories as detailed in Appendix D.1. We used accuracy as the evaluation metric. Data Interpreter was primarily evaluated with gpt-4o and   7Table 1: Performance comparisons on InfiAgent-DABench. Results marked with an asterisk (*) are reported by Hu et al. (2024). Rows marked with a dagger symbol (†) indicate the w/o Agent baseline for comparison. The ∆ column represents the accuracy improvement of the agent framework compared to the w/o agent setups. The best results are highlighted in bold.",
+      "score": 0.600279995866755,
+      "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "page": 7
+    },
+    {
+      "text": "This motivates the need for held-out tasks during evaluation.   85.1 Case study of the STeP agent on WebArena.   Web agents can be evaluated on many capabilities: navigating to a website, scrolling, selecting the right web element etc. There are many different types of websites that can be used such benchmarks: e-commerce, social media, information search etc. WebArena is an agent benchmark that aims to evaluate agents on tasks on the web [66]. It includes clones of six different websites (GitLab, Reddit, Wikipedia, OpenStreetMaps, an e-commerce platform, and a content management system) and two tools (calculator and scratchpad). It has 812 different tasks that involve interacting with these websites, such as “find the address of all US international airports that are within a driving distance of 60 km to the Niagara Falls” and “post a question on a subreddit related to New York City”.   WebArena’s core stated selling point seems to be realism, which means that it should be difficult to find shortcuts. If we consider WebArena a task-specific benchmark, the key type of distribution shift is drift: agents should be robust to changes made to a website over time. However, WebArena does not model drift.   To be clear, it is challenging to model drift. Benchmark developers would need to find changes made to published websites and incorporate those into the test sets.",
+      "score": 0.5990092998593666,
+      "source": "005 - AI Agents That Matter.pdf",
+      "page": 8
+    },
+    {
+      "text": "The content populating these websites is extracted from their real-world counterparts, preserving the authenticity of the content served on each platform. We deliver the hosting services using Docker containers with gym-APIs (Brockman et al., 2016), ensuring both the usability and the reproducibility of WebArena.   Along with WebArena, we release a ready-to-use benchmark with 812 long-horizon web-based tasks (§3). Each task is described as a high-level natural language intent, emulating the abstract language usage patterns typically employed by humans (Bisk et al., 2019). Two example intents are shown in the upper left of Figure 1. We focus on evaluating the functional correctness of these tasks, i.e., does the result of the execution actually achieve the desired goal (§3.2). For instance, to evaluate the example in Figure 2, our evaluation method verifies the concrete contents in the designated repository. This evaluation is not only more reliable (Zhong et al., 2017; Chen et al., 2021; Wang et al., 2022) than comparing the textual surface-form action sequences (Puig et al., 2018; Deng et al., 2023) but also accommodate a range of potential valid paths to achieve the same goal, which is a ubiquitous phenomenon in sufficiently complex tasks.   We use this benchmark to evaluate several agents that can follow NL command and perform web- based tasks (§4).",
+      "score": 0.5664489359121774,
+      "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+      "page": 2
+    },
+    {
+      "text": "To improve grounding and consistency, we added lightweight, category-specific initialization prompts, loosely inspired by OpenAI’s per-site prompting approach [61].   • Evaluation: modular evaluation framework consisting of three criteria that can be combined or used independently:   – URL Match: The agent’s final URL must match a predefined target.   – HTML Artifact: A required success artifact must be present in the final page’s DOM.   – Model-based Assessment: A language model evaluates the correctness of the final output using majority voting with 5 GPT 4.1 judges.   • Environment: Controlled web servers with fixed initial states accessed using Selenium-controlled Chrome.   A.2.1 Methodological Difficulties with WebArena.   Technical challenges. While WebArena is a valuable benchmark, its evaluation poses several method- ological challenges. The benchmark requires self-hosting of its websites, a process that is not seamless and which required manual intervention, notably to resolve issues in the OpenStreetMap environment. Its highly stateful design further complicates reproducibility, as tasks are interdependent and their outcomes can be affected by residual states from previous runs. These characteristics also make large-scale parallel execution impractical, substantially increasing the computational cost and time required to obtain robust metrics   17LLM-as-a-Judge. The benchmark’s original evaluation framework integrated programmatic checks of the final state with a single LLM-based assessment.",
+      "score": 0.5598028926592024,
+      "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+      "page": 17
+    },
+    {
+      "text": "As shown in Table 2, Data Interpreter achieved a comprehensive score of 0.95 across tasks, outperforming AutoGen (0.86) and OpenDevin (0.88) by 10.3% and 7.9%, respectively. It was the only framework to achieve a score above 0.9 on tasks such as Titanic, House Prices, SCTP, and ICR. Additionally, the Data Interpreter demonstrated a significant advantage over other frameworks, with improvements of 31.5% and 21.9% over OpenDevin on the ICR and SVPC tasks, respectively. Notably, Data Interpreter solved the tasks more efficiently, achieving an average score of $ 0.84 while operating at only 27.9% of OpenDevin’s cost. Data Interpreter consistently completed all mandatory processes across datasets, maintaining superior performance. Further details can be found in Table 6 in the Appendix.   Performance on Open-ended tasks. Table 3 illustrates that the Data Interpreter achieved a completion rate of 0.97, marking a substantial 110.8% improvement compared to AutoGen and 61.7% improvement compared to OpenDevin. In OCR-related tasks, the Data Interpreter maintained an   8Table 2: Performance comparisons on ML-Benchmark. This table reports the Comprehensive Score of each task.",
+      "score": 0.5544523567077858,
+      "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "page": 8
+    }
+  ],
+  "latency_seconds": 2.595803167001577,
+  "usage": {
+    "prompt_tokens": 1645,
+    "completion_tokens": 166,
+    "total_tokens": 1811
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 0.8571428571428571,
+    "context_precision": 0.0,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9753493787642639,
+    "factual_correctness": 0.7
+  }
+}

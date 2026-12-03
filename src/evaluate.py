@@ -1,4 +1,3 @@
-
 import asyncio
 import json
 
@@ -18,6 +17,7 @@ from src.config import (
     LEHMUS_API_URL,
     LEHMUS_API_KEY,
     LEHMUS_SMALL_MODEL,
+    LEHMUS_LARGE_MODEL,
     LEHMUS_EMBEDDING_MODEL
 )
 
@@ -29,41 +29,47 @@ client = AsyncOpenAI(
     api_key=LEHMUS_API_KEY
 )
 
-llm = llm_factory(
-    LEHMUS_SMALL_MODEL,
-    client=client,
-    provider="openai",
-    max_tokens=4096
-)
 
-embeddings = embedding_factory(
-    provider="openai",
-    model=LEHMUS_EMBEDDING_MODEL,
-    client=client,
-    interface="modern"
-)
+def create_metrics(judge_model=LEHMUS_SMALL_MODEL):
 
-faithfulness = Faithfulness(llm=llm)
+    llm = llm_factory(
+        judge_model,
+        client=client,
+        provider="openai",
+        max_tokens=4096
+    )
 
-context_precision = ContextPrecision(llm=llm)
+    embeddings = embedding_factory(
+        provider="openai",
+        model=LEHMUS_EMBEDDING_MODEL,
+        client=client,
+        interface="modern"
+    )
 
-context_recall = ContextRecall(llm=llm)
+    return {
+        "faithfulness": Faithfulness(llm=llm),
 
-answer_relevancy = AnswerRelevancy(
-    llm=llm,
-    embeddings=embeddings
-)
+        "context_precision": ContextPrecision(llm=llm),
 
-factual_correctness = FactualCorrectness(
-    llm=llm,
-    mode="f1"
-)
+        "context_recall": ContextRecall(llm=llm),
+
+        "answer_relevancy": AnswerRelevancy(
+            llm=llm,
+            embeddings=embeddings
+        ),
+
+        "factual_correctness": FactualCorrectness(
+            llm=llm,
+            mode="f1"
+        )
+    }
 
 
 async def evaluate_abstention(
     question,
     answer,
-    reference_answer
+    reference_answer,
+    judge_model=LEHMUS_SMALL_MODEL
 ):
     instructions = """
 You are evaluating an answer to a paper-scoped
@@ -97,7 +103,7 @@ Return only the integer 0 or 1.
     }
 
     response = await client.chat.completions.create(
-        model=LEHMUS_SMALL_MODEL,
+        model=judge_model,
         messages=[
             {
                 "role": "system",
@@ -131,10 +137,14 @@ async def evaluate_question(
     answer,
     contexts,
     reference_answer,
-    question_type="simple_factual"
+    question_type="simple_factual",
+    judge_model=LEHMUS_SMALL_MODEL
 ):
     scores = {}
 
+    print(f"Judge model: {judge_model}", flush=True)
+
+    # Unanswerable questions
     if question_type == "unanswerable":
 
         print(
@@ -146,7 +156,8 @@ async def evaluate_question(
             await evaluate_abstention(
                 question=question,
                 answer=answer,
-                reference_answer=reference_answer
+                reference_answer=reference_answer,
+                judge_model=judge_model
             )
         )
 
@@ -158,88 +169,70 @@ async def evaluate_question(
 
         return scores
 
-    # Faithfulness
-    print("Evaluating Faithfulness...", flush=True)
+    # Initialize metrics using the selected judge
+    metrics = create_metrics(judge_model)
 
-    result = await faithfulness.ascore(
-        user_input=question,
-        response=answer,
-        retrieved_contexts=contexts
-    )
+    # Define the required inputs for each metric
+    metric_inputs = {
+        "faithfulness": {
+            "user_input": question,
+            "response": answer,
+            "retrieved_contexts": contexts
+        },
 
-    scores["faithfulness"] = result.value
+        "context_precision": {
+            "user_input": question,
+            "reference": reference_answer,
+            "retrieved_contexts": contexts
+        },
 
-    print(
-        "Faithfulness:", scores["faithfulness"],
-        flush=True
-    )
+        "context_recall": {
+            "user_input": question,
+            "reference": reference_answer,
+            "retrieved_contexts": contexts
+        },
 
-    # Context Precision
-    print("Evaluating Context Precision...", flush=True)
+        "answer_relevancy": {
+            "user_input": question,
+            "response": answer
+        },
 
-    result = await context_precision.ascore(
-        user_input=question,
-        reference=reference_answer,
-        retrieved_contexts=contexts
-    )
+        "factual_correctness": {
+            "response": answer,
+            "reference": reference_answer
+        }
+    }
 
-    scores["context_precision"] = result.value
+    # Evaluate all metrics
+    for metric_name, metric in metrics.items():
 
-    print(
-        "Context Precision:", scores["context_precision"],
-        flush=True
-    )
+        print(
+            f"Evaluating {metric_name}...",
+            flush=True
+        )
 
-    # Context Recall
-    print("Evaluating Context Recall...", flush=True)
+        result = await metric.ascore(
+            **metric_inputs[metric_name]
+        )
 
-    result = await context_recall.ascore(
-        user_input=question,
-        reference=reference_answer,
-        retrieved_contexts=contexts
-    )
+        print("\nFull metric result:")
+        print(result)
 
-    scores["context_recall"] = result.value
+        print("\nAvailable attributes:")
+        print(vars(result))
 
-    print(
-        "Context Recall:", scores["context_recall"],
-        flush=True
-    )
+        scores[metric_name] = result.value
 
-    # Answer Relevancy
-    print("Evaluating Answer Relevancy...", flush=True)
-
-    result = await answer_relevancy.ascore(
-        user_input=question,
-        response=answer
-    )
-
-    scores["answer_relevancy"] = result.value
-
-    print(
-        "Answer Relevancy:", scores["answer_relevancy"],
-        flush=True
-    )
-
-    # Factual Correctness
-    print("Evaluating Factual Correctness...", flush=True)
-
-    result = await factual_correctness.ascore(
-        response=answer,
-        reference=reference_answer
-    )
-
-    scores["factual_correctness"] = result.value
-
-    print(
-        "Factual Correctness:", scores["factual_correctness"],
-        flush=True
-    )
+        print(
+            f"{metric_name}: {result.value}",
+            flush=True
+        )
 
     return scores
 
 
 async def main():
+
     result = ask_question("What is WOLF?")
 
     response = result["response"]
@@ -264,7 +257,8 @@ async def main():
         question=question,
         answer=answer,
         contexts=contexts,
-        reference_answer=reference_answer
+        reference_answer=reference_answer,
+        judge_model=LEHMUS_SMALL_MODEL
     )
 
     print("Question:", question)

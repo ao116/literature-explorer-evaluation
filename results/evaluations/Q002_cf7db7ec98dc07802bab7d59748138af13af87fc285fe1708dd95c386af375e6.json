@@ -1,0 +1,65 @@
+{
+  "id": "Q002",
+  "question_type": "simple_factual",
+  "question": "Which four modules make up the unified architecture framework for LLM-based autonomous agents in A Survey on Large Language Model based Autonomous Agents, and what is each module responsible for?",
+  "reference_answer": "The profiling module specifies the agent’s role, memory stores and recalls information, planning determines future actions, and action turns decisions into outputs.",
+  "generated_answer": "The unified architecture framework for LLM-based autonomous agents in \"A Survey on Large Language Model based Autonomous Agents\" consists of four modules:\n\n1. **Profiling Module**: This module identifies the role of the agent.\n2. **Memory Module**: This module enables the agent to recall past behaviors.\n3. **Planning Module**: This module allows the agent to plan future actions.\n4. **Action Module**: This module translates the agent’s decisions into specific outputs.",
+  "expected_sources": [
+    "A Survey on Large Language Model based Autonomous Agents"
+  ],
+  "expected_source_ids": [
+    8
+  ],
+  "expected_filenames": [
+    "008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "Comput. Sci., 2025, 0(0): 1–42   Ø Demographic Information   Ø Personality Information   Ø Social Information   Ø Handcrafting Method   Ø LLM-Generation Method   Ø Dataset Alignment Method   Profile ActionMemory Planning   Ø Task Completion Ø Communication   Ø Memory Reading Ø Memory Writing Ø Memory Reflection   Ø Unified Memory Ø Hybrid Memory   Ø Languages Ø Embeddings   Ø Environment Feedback Ø Human Feedback Ø Model Feedback   Ø Single-path Reasoning Ø Multi-path Reasoning Ø External Planner   Generation Strategy   Profile Contents   Memory Operation   Memory Structure   Memory Formats   Planning w/o Feedback   Planning w/ Feedback   Action Target   Action Production   Action Impact Ø Tools   Ø Databases Ø Lists   Ø Self-Knowledge   Ø Exploration   Ø Memory Recollection   Ø Environments Ø Internal States   Action Space Ø Plan Following   Ø New Actions   Fig. 2 A unified framework for the architecture design of LLM-based autonomous agent.   structure of our framework is illustrated in Figure 2, which is composed of a profiling module, a memory module, a planning module, and an action module. The purpose of the profiling module is to identify the role of the agent. The memory and planning modules place the agent into a dynamic environ- ment, enabling it to recall past behaviors and plan future actions. The action module is responsible for translating the agent’s decisions into specific out- puts.",
+      "score": 0.6769224661206221,
+      "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+      "page": 4
+    },
+    {
+      "text": "For instance, the discovered best agent for ALFWorld combines an existing well-designed memory module from Generative Agents with newly created planning (named TD) and reasoning modules (named SF-ToT). By comparison, the best hand-crafted agent Self-refine focuses only on reasoning module design while overlooking other functional modules, leading to suboptimal performance. Moreover, we illustrate two new modules and the human interpretable design insights discovered on ALFWorld in Figure 6. More illustrations are listed in the Figure A.16 to Figure A.21.   5 RELATED WORK   5.1 LLM-BASED AUTONOMOUS AGENTS   LLM-based autonomous agents are an advanced AI system using a core LLM to manage external functional modules and interact with the world (Ding et al., 2024b). Recent studies have equipped   9Preprint   432 433 434 435 436 437 438 439 440 441 442 443 444 445 446 447 448 449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485   Under review as a conference paper at ICLR 2025",
+      "score": 0.6190562216987537,
+      "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "page": 9
+    },
+    {
+      "text": "Comparing LLM-based autonomous agents to tradi- tional machine learning, architecture design is anal- ogous to defining the network structure, while capa- bility acquisition resembles the process of learning network parameters. In the following sections, we explore these two aspects in greater detail.   2.1 Agent Architecture Design   Recent advancements in LLMs have demonstrated their great potential to accomplish a wide range of tasks in the form of question-answering (QA). However, building autonomous agents is far from QA, since they need to fulfill specific roles and autonomously perceive and learn from the environ- ment to evolve themselves like humans. To bridge the gap between traditional LLMs and autonomous agents, a crucial aspect is to design rational agent architectures to assist LLMs in maximizing their ca- pabilities. Along this direction, previous work has developed a number of modules to enhance LLMs. In this section, we propose a unified framework to summarize these modules. Specifically, the overall4 Front. Comput.",
+      "score": 0.6142922813888898,
+      "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+      "page": 3
+    },
+    {
+      "text": "More importantly, ADAS introduces the idea of searching the entire agentic system defined in code space, and propose a Meta Agent Search algorithm that discovers LLM agents outperforming state-of-the-art human designs (Hu et al., 2024). Our main difference and contribution lie in introducing a modular design space for LLM agents, which can provide a standard framework to support the convenient reuse of existing successful agent components and fruitful innovative agent module discovery.   A modular design space for LLM agents facilitates the reuse of prior successful designs and sup- ports the exploration of new architectures. At the core of such modularization is the standardization of input-output interfaces, which ensures both extensibility and seamless integration with existing designs. Many experts in the field have proposed building LLM agentic systems with key modular components from engineering (Weng, 2023) and cognitive perspectives (Sumers et al., 2023). How- ever, these proposals remain largely conceptual, lacking implementable solutions to unify existing LLM agents. Besides, current LLM workflow program frameworks (e.g., LangChain and Auto- GPT) only provide operation-level components, which cannot support module-level search that best exploits the potential of prior successful designs.   To address these problems, we perform a comprehensive literature review of publications from NeurIPS, ICML, and ICLR over the past three years.",
+      "score": 0.607858934775442,
+      "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+      "page": 3
+    },
+    {
+      "text": "Our focus encompasses three primary areas: the construction of agents, their applications, and methods of evaluation. Drawing from a wealth of previous studies, we identify var- ious challenges in this field and discuss potential future directions. We expect that our survey can pro- vide newcomers of LLM-based autonomous agents with a comprehensive background knowledge, and also encourage further groundbreaking studies.   2 LLM-based Autonomous Agent Con- struction   LLM-based autonomous agents are expected to ef- fectively perform diverse tasks by leveraging the human-like capabilities of LLMs. In order to achieve this goal, there are two significant aspects: (1) which architecture should be designed to better use LLMs and (2) given the designed architecture, how to en- able the agent to acquire capabilities for accomplish- ing specific tasks. Within the context of architec- ture design, we contribute a systematic synthesis of existing research, culminating in a comprehensive unified framework. As for the second aspect, we summarize the strategies for agent capability acqui- sition based on whether they fine-tune the LLMs. Comparing LLM-based autonomous agents to tradi- tional machine learning, architecture design is anal- ogous to defining the network structure, while capa- bility acquisition resembles the process of learning network parameters.",
+      "score": 0.6045481746119629,
+      "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+      "page": 3
+    }
+  ],
+  "latency_seconds": 1.1256002500012983,
+  "usage": {
+    "prompt_tokens": 1668,
+    "completion_tokens": 95,
+    "total_tokens": 1763
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9829991047053172,
+    "factual_correctness": 0.5
+  }
+}

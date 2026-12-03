@@ -1,0 +1,65 @@
+{
+  "id": "Q005",
+  "question_type": "simple_factual",
+  "question": "How many documents and queries did the authors choose for the full LIMIT retrieval dataset?",
+  "reference_answer": "The full LIMIT dataset contains 50,000 documents and 1,000 queries.",
+  "generated_answer": "The authors chose 325k documents and queries for the full LIMIT retrieval dataset, with 20 relevant documents per query, resulting in a total of 3357 queries.",
+  "expected_sources": [
+    "On the Theoretical Limitations of Embedding-Based Retrieval"
+  ],
+  "expected_source_ids": [
+    27
+  ],
+  "expected_filenames": [
+    "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "This means practically that the space of queries used for evaluation is a very small sample of the number of potential queries. For example, the QUEST dataset (Malaviya et al., 2023) has 325k documents and queries with 20 relevant documents per query, with a total of 3357 queries. The number of unique top-20 document sets that could be returned with the QUEST corpus would be   ( 325k 20   ) which is equal to 7.1e+91 (larger than the   estimate of atoms in the observable universe, 1082). Thus, the 3k queries in QUEST can only cover an infinitesimally small part of the qrel combination space.   Although it is not possible to instantiate all combinations when using large-scale corpora, search evaluation datasets are a proxy for what any user would ask for and ideally would be designed to test many combinations, as users will do. In many cases, developers of new evaluations simply choose to use fewer queries due to cost or computational expense of evaluation. For example, QUEST’s query “Novels from 1849 or George Sand novels” combines two categories of novels with the “OR” operator – one could instantiate new queries to relate concepts through OR’ing other categories together.",
+      "score": 0.5415454631198311,
+      "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "page": 6
+    },
+    {
+      "text": "Lexical models like BM25 do very well due to their higher dimensionality. Stars indicate models trained with MRL.   5.2 THE LIMIT DATASET   Dataset Construction In order to have a natural language version of this dataset, we need some way to map combinations of documents into something that could be retrieved with a query. One simple7 way to do this is to create a synthetic version with latent variables for queries and documents and then instantiate it with natural language. For this mapping, we choose to use attributes that someone could like (i.e. Jon likes Hawaiian pizza, sports cars, etc. ) as they are plentiful and don’t present issues w.r.t. other items: one can like Hawaiian pizza but dislike pepperoni, all preferences are valid. We then enforce two constraints for realism: (1) users shouldn’t have too many attributes, thus keeping the documents short (less than 50 per user) and (2) each query should only ask for one item to keep the task simple (i.e. “who likes X”). We gather a list of attributes a person could like through prompting Gemini 2.5 Pro. We then clean it to a final 1850 items by iteratively asking it to remove duplicates/hypernyms, while also checking the top failures with BM25 to ensure no overlap.",
+      "score": 0.5387944859010728,
+      "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "page": 7
+    },
+    {
+      "text": "… Le sl ie   Figure 1: A depiction of the LIMIT dataset creation process, based on theoretical limitations. We test all combinations of relevance for N documents (i.e. in the figure, all combinations of relevance for three documents with two relevant documents per query) and instantiate it using a simple mapping.   vector representations in geometric space, there exist well-studied fields of mathematical research (Papadimitriou & Sipser, 1982) that could be used to analyze these representations.   Our work aims to bridge this gap, connecting known theoretical results in linear algebra with modern advancements in neural information retrieval. We draw upon research in high-dimensional geometry to provide a lower bound on the embedding dimension needed to represent a given combination of relevant documents and queries. Specifically, we show that for a given embedding dimension d there exist top-k combinations of documents that cannot be returned—no matter the query— highlighting a theoretical and fundamental limit to embedding models.   To show that this theoretical limit is true for any retrieval model or training dataset, we test a setting where the vectors themselves are directly optimized with the test data. This allows us to empirically show how the embedding dimension enables the solving of retrieval tasks. We find that there exists a crucial point for each embedding dimension (d) where the number of documents is too large for the embedding dimension to encode all combinations.",
+      "score": 0.5236864479233511,
+      "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "page": 2
+    },
+    {
+      "text": "We note that all of these options have various trade-offs and none provide a clear path to solving this problem as-is. We leave it to future work to develop new techniques to mitigate these issues: perhaps through one of these alterative categories or through new ideas around single-vector models that can resolve the underlying issue (potentially through techniques such as hyperencoders (Killingback et al., 2025) or other future work on single vector architectures yet to be developed).   6 CONCLUSION   We introduce the LIMIT dataset, which highlights a fundamental limitation of embedding models. We provide a theoretical connection which shows that, for a fixed embedding dimension there will be some set of documents such that certain sets are unattainable as top-k sets. We show these theoretical results hold empirically, through best case optimization of the vectors themselves, and make a practical connection to existing state-of-the-art models by creating a realistic and simple instantiation of the theory, called LIMIT, that these models cannot solve. Our results imply that the community should reconsider how instruction-based retrieval will impact future retrievers.   LIMITATIONS   Although our experiments provide theoretical insight for the most common type of embedding model (single vector) they do not hold necessarily for other architectures, such as multi-vector models. Although we showed initial empirical results with non-single vector models, we leave it to future work to extend our theoretical connections to these settings.",
+      "score": 0.5213856578556412,
+      "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "page": 10
+    },
+    {
+      "text": "Although models cannot solve these benchmarks yet, the community has proposed these problems in order to push the boundaries of what dense retrievers are capable of—which is now implicitly every task that could be defined.   Rather than proposing empirical benchmarks to gauge what embedding models can achieve, we seek to understand at a more fundamental level what the limitations are. Since embedding models use   1   ar X   iv :2   50 8.   21 03   8v 2   [ cs   .I R   ] 1   2 M   ar 2   02 6         https://arxiv.org/abs/2508.21038v2Published as a conference paper at ICLR 2026   d1 d2 d3 d4 d5 d6 d7 d8 d9   …   …   …   q1 q2 q3   Jo n   Query-Document Relevance LIMIT: A real-world instantiation   Quokkas   Random Attributes   Apples   Can embeddings represent all combinations of relevance?   Who likes Quokkas?   O vi d   Jon Durben likes Quokkas and Apples.   Ovid Rahm likes Quokkas and Rabbits.   Leslie Laham likes Apples and Candy.   … Le sl ie   Figure 1: A depiction of the LIMIT dataset creation process, based on theoretical limitations.",
+      "score": 0.5037184069913065,
+      "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "page": 1
+    }
+  ],
+  "latency_seconds": 0.8860131250112318,
+  "usage": {
+    "prompt_tokens": 1615,
+    "completion_tokens": 41,
+    "total_tokens": 1656
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 0.0,
+    "context_precision": 0.0,
+    "context_recall": 0.0,
+    "answer_relevancy": 0.9933887936988648,
+    "factual_correctness": 0.0
+  }
+}

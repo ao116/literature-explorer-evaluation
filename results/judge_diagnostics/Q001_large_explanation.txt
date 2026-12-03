@@ -1,0 +1,132 @@
+**Metric‑by‑metric diagnostic**
+
+---
+
+### 1. Faithfulness  
+
+**What the metric measures**  
+Faithfulness checks whether every factual statement made in the *generated answer* can be found (i.e., is supported) in the *retrieved contexts*.
+
+**Examination of the inputs**  
+
+| Claim in generated answer | Supporting evidence in retrieved contexts |
+|---------------------------|------------------------------------------|
+| Encoder/decoder stack depth **N = 6** | Rank 2: “Encoder … stack of **N = 6** identical layers.”  <br> Rank 1 table entry “base … 6 …”. |
+| Model dimension **d‑model = 512** | Rank 1 table: “dmodel 512”.  <br> Rank 3: “dimensionality of input and output is **dmodel = 512**.” |
+| Number of attention heads **h = 8** | Rank 1 table: “h 8”.  <br> Rank 5: “we employ **h = 8** parallel attention layers”. |
+| Per‑head key/value dimension **dₖ = dᵥ = 64** | Rank 1 table: “dk 64  dv 64”.  <br> Rank 5: “dk = dv = dmodel/h = 64”. |
+| Feed‑forward inner dimension **d₍ff₎ = 2048** | Rank 1 table: “dff 2048”.  <br> Rank 3: “inner‑layer has dimensionality **dff = 2048**.” |
+
+All five statements are explicitly present in the retrieved passages.
+
+**Is the assigned score justified?**  
+Yes. The generated answer is completely faithful to the retrieved material.  
+
+**Suggested score** – keep **1.0** (perfect faithfulness).
+
+---
+
+### 2. Context Precision  
+
+**What the metric measures**  
+Context precision evaluates the *relevance* of each retrieved passage to the original question, preserving the rank order. Typically it is the proportion of retrieved passages that contain information useful for answering the question.
+
+**Relevance assessment (by rank)**  
+
+| Rank | Passage (short description) | Relevant to question? (yes/no) | Why |
+|------|-----------------------------|------------------------------|-----|
+| 1 | Table 3 with the full “base” hyper‑parameter list (N, dmodel, dff, h, dk, dv) | **Yes** | Directly supplies every value asked for. |
+| 2 | Narrative description of the encoder/decoder stacks, mentions **N = 6** | **Yes** | Gives stack depth, part of the answer. |
+| 3 | Description of the feed‑forward network, mentions **dmodel = 512** and **dff = 2048** | **Yes** | Provides two of the required numbers. |
+| 4 | Boiler‑plate “example.com URL Extractor” text – unrelated to Transformers | **No** | Contains no architectural information. |
+| 5 | Section on multi‑head attention, states **h = 8** and **dk = dv = 64** | **Yes** | Supplies heads and per‑head dimensions. |
+
+Relevant passages: 4 out of 5 → precision = 4 / 5 = **0.80**.
+
+**Is the assigned score justified?**  
+The system gave **0.7556**. That is lower than the straightforward 0.80 calculation; unless a more elaborate weighting scheme is in use, the simple proportion suggests the score is *slightly underestimated*.
+
+**Suggested score** – **0.80** (or any value very close to it, e.g., 0.79‑0.81).
+
+---
+
+### 3. Context Recall  
+
+**What the metric measures**  
+Context recall checks how many of the *reference answer’s* factual claims are *covered* by the retrieved passages.
+
+**Reference claims**  
+
+1. **N = 6**  
+2. **d_model = 512**  
+3. **h = 8**  
+4. **d_k = d_v = 64**  
+5. **d_ff = 2048**
+
+**Coverage by retrieved contexts**  
+
+- Claim 1: found in Rank 1 table and Rank 2 text.  
+- Claim 2: found in Rank 1 table and Rank 3 text.  
+- Claim 3: found in Rank 1 table and Rank 5 text.  
+- Claim 4: found in Rank 1 table and Rank 5 text.  
+- Claim 5: found in Rank 1 table and Rank 3 text.
+
+All five claims are present, so recall = **1.0**.
+
+**Is the assigned score justified?**  
+Yes. The supplied score **1.0** correctly reflects perfect recall.
+
+**Suggested score** – keep **1.0**.
+
+---
+
+### 4. Answer Relevancy  
+
+**What the metric measures**  
+Answer relevancy judges whether the *generated answer* actually responds to the original question (covers the requested information, stays on topic).
+
+**Evaluation**  
+The question asks for five specific hyper‑parameter values. The generated answer lists exactly those five values, using the same terminology (N, dmodel, h, dk/dv, dff). It therefore fully satisfies the request.
+
+**Is the assigned score justified?**  
+The system gave **0.9466** – a very high score that is reasonable; the answer is essentially perfect. A score of **1.0** could also be defended, but the provided value is acceptable.
+
+**Suggested score** – **0.95** (or **1.0** if a strict “perfect” threshold is used).
+
+---
+
+### 5. Factual Correctness  
+
+**What the metric measures**  
+Factual correctness (also called “accuracy”) compares the *generated answer* to the *reference answer* (or to ground‑truth facts) and checks for any mismatches, missing information, or hallucinated statements.
+
+**Comparison**  
+
+| Item | Reference answer | Generated answer | Match? |
+|------|-------------------|------------------|-------|
+| N (stack depth) | 6 | 6 | ✔ |
+| d_model | 512 | 512 | ✔ |
+| h (heads) | 8 | 8 | ✔ |
+| d_k / d_v | 64 each | 64 each | ✔ |
+| d_ff | 2048 | 2048 | ✔ |
+
+The generated answer is **identical** to the reference answer—no missing or incorrect facts.
+
+**Is the assigned score justified?**  
+The system gave **0.0**, indicating complete factual error. This is *incorrect*; the answer is perfectly factually correct.
+
+**Suggested score** – **1.0** (perfect factual correctness).
+
+---
+
+## Summary of Revised Scores  
+
+| Metric | Current score | Recommended score | Rationale |
+|--------|---------------|-------------------|-----------|
+| Faithfulness | 1.0 | **1.0** | All claims backed by retrieved passages. |
+| Context Precision | 0.7556 | **0.80** | 4 of 5 retrieved passages are relevant. |
+| Context Recall | 1.0 | **1.0** | Every reference claim appears in the retrieved set. |
+| Answer Relevancy | 0.9466 | **0.95** (or 1.0) | Answer fully addresses the question. |
+| Factual Correctness | 0.0 | **1.0** | Generated answer exactly matches reference; no errors. |
+
+These adjustments reflect a more accurate assessment of the automated RAG evaluation for this instance.

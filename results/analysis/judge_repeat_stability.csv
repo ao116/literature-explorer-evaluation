@@ -1,0 +1,11 @@
+id,metric,run_1,run_2,absolute_difference
+Q028,answer_relevancy,0.9244752189626171,0.9246178265981359,0.00014260763551876554
+Q028,context_precision,0.0,0.0,0.0
+Q028,context_recall,1.0,1.0,0.0
+Q028,factual_correctness,0.9,0.9,0.0
+Q028,faithfulness,1.0,1.0,0.0
+Q047,answer_relevancy,0.0,0.0,0.0
+Q047,context_precision,0.999999999975,0.999999999975,0.0
+Q047,context_recall,1.0,1.0,0.0
+Q047,factual_correctness,0.5,0.5,0.0
+Q047,faithfulness,1.0,1.0,0.0

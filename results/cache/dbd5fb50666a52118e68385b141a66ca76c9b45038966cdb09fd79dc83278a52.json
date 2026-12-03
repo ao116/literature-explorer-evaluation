@@ -1,0 +1,64 @@
+{
+  "question": "How many additional synthetic user query–plan pairs did Plan-and-Act generate in its plan-expansion step, before targeted augmentation?",
+  "latency_seconds": 0.7996609999972861,
+  "response": {
+    "id": "chatcmpl-a417310f-701a-487a-87cd-ee3737a6dd0a",
+    "object": "chat.completion",
+    "created": 1796239548,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Plan-and-Act generated 10,000 additional synthetic user query–plan pairs in its plan-expansion step, before targeted augmentation."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1696,
+      "completion_tokens": 32,
+      "total_tokens": 1728
+    },
+    "contexts": [
+      {
+        "text": "This issue is noticeably worse for the PLANNER since each   6PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   successful trajectory that passes the ORM model entails on average 8 different steps which provide 8 training data points for the EXECUTOR, but only 1 plan. However, we can effectively address this data imbalance, by expanding the synthetic plans.   Specifically, we expand the PLANNER dataset by generating similar query-plan pairs that resemble the existing data, similar to the Alpaca style query generation in Section 4.1.   Similar to Section 4.1, we initially randomly sample query- plan pairs from the synthetic PLANNER training data. These examples serve as implicit constraints, guiding the language model to generate structurally consistent and semantically valid query-plan pairs while maintaining diversity.   Using this pipeline with GPT-4o, we expanded the synthetic plan data to 10,000 additional user query-plan pairs. This approach demonstrated significant advantages in both ef- ficiency and scalability, reducing data generation time to under an hour while simultaneously addressing the overfit- ting problem through increased data diversity. The resulting synthetic dataset exhibits a broad spectrum of use cases, contributing to improved model generalization (Section 5.2). This process is depicted in the third row of Figure 3 and the prompts for this are in Appendix A.5.",
+        "score": 0.6151415865227465,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 6
+      },
+      {
+        "text": "This process is depicted in the third row of Figure 3 and the prompts for this are in Appendix A.5.   Targeted Plan Augmentation: While this large-scale data generation enhanced diversity and reduced underfitting for the PLANNER, it is not adaptive, and doesn’t take into ac- count what kinds of tasks are more difficult for the model in training. A key advantage of our approach is that we have explicit control over the data generation by allowing us to analyze the model failures and selectively refine the dataset.   Motivated by previous works [24, 35, 55] around adaptive curriculum-learning, we ran our model through a held-out validation set which revealed several failure patterns in model performance. From there, our goal was to identify training data examples that seemed relevant to the failure patterns, instances where, if the model had seen more simi- lar examples during training, it might improve performance on these tasks. To this end, we used an LLM to classify train- ing data points that could be relevant to the failure nodes on each website and used them as seed data to generate 5,000 more synthetic plans. The prompts used to do this are in Appendix A.7 for classification and Appendix A.8 for generation. As we can see in Table 1, this targeted plan aug- mentation was able to significantly improve performance.   5. Results 5.1.",
+        "score": 0.5460784410733712,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 7
+      },
+      {
+        "text": "However, recent advances in chain-of-thought (CoT) prompting and inference-time scal- ing [22, 51, 11] have shown that eliciting intermediate, step-by-step rationales can substantially improve perfor- mance. Thus, before having the PLANNER and EXECUTOR generate the plan and action respectively, we also have them generate a CoT reasoning trace in order to improve perfor- mance.   4. Synthetic Data Generation To motivate the need for creating synthetic data, we first evaluated the performance of existing off-the-shelf LLMs on WebArena-Lite which involves challenging user queries and reported the results in Table 1. We observe a baseline performance of 9.85%, which increases to 14.21% with PLAN-AND-ACT. While this is a noticeable improvement, the result is far from satisfactory.   There are several contributing factors to this low perfor- mance. Most notably, LLMs are not trained to perform this form of long horizon planning, especially for web tasks. This affects both the PLANNER and EXECUTOR. The PLAN-   4PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   Seed Query Data   Query Generator LLM   ...   Queries   Can you provide the postal code for the area known as Sagamore Hill, Oyster Bay?",
+        "score": 0.5310087957940923,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 4
+      },
+      {
+        "text": "Conclusion It has been shown that separating high-level reasoning (PLANNER) from low-level execution (EXECUTOR), im- proves alignment between user queries and executable ac- tions, enhancing task consistency and adaptability to dy- namic environments. However, a major challenge with this approach is that out-of-the-box LLMs are not efficient at generating accurate plans, importantly for environments that are out of their pretraining distribution such as web tasks. In this work, we introduced PLAN-AND-ACT, a novel framework that enhances the ability of LLM agents to tackle complex, long-horizon tasks through a scalable synthetic data generation.   A key advantage of our method is its scalability and ef- ficiency in data generation. While methods like WebRL require on-policy data collection through environment in- teraction, our synthetic data generation pipeline can rapidly produce high-quality training examples. For instance, we generated 15,000 synthetic training examples in under an hour using GPT-4o, whereas collecting a similar number of trajectories through environment interaction would take days or weeks, as each trajectory requires actual execu- tion of web actions. This scalability allowed us to match state-of-the-art performance with a relatively simple training procedure of supervised fine-tuning on synthetic data.   Our results demonstrate that PLAN-AND-ACT significantly outperforms existing methods in web-based navigation tasks within the WebArena-Lite benchmark.",
+        "score": 0.528873631879816,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 10
+      },
+      {
+        "text": "From these rows, we can see that a properly trained PLAN- NER consistently improves performance across all of the different Executors. Even with a base EXECUTOR, adding a PLANNER increases success rate from 9.85% to 29.63%. This validates our core hypothesis that explicit planning helps bridge the gap between high-level user intentions and low-level actions.   The impact of generated data expansion is particularly no-   8PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks   table. Each expansion of the training dataset yields per- formance improvements, with the most substantial gains coming from the addition of the 10,000 directly generated plans, increasing success rates by approximately 10 percent- age points. The failure-analysis-guided examples provided a final boost of 4-5 percentage points, highlighting the value of targeted data generation. Interestingly, the EXECUTOR’s performance scales with training data size, but shows dimin- ishing returns after the initial 1,113 examples, suggesting that the bottleneck may lie more in plan quality than action execution.   5.3. Dynamic Replanning Results   Despite these improvements, our detailed error analysis re- vealed fundamental limitations in the static PLANNER archi- tecture. While the EXECUTOR performed well on concrete, deterministic tasks like navigating to specific pages, sorting tables, or posting comments on Reddit, it struggled with tasks requiring analysis of dynamic content.",
+        "score": 0.5253376574732351,
+        "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+        "page": 8
+      }
+    ],
+    "sources": [
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+      "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "Q007",
+  "question_type": "simple_factual",
+  "question": "What are the two memory components in Reflexion, and how many stored experiences were kept in the HotpotQA experiments?",
+  "reference_answer": "Short-term memory holds the current trajectory; long-term memory stores verbal self-reflections. HotpotQA used a memory capacity of three experiences.",
+  "generated_answer": "The two memory components in Reflexion are short-term memory and long-term memory. In the HotpotQA experiments, the memory was bounded by a maximum number of stored experiences, Ω, which was usually set to 1-3.",
+  "expected_sources": [
+    "Reflexion: Language Agents with Verbal Reinforcement Learning"
+  ],
+  "expected_source_ids": [
+    38
+  ],
+  "expected_filenames": [
+    "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "In subsequent trials, the agent can leverage its past experiences to adapt its decision-making approach at time t by choosing action a′i. This iterative process of trial, error, self-reflection, and persisting memory enables the agent to rapidly improve its decision-making ability in various environments by utilizing informative feedback signals.   Memory Core components of the Reflexion process are the notion of short-term and long-term memory. At inference time, the Actor conditions its decisions on short and long-term memory, similar   4to the way that humans remember fine-grain recent details while also recalling distilled important experiences from long-term memory. In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory. These two memory components work together to provide context that is specific but also influenced by lessons learned over several trials, which is a key advantage of Reflexion agents over other LLM action choice works.   The Reflexion process Reflexion is formalized as an iterative optimization process in 1. In the first trial, the Actor produces a trajectory τ0 by interacting with the environment. The Evaluator then produces a score r0 which is computed as rt = Me(τ0). rt is only a scalar reward for trial t that improves as task-specific performance increases.",
+      "score": 0.5337678504662431,
+      "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "page": 4
+    },
+    {
+      "text": "eliminates almost all of these cases by using self-reflection to distill long, failed trajectories into relevant experiences that can are used as \"self-hints\" in the future. There are two main cases in which long-term memory helps an agent in AlfWorld: 1) An early mistake in a long trajectory can be easily identified. The agent can suggest a new action choice or even a new long-term plan. 2) There are too many surfaces/containers to check for an item. The agent can exploit its experience memory over several trials to thoroughly search a room. In 3, the learning curve suggests that the learning process occurs over several experiences, meaning that the agent is successfully balancing cases 1 and 2 shown in the immediate spike in the improvement between the first two trials, then a steady increase over the next 11 trials to a near-perfect performance. On the other hand, 3 shows a ReAct-only agent converging at a hallucination rate of 22% with no signs of long-term recovery.   4.2 Reasoning: HotpotQA   HotPotQA [28] is a Wikipedia-based dataset with 113k question-and-answer pairs that challenge agents to parse content and reason over several supporting documents.",
+      "score": 0.5157963638684518,
+      "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "page": 6
+    },
+    {
+      "text": ".   60 2 4 6 Trial Number   0.2   0.4   0.6   0.8   Pr op   or ti   on o   f S ol   ve d   Ta sk   s (a) HotPotQA Success Rate CoT only ReAct only CoT + Reflexion ReAct + Reflexion   0 1 2 3 4 5 6 7 Trial Number   0.4   0.6   0.8   1.0   Pr op   or ti   on o   f S ol   ve d   Ta sk   s (b) HotPotQA CoT (GT) CoT (GT) only CoT (GT) + Reflexion   0 1 2 3 4 Trial Number   0.5   0.6   0.7   0.8   0.9   1.0   Pr op   or ti   on o   f S ol   ve d   Ta sk   s (c) HotPotQA Episodic Memory   CoT (GT) only CoT (GT) EPM CoT (GT) EPM + Reflexion   Figure 4: Chain-of-Thought (CoT) and ReAct. Reflexion improves search, information retrieval, and reasoning capabilities on 100 HotPotQA questions.",
+      "score": 0.504055193047619,
+      "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "page": 6
+    },
+    {
+      "text": "On the other hand, 3 shows a ReAct-only agent converging at a hallucination rate of 22% with no signs of long-term recovery.   4.2 Reasoning: HotpotQA   HotPotQA [28] is a Wikipedia-based dataset with 113k question-and-answer pairs that challenge agents to parse content and reason over several supporting documents. To test improvement in reasoning only ability, we implement Reflexion + Chain-of-Thought (CoT) [26] for step-by-step Q→ A and Q, Cgt → A implementations, where Q is the question, Cgt is the ground truth context from the dataset, and A is the final answer. Since CoT is not a multi-step decision-making technique, we give Cgt to the agent so that we can isolate the reasoning behavior over large sections of the provided text. To test holistic question and answering ability, which requires reasoning and action choice, we implement a Reflexion + ReAct [30] agent that can retrieve relevant context using a Wikipedia API and infer answers using step-by-step explicit thinking. For CoT implementations, we use 6-shot prompting; for ReAct, we use 2-shot prompting, and for self-reflection, we use 2-shot prompting. All examples can be found in the appendix.   Robustly evaluating natural language answers is a long-standing problem in NLP.",
+      "score": 0.4871214550008876,
+      "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "page": 6
+    },
+    {
+      "text": "The Evaluator then produces a score r0 which is computed as rt = Me(τ0). rt is only a scalar reward for trial t that improves as task-specific performance increases. After the first trial, to amplify r0 to a feedback form that can be used for improvement by an LLM, the Self-Reflection model analyzes the set of {τ0, r0} to produce a summary sr0 which is stored in the memory mem. srt is a verbal experience feedback for trial t. The Actor, Evaluator, and Self-Reflection models work together through trials in a loop until the Evaluator deems τt to be correct. As mentioned in 3, the memory component of Reflexion is crucial to its effectiveness. After each trial t, srt, is appended mem. In practice, we bound mem by a maximum number of stored experiences, Ω (usually set to 1-3) to adhere to max context LLM limitations.   4 Experiments   We evaluate various natural language RL setups on decision-making, reasoning, and code generation tasks. Specifically, we challenge an agent to perform search-based question answering on HotPotQA [28], multi-step tasks in common household environments in AlfWorld [24], and code writing tasks in competition-like environments with interpreters and compilers in HumanEval [6], MBPP [2], and LeetcodeHard, a new benchmark.",
+      "score": 0.4841804858007683,
+      "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+      "page": 5
+    }
+  ],
+  "latency_seconds": 1.1042514169967035,
+  "usage": {
+    "prompt_tokens": 1593,
+    "completion_tokens": 50,
+    "total_tokens": 1643
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 0.3333333333333333,
+    "context_precision": 0.19999999998,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9714170894943545,
+    "factual_correctness": 0.6
+  }
+}

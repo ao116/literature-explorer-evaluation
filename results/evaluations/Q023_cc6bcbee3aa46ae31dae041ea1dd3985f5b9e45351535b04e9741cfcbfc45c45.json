@@ -1,0 +1,65 @@
+{
+  "id": "Q023",
+  "question_type": "detailed_technical",
+  "question": "How was MAST validated with human annotators, and what agreement did the few-shot o1 LLM annotator achieve?",
+  "reference_answer": "Six experts helped develop MAST using grounded-theory analysis of 150 traces. Three annotators iteratively labeled 15 traces, reaching mean Cohen’s κ = 0.88 in the final rounds; an additional out-of-domain round yielded κ = 0.79. Against held-out expert labels, the few-shot o1 annotator achieved 94% accuracy and κ = 0.77.",
+  "generated_answer": "MAST was validated with human annotators through Inter-Annotator Agreement (IAA) studies, where three expert annotators independently labeled a subset of traces using MAST. This iterative process involved resolving disagreements and refining MAST definitions until a high inter-annotator agreement (κ = 0.88) was achieved. The few-shot o1 LLM annotator achieved an accuracy of 94%, a recall of 0.77, a precision of 0.833, an F1 score of 0.80, and a Cohen's Kappa of 0.77 when validated against human expert annotations.",
+  "expected_sources": [
+    "Why Do Multi-Agent LLM Systems Fail?"
+  ],
+  "expected_source_ids": [
+    62
+  ],
+  "expected_filenames": [
+    "062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "To enable scalable and automated failure annotation for MAST-Data, we develop an LLM-as-a-Judge pipeline (LLM annotator), building upon our validated MAST. This pipeline prompts an LLM (OpenAI’s o1 model) with an execution trace, the MAST definitions, and few-shot examples from our human-annotated data (details in Appendix N) to classify observed failure modes. We validate the LLM annotator’s reliability against expert human annotations on a held-out set from our IAA studies. The LLM annotator achieves high agreement with human experts (accuracy 94%, Cohen’s Kappa of 0.77; Table 2), confirming its suitability for scaling the annotation process while adhering to MAST definitions.   Table 2: Performance of LLM-as-a-judge pipeline   Model Accuracy Recall Precision F1 Cohen’s κ   o1 0.89 0.62 0.68 0.64 0.58 o1 (few shot) 0.94 0.77 0.833 0.80 0.77   3.4 Constructing the Multi-Agent Dataset   Before large-scale data collection for MAST-Data, we confirm the generalizability of our finalized MAST and the LLM annotator.",
+      "score": 0.6220214022733427,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 6
+    },
+    {
+      "text": "To ensure generalizable definitions in MAST for labeling MAST-Data, three annotators independently and iteratively labeled a total of 15 traces until achieving high inter-annotator agreement (κ = 0.88). This comprehensive analysis results in 14 distinct failure modes, clustered into 3 categories. While MAST serves as a foundational first step towards unifying the understanding of MAS failures, we do not claim it covers every potential failure pattern. To enable scalable annotation for the full MAST-Data, we then develop an LLM-as-a-judge pipeline (which we term the LLM annotator) [21] using OpenAI’s o1 model. We calibrate the LLM annotator to achieve high agreement with human expert annotations (κ = 0.77), and additionally validated applicability on two additional unseen MAS and benchmarks (κ = 0.79).   To demonstrate MAST’s practical usage, our case studies (Appendix H) highlight its role in guiding MAS development, and in Section C we describe how to use the MAST easily as a python library using pip install agentdash. For example, the CPO agent in ChatDev can exhibit ‘Failure Mode 1.2 - Disobey Role Specification’ by terminating conversation without the CEO agent’s consensus. We   2demonstrate that a straightforward system workflow adjustment ensuring the CEO had the final say contributed to a +9.4% increase in overall task success rate.",
+      "score": 0.5966347558724132,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 2
+    },
+    {
+      "text": "1   6   2   3   4   5Missing feedback on username should be the phone number   Figure 3: Visualization of a trace segment in MAST-Data. This illustrates an agent-to-agent conversa- tion exhibiting Failure Mode 2.4: Information Withholding. The Phone Agent fails to communicate API requirements (username format) to the Supervisor Agent, who also fails to seek clarification, leading to repeated failed logins and task failure.   high consensus. We conduct three such rounds of IAA, requiring about 10 hours in total solely for resolving disagreements, not including the annotation time itself. We measure agreement using Cohen’s Kappa score, achieving a strong average of κ = 0.88 in the final rounds. This high IAA score signifies that MAST provides a clear and shared understanding of failure modes, crucial for the consistent annotation of MAST-Data. Figure 3 illustrates an example of a trace snippet with a MAST label.   3.3 Enabling Scalable Annotation: The LLM-as-a-Judge Pipeline   Manually annotating over 1600 MAS traces with fine-grained failure modes is time-consuming and costly. To enable scalable and automated failure annotation for MAST-Data, we develop an LLM-as-a-Judge pipeline (LLM annotator), building upon our validated MAST.",
+      "score": 0.5466266318396644,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 6
+    },
+    {
+      "text": "We provide a detailed description and analysis of MAST in Section 4.   To develop a taxonomy that is unambiguous and consistently applicable by different annotators, we rigorously validate and refine MAST definitions through Inter-Annotator Agreement (IAA) studies. This iterative process begins with a preliminary version of MAST derived from our GT findings. In each round of IAA, three expert annotators independently label a subset of five randomly selected traces from our initial 150+ trace collection using MAST. We then facilitate discussions to collectively resolve any disagreements. Based on these discussions, we iteratively refine MAST by adjusting failure mode definitions, adding new modes, or removing and merging existing ones until we achieve   5Supervisor Agent Phone Agent Python Output   Login with username a@mail.com and password XvV@Hof.Then…   <code to display docs for phone app>   \"name\": \"username\",\"description\": \"Your account phone_number\",   apis.phone.login(username=\"a@mail.com\", password=\"XvV@Hof\")   {\"message\":\"Invalid credentials\"}   The provided login credentials are incorrect. Could you please provide   the correct username and password for the phone app?   1   6   2   3   4   5Missing feedback on username should be the phone number   Figure 3: Visualization of a trace segment in MAST-Data.",
+      "score": 0.5460735354370699,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 5
+    },
+    {
+      "text": "We   2demonstrate that a straightforward system workflow adjustment ensuring the CEO had the final say contributed to a +9.4% increase in overall task success rate. While such MAST-guided interventions demonstrate improvements, achieving robust MAS reliability often requires more than isolated fixes, pointing towards the need for more complex solutions and fundamental MAS redesigns.   Table 1: MAST-Data configuration details. HE: Human Evaluated (Task completions rates are checked by humans), HA: Human Annotated (Failure modes are annotated by humans), LA: LLM Annotated (Failure modes are annotated by LLM-as-a-Judge).   MAS Benchmark LLM Annotation Trace #   ChatDev ProgramDev GPT-4o HE, HA, LA 30 MetaGPT ProgramDev GPT-4o HE, HA, LA 30 HyperAgent SWE-Bench Lite Claude-3.7-Sonnet HE, HA, LA 30 AppWorld Test-C GPT-4o HE, HA, LA 30 AG2 (MathChat) GSM-Plus GPT-4 HE, HA, LA 30 Magentic-One GAIA GPT-4o HE, HA, LA 30 OpenManus ProgramDev GPT-4o HE, HA, LA 30   ChatDev ProgramDev-v2 GPT-4o LA 100 MetaGPT ProgramDev-v2 GPT-4o LA 100 MetaGPT",
+      "score": 0.541937498681675,
+      "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "page": 2
+    }
+  ],
+  "latency_seconds": 1.1900765000027604,
+  "usage": {
+    "prompt_tokens": 1658,
+    "completion_tokens": 135,
+    "total_tokens": 1793
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.99999999995,
+    "context_recall": 0.6666666666666666,
+    "answer_relevancy": 0.9766522711942317,
+    "factual_correctness": 0.63
+  }
+}

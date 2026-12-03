@@ -1,0 +1,4 @@
+id,question_type,metric,large,small,difference,absolute_difference,agreement
+Q021,detailed_technical,faithfulness,1.0,0.0,1.0,1.0,False
+Q001,simple_factual,factual_correctness,0.0,0.91,-0.91,0.91,False
+Q028,multi_document,context_precision,0.5888888888692593,0.0,0.5888888888692593,0.5888888888692593,False

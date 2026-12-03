@@ -1,0 +1,61 @@
+{
+  "id": "Q041",
+  "question_type": "unanswerable",
+  "question": "According to the DSPy paper’s own evaluations, which teleprompter scored highest on WebArena-Lite, and by how many points did it outperform ReAct?",
+  "reference_answer": "The DSPy paper does not evaluate WebArena-Lite, so it provides neither a winning teleprompter nor a margin over ReAct there.",
+  "generated_answer": "Sorry, I don't have information about the DSPy paper's evaluations or the performance of different teleprompters on WebArena-Lite. The provided context only discusses the performance of ReAct and Act in controlled trials and the Webshop environment.",
+  "expected_sources": [
+    "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines"
+  ],
+  "expected_source_ids": [
+    65
+  ],
+  "expected_filenames": [
+    "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "Moreover, the advantage of ReAct over Act is consistent across six controlled trials, with relative performance gain ranging from 33% to 90% and averaging 62%. Qualitatively, we saw that, without any thoughts at all, Act fails to correctly decompose goals into smaller subgoals, or loses track of the current state of the environment. Example trajectories comparing ReAct and Act can be found in Appendix D.2.1 and Appendix D.2.2.   On Webshop, one-shot Act prompting already performs on par with IL and IL+RL methods. With additional sparse reasoning, ReAct achieves significantly better performance, with an absolute 10% improvement over the previous best success rate. By checking examples, we find that ReAct is more likely to identify instruction-relevant products and options by reasoning to bridge the gap between noisy observations and actions (e.g. “For ‘space-saving ottoman bench for living room’, the item has options ‘39x18x18inch’ and ‘blue’ and seems good to buy.”). However, existing methods are still far from the performance of expert humans (Table 4), who perform significantly more product explorations and query re-formulations that are still challenging for prompting-based methods.   On the value of internal reasoning vs. external feedback To our knowledge, ReAct is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system.",
+      "score": 0.5179352170389818,
+      "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "page": 8
+    },
+    {
+      "text": "Moreover, the advantage of ReAct over Act is consistent across six controlled trials, with relative performance gain ranging from 33% to 90% and averaging 62%. Qualitatively, we saw that, without any thoughts at all, Act fails to correctly decompose goals into smaller subgoals, or loses track of the current state of the environment. Example trajectories comparing ReAct and Act can be found in Appendix D.2.1 and Appendix D.2.2.   On Webshop, one-shot Act prompting already performs on par with IL and IL+RL methods. With additional sparse reasoning, ReAct achieves significantly better performance, with an absolute 10% improvement over the previous best success rate. By checking examples, we find that ReAct is more likely to identify instruction-relevant products and options by reasoning to bridge the gap between noisy observations and actions (e.g. “For ‘space-saving ottoman bench for living room’, the item has options ‘39x18x18inch’ and ‘blue’ and seems good to buy.”). However, existing methods are still far from the performance of expert humans (Table 4), who perform significantly more product explorations and query re-formulations that are still challenging for prompting-based methods.   On the value of internal reasoning vs. external feedback To our knowledge, ReAct is the first demonstration of combined reasoning and action using an LLM applied to an interactive environment within a closed-loop system.",
+      "score": 0.5179352170389818,
+      "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "page": 8
+    },
+    {
+      "text": "To prompt ReAct, we randomly annotate three trajectories from the training set for each task type, where each trajectory includes sparse thoughts that (1) decompose the goal, (2) track subgoal completion, (3) determine the next subgoal, and (4) reason via commonsense where to find an object and what to do with it. We show prompts used for ALFWorld in Appendix C.4. Following Shridhar et al. (2020b), we evaluate on 134 unseen evaluation games in a task-specific setup. For robustness, we construct 6 prompts for each task type through each permutation of 2 annotated trajectories from the 3 we annotate. Act prompts are constructed using the same trajectories, but without thoughts — since task instances are randomly chosen from the training set, it favors neither ReAct nor Act and provides a fair and controlled comparison to test the importance of sparse thoughts. For baselines, we use BUTLER (Shridhar et al., 2020b), an imitation learning agent trained on 105 expert trajectories for each task type5.   WebShop Can ReAct also interact with noisy real-world language environments for practical applications? We investigate WebShop (Yao et al., 2022), a recently proposed online shopping website environment with 1.18M real-world products and 12k human instructions.",
+      "score": 0.5015387058417252,
+      "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "page": 7
+    },
+    {
+      "text": "To prompt ReAct, we randomly annotate three trajectories from the training set for each task type, where each trajectory includes sparse thoughts that (1) decompose the goal, (2) track subgoal completion, (3) determine the next subgoal, and (4) reason via commonsense where to find an object and what to do with it. We show prompts used for ALFWorld in Appendix C.4. Following Shridhar et al. (2020b), we evaluate on 134 unseen evaluation games in a task-specific setup. For robustness, we construct 6 prompts for each task type through each permutation of 2 annotated trajectories from the 3 we annotate. Act prompts are constructed using the same trajectories, but without thoughts — since task instances are randomly chosen from the training set, it favors neither ReAct nor Act and provides a fair and controlled comparison to test the importance of sparse thoughts. For baselines, we use BUTLER (Shridhar et al., 2020b), an imitation learning agent trained on 105 expert trajectories for each task type5.   WebShop Can ReAct also interact with noisy real-world language environments for practical applications? We investigate WebShop (Yao et al., 2022), a recently proposed online shopping website environment with 1.18M real-world products and 12k human instructions.",
+      "score": 0.5015387058417252,
+      "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+      "page": 7
+    },
+    {
+      "text": "For WebArena benchmark, we evaluate all methods across two key dimensions: effectiveness and efficiency. For effectiveness, we report the success rate (SR). A task is marked as “successful” only if the agent’s final output or state precisely matches the pre-defined ground-truth goal, which is measured by the evaluation protocol from the corresponding benchmarks. SR is the total number of successful tasks divided by the total number of tasks evaluated, formally, it is calculated as 𝑆𝑅 = 1   𝑁   ∑𝑁 𝑖=1 isSuccess(𝑞𝑖), where isSuccess(𝑞𝑖) is the binary function that returns 1 if   task 𝑞𝑖 is successful and 0 otherwise. For efficiency, we measure the average number of steps (AS) taken by the agent to complete each query, which reflects the computational and interaction cost incurred during task completion. A single step is defined as one complete agent-env interaction cycle following the ReAct loop, which typically involves observing the current state, generating a thought, and a subsequent action. AS is calculated as the total number of steps taken in the trajectory when solving task 𝑞𝑖 divided by the total number of tasks, specifically, 𝐴𝑆 = 1   𝑁   ∑𝑁 𝑖=1 Steps(𝑞𝑖).",
+      "score": 0.5008605752809845,
+      "source": "056 - ReasoningBank Scaling Agent Self-Evolving with Reasoning Memory.pdf",
+      "page": 25
+    }
+  ],
+  "latency_seconds": 1.152327250005328,
+  "usage": {
+    "prompt_tokens": 1715,
+    "completion_tokens": 52,
+    "total_tokens": 1767
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "abstention_correctness": 1
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "Q049",
+  "question_type": "false_premise",
+  "question": "Why did Language Models Do Not Embed Numbers Continuously use 0.95 PCA correlation as its cutoff for continuity?",
+  "reference_answer": "It did not use that cutoff. The paper describes high linear reconstruction fidelity (R² ≥ 0.95 in some settings), and separately examines leading-component alignment with scalar values and explained variance. It does not classify continuity by a 0.95 PCA-correlation threshold.",
+  "generated_answer": "The context does not provide specific information on why the Language Models Do Not Embed Numbers Continuously paper used 0.95 as the cutoff for PCA correlation to determine continuity. The paper discusses the use of PCA correlation to measure the preservation of the simple numeric space, but it does not explicitly state the rationale behind choosing 0.95 as the threshold for continuity.",
+  "expected_sources": [
+    "Language Models Do Not Embed Numbers Continuously"
+  ],
+  "expected_source_ids": [
+    30
+  ],
+  "expected_filenames": [
+    "030 - Language Models Do Not Embed Numbers Continuously.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "Language Models Do Not Embed Numbers Continuously   Alex O. Davies1,2, Roussel Nzoyem1,2, Nirav Ajmeri2, Telmo M. Silva Filho2   1Primary Author 2University of Bristol, UK   alexander.davies@bristol.ac.uk, rd.nzoyemngueguin@bristol.ac.uk   Abstract Recent research has extensively studied how large language models manipulate integers in specific arithmetic tasks, and on a more fundamental level, how they represent numeric val- ues. These previous works have found that language model embeddings can be used to reconstruct the original values, however, they do not evaluate whether language models actu- ally model continuous values as continuous. Using expected properties of the embedding space, including linear recon- struction and principal component analysis, we show that language models not only represent numeric spaces as non- continuous but also introduce significant noise. Using mod- els from three major providers (OpenAI, Google Gemini and Voyage AI), we show that while reconstruction is pos- sible with high fidelity (R2 ≥ 0.95), principal components only explain a minor share of variation within the embed- ding space. This indicates that many components within the embedding space are orthogonal to the simple numeric in- put space. Further, both linear reconstruction and explained variance suffer with increasing decimal precision, despite the ordinal nature of the input space being fundamentally un- changed.",
+      "score": 0.5739483618701081,
+      "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "page": 1
+    },
+    {
+      "text": "Notably, for true ‘understanding’ of the simple numeric space our models are encoding, there should be little to no variation in these correlations with integer or decimal places.   PCA Correlation   Next, to evaluate the preservation of Equation 3, we mea- sure the correlation of the first PCA component PCA0 over the embedded datasets X̂ against the original scalars they represent. This measures, in effect, whether the embedding correctly encodes the direction of the input samples. Perfect encoders would lead to perfect correlation between PCA0   and X . We visualise these results in Figure 4. Performance on positive decimals is highly volatile, with   most models dipping with increasing precision into low correlations. Only voyage-3-large maintains high cor- relations against increasing decimal precision, though all models at one decimal place are at least fairly well corre- lated with the original samples. On both the larger mag- nitude and mixed sign decimals the Gemini model again performs poorly, though on the mixed sign dataset it recov- ers some performance with increasing precision. Notably all other models perform comparably on the mixed sign deci- mal dataset, with little overall degradation as precision in- creases, and at roughly the same correlation values as on the positive decimals dataset. We discuss these results in more detail in the Discussion, but overall we have shown that the principle component of the embedded samples contains at least most of the information necessary to reconstruct the ordering of X .",
+      "score": 0.5053698888248754,
+      "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "page": 5
+    },
+    {
+      "text": "Advances in Neural Information Processing Systems, 37: 25120–25151. Zhu, F.; Dai, D.; and Sui, Z. 2024. Language models know the value of numbers. arXiv:2401.03735.Figure 7: PCA over randomly sampled x ∈ [0, 10k], |X| = 1000 (left) and x ∈ [−10k, 10k], |X| = 2000 (right) for the main OpenAI, Voyage and Gemini models.Figure 8: PCA over randomly sampled x ∈ [0, 100k], |X| = 1000 (left) and x ∈ [−100k, 100k], |X| = 2000 (right) for the main OpenAI, Voyage and Gemini models.Figure 9: PCA over randomly sampled x ∈ [0, 1M], |X| = 1000 (left) and x ∈ [−1M, 1M], |X| = 2000 (right) for the main OpenAI, Voyage and Gemini models.Figure 10: PCA over randomly sampled x ∈ [0, 10M], |X| = 1000 (left) and x ∈ [−10M, 10M], |X| = 2000 (right) for the main OpenAI, Voyage and Gemini models.",
+      "score": 0.4779432745014207,
+      "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "page": 8
+    },
+    {
+      "text": "We can expect that, as in prior work (Zhu, Dai, and Sui 2024; Levy and Geva 2024), a number x can be reproduced by a linear model over the embedding lin(X̂) → X ′; perfect reconstruction is lin(X̂) = X . More precisely, we expect that there is very good correlation between predicted values from this linear model X ′ and the original scalars X .   corr(X ′, X) ≃ 1 (1) Further, we know that there is only one component of   variation, with Rank(X) = 1. As a result we expect that strong embeddings of numbers, with ‘understanding’ of nu- meric spaces, would similarly have only one component of variation, Rank(X̂) ≃ 1. As a result, Principal Component Analysis (PCA) over the embedded scalars X̂ should have an explained variance ratio in the first component of approx- imately 1:   VR = λ0∑d 0 λi   ≃ 1 (2)   with λi the eigenvalues of the covariance matrix.",
+      "score": 0.47633232071785825,
+      "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "page": 3
+    },
+    {
+      "text": "As a result, Principal Component Analysis (PCA) over the embedded scalars X̂ should have an explained variance ratio in the first component of approx- imately 1:   VR = λ0∑d 0 λi   ≃ 1 (2)   with λi the eigenvalues of the covariance matrix. We can also expect that the primary direction of variation in the em- bedding space is in-line with the original set of scalars X:   corr(PCA0, X) ≃ 1. (3) For a perfect encoder, and continuous internal representa-   tions, we expect the relationships in Equations 1,2 and 3 to   hold true regardless of integer and decimal places a, b or the signs of the numbers.   X ∈ R1   scalars   X̂ ∈ Rd   embeddings lin(X̂)   PCA(X̂)   f(x) Eqn. 1   Eqn. 2 Eqn. 3   Figure 2: Framework for measuring numerical embedding quality. Scalars are embedded into high-dimensional space and evaluated using linear reconstruction and PCA to quan- tify preservation of numerical structure through three com- plementary metrics, defined in Equations (1,2,3).   Datasets We produce three datasets of scalars X .",
+      "score": 0.4760042959848929,
+      "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "page": 3
+    }
+  ],
+  "latency_seconds": 0.8875019580009393,
+  "usage": {
+    "prompt_tokens": 1634,
+    "completion_tokens": 75,
+    "total_tokens": 1709
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.99999999998,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.0,
+    "factual_correctness": 0.36
+  }
+}

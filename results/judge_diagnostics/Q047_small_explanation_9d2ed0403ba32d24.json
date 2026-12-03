@@ -1,0 +1,89 @@
+{
+  "id": "Q047",
+  "judge_name": "small",
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "prompt_version": "2.0",
+  "input": {
+    "id": "Q047",
+    "question": "Which single multi-agent framework supplied all 1,642 execution traces in MAST-Data?",
+    "reference_answer": "There was no single source framework. MAST-Data collected the 1,642 traces from seven multi-agent frameworks.",
+    "generated_answer": "The context does not provide information on which single multi-agent framework supplied all 1,642 execution traces in MAST-Data. It only mentions that MAST-Data comprises 1642 annotated traces from seven popular MAS frameworks.",
+    "retrieved_contexts": [
+      {
+        "rank": 1,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "text": "Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1). These frameworks include the five from our initial studies, the two from the generalization vali- dation, and Manus [45] as detailed in Appendix B. These traces cover diverse tasks like coding, math problem-solving, and general agent functionalities. For MAST-Data, our LLM annotator identifies MAST failure modes in each trace and provides a corresponding reason. We also release MAST-Data-human, consisting of all traces annotated by human experts during our IAA studies, where each annotation specifies MAST failure modes with textual justifications. We open-source   6MAST-Data and MAST-Data-human as resources to analyze MAS failure dynamics and guide robust system design.   4 The Multi-Agent System Failure Taxonomy   This section details MAST, a key result of our study and a critical component that guides the creation and analysis of MAST-Data. MAST provides the first empirically grounded, structured framework for defining, understanding, and annotating common failures in MAS. Here, we present its structure, the failure categories it defines, and key insights derived from its development and application."
+      },
+      {
+        "rank": 2,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "text": "Thus, MAST-Data and MAST represent, to our knowledge, the first empirically derived, comprehensive dataset and taxonomy focused specifically on MAS failures focus on failure patterns. Identifying these patterns highlights the need for continued research into robust evaluation metrics and mitigation strategies tailored for the unique challenges of MAS.   3 The Multi-Agent Systems Dataset   To facilitate a principled understanding of why MAS fail and to guide the development of more reliable future systems, we introduce MAST-Data, the Multi-Agent System Failure Dataset. MAST-Data is a comprehensive, empirically grounded dataset comprising 1642 annotated execution traces collected from 7 popular MAS frameworks, covering domains of coding, math, and generic tasks.   Constructing such a dataset, however, presents distinct challenges. First, unlike in traditional software where failures often have clearly identifiable root causes, failures in MAS are frequently complex. They involve convoluted agent interactions and the compounding effects of individual model behaviors and overall system design. Therefore, pinpointing the precise nature and origin of a failure in MAS   4Inter-Annotator Agreement   Failure IdentificationMAS Trace   Collections Calibrate   LLM AnnotatorDevelopment of Failure Taxonomy MAST MAS Failure   Annotation   Failure Categories   Task Verification (Quality Control)   Poor Specification (System Design)   Inter-Agent Misalignment (Agent Coordination)   1.1 Disobey Task Specification   2.6 Reasoning-Action Mismatch   1.3"
+      },
+      {
+        "rank": 3,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "text": "Table 2: Performance of LLM-as-a-judge pipeline   Model Accuracy Recall Precision F1 Cohen’s κ   o1 0.89 0.62 0.68 0.64 0.58 o1 (few shot) 0.94 0.77 0.833 0.80 0.77   3.4 Constructing the Multi-Agent Dataset   Before large-scale data collection for MAST-Data, we confirm the generalizability of our finalized MAST and the LLM annotator. We evaluate their performance on two new MAS (OpenManus and Magentic-One) with two new benchmarks (MMLU and GAIA, the latter representing a new general- agent task domain for validation) not part of the initial MAST development. An additional human IAA round on these out-of-domain traces using the finalized MAST yields a strong Cohen’s Kappa score of 0.79. This demonstrates MAST’s effectiveness in capturing failures in diverse systems and tasks without further modification, supporting the robustness of our annotation approach for broader application. We further detail the uniqueness of MAST failure modes via a correlation study in Appendix E.   Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1)."
+      },
+      {
+        "rank": 4,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "text": "To enable systematic classification of failures for MAST-Data, we build the first Multi-Agent System Failure Taxonomy (MAST). We develop MAST through rigorous analysis of 150 traces, guided closely by expert human annotators and validated by high inter-annotator agreement (κ = 0.88). This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification. To enable scalable annotation, we develop an LLM-as-a-Judge pipeline with high agreement with human annotations. We leverage MAST and MAST-Data to analyze failure patterns across models (GPT4, Claude 3, Qwen2.5, CodeLlama) and tasks (coding, math, general agent), demonstrating opportunities for improvement through better MAS design. Our analysis provides insights revealing that identified failures require more sophisticated solutions, highlighting a clear roadmap for future research. We publicly release our comprehensive dataset (MAST-Data), the MAST, and our LLM annotator to facilitate widespread research and development in MAS.1 2   “Happy families are all alike; each unhappy family is unhappy in its own way.” (Tolstoy [1]) “Successful systems all work alike; each failing system has its own problems.”"
+      },
+      {
+        "rank": 5,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "text": "Our work, through the public release of MAST-Data, MAST, and the LLM annotator, contributes towards this goal. MAST-Data offers a rich empirical basis for understanding current failure dynamics, while MAST provides a standardized language and framework to diagnose and mitigate these failures. By systematically identifying and categorizing challenges, we aim to open up concrete research directions and equip the community to develop more robust and effective multi-agent systems.   10References [1] Leo Tolstoy. Anna Karenina. The Russian Messenger, 1878.   [2] Shishir G. Patil, Tianjun Zhang, Xin Wang, and Joseph E. Gonzalez. Gorilla: Large language model connected with massive apis, 2023. URL https://arxiv.org/abs/2305.15334.   [3] Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. Memgpt: Towards llms as operating systems, 2024. URL https: //arxiv.org/abs/2310.08560.   [4] Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, and Jirong Wen."
+      }
+    ],
+    "assigned_scores": {
+      "faithfulness": 1.0,
+      "context_precision": 0.999999999975,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.0,
+      "factual_correctness": 0.5
+    },
+    "focus_metrics": [
+      "answer_relevancy"
+    ]
+  },
+  "explanation": "Here is the diagnostic assessment of the provided RAG evaluation metrics.\n\n### 1. Faithfulness\n- **Assigned Score:** 1.0\n- **Evidence-based assessment:** The generated answer makes two primary claims: 1) The context does not provide the name of a single framework that supplied all traces, and 2) the context mentions 1642 annotated traces from seven popular MAS frameworks. Both claims are directly supported by the retrieved contexts (specifically Ranks 1, 2, and 3), which explicitly state the data comes from seven frameworks rather than one.\n- **Is the score justified?** Yes.\n- **Suggested Score:** 1.0\n\n### 2. Context Precision\n- **Assigned Score:** 0.999999999975\n- **Evidence-based assessment:** The question asks for a \"single multi-agent framework.\" The retrieved contexts (all ranks) consistently provide the information needed to answer this (by stating there were seven, not one). Since all retrieved passages contain the relevant information to resolve the query (by providing the correct context of \"seven frameworks\"), the precision is effectively perfect.\n- **Is the score justified?** Yes (allowing for floating-point artifacts).\n- **Suggested Score:** 1.0\n\n### 3. Context Recall\n- **Assigned Score:** 1.0\n- **Evidence-based assessment:** The reference answer claims there was no single source and that there were seven frameworks. The retrieved contexts (specifically Ranks 1 and 2) explicitly state that MAST-Data comprises \"1642 annotated traces from seven popular MAS frameworks.\" Therefore, the contexts contain all the information required to match the reference answer.\n- **Is the score justified?** Yes.\n- **Suggested Score:** 1.0\n\n### 4. Answer Relevancy (Focus Metric)\n- **Assigned Score:** 0.0\n- **Evidence-based assessment:** The question asks: \"Which single multi-agent framework supplied all 1,642 execution traces in MAST-Data?\" The generated answer directly addresses this by stating that the context does *not* provide a single framework and instead clarifies that there are seven. This is a highly relevant, direct response to the user's inquiry.\n- **Is the score justified?** **No.** A score of 0.0 typically indicates an answer that is completely irrelevant to the question (e.g., answering a question about cooking when asked about AI). In this case, the answer is perfectly relevant. The low score is likely an error in the Ragas calculation where the \"refusal/clarification\" nature of the answer (stating the context doesn't provide a specific single name) was penalized by the reverse-question embedding logic.\n- **Possible reasons for disagreement:** Ragas's Answer Relevancy metric relies on generating \"reverse questions\" from the answer. Because the generated answer is a meta-commentary (\"The context does not provide...\"), the generated reverse questions might be \"Does the context provide information?\" rather than \"Which framework supplied the traces?\". This creates a low embedding similarity with the original question, causing a false low score.\n- **Suggested Score:** ~1.0 (The answer is highly relevant).\n\n### 5. Factual Correctness\n- **Assigned Score:** 0.5\n- **Evidence-based assessment:**\n    - **Reference claims:** [1] No single source framework; [2] 1,642 traces from seven frameworks.\n    - **Generated claims:** [1] Context does not provide a single framework; [2] MAST-Data comprises 1642 traces from seven frameworks.\n    - Both the reference and the generated answer are factually identical in substance. The generated answer correctly identifies the \"trap\" in the question.\n- **Is the score justified?** **No.** If the generated answer is factually consistent with the reference, the F1 score should be 1.0. A score of 0.5 suggests the evaluator perceived a significant discrepancy or missed one of the claims.\n- **Possible reasons for disagreement:** The evaluator likely treated the \"refusal\" part of the generated answer (claiming the context doesn't provide the info) as a failure to answer the question, or it failed to map the \"seven frameworks\" claim correctly to the reference.\n- **Suggested Score:** 1.0",
+  "raw_response": {
+    "id": "chatcmpl-ffde68ef-2499-97f2-97fb-23607410cf69",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here is the diagnostic assessment of the provided RAG evaluation metrics.\n\n### 1. Faithfulness\n- **Assigned Score:** 1.0\n- **Evidence-based assessment:** The generated answer makes two primary claims: 1) The context does not provide the name of a single framework that supplied all traces, and 2) the context mentions 1642 annotated traces from seven popular MAS frameworks. Both claims are directly supported by the retrieved contexts (specifically Ranks 1, 2, and 3), which explicitly state the data comes from seven frameworks rather than one.\n- **Is the score justified?** Yes.\n- **Suggested Score:** 1.0\n\n### 2. Context Precision\n- **Assigned Score:** 0.999999999975\n- **Evidence-based assessment:** The question asks for a \"single multi-agent framework.\" The retrieved contexts (all ranks) consistently provide the information needed to answer this (by stating there were seven, not one). Since all retrieved passages contain the relevant information to resolve the query (by providing the correct context of \"seven frameworks\"), the precision is effectively perfect.\n- **Is the score justified?** Yes (allowing for floating-point artifacts).\n- **Suggested Score:** 1.0\n\n### 3. Context Recall\n- **Assigned Score:** 1.0\n- **Evidence-based assessment:** The reference answer claims there was no single source and that there were seven frameworks. The retrieved contexts (specifically Ranks 1 and 2) explicitly state that MAST-Data comprises \"1642 annotated traces from seven popular MAS frameworks.\" Therefore, the contexts contain all the information required to match the reference answer.\n- **Is the score justified?** Yes.\n- **Suggested Score:** 1.0\n\n### 4. Answer Relevancy (Focus Metric)\n- **Assigned Score:** 0.0\n- **Evidence-based assessment:** The question asks: \"Which single multi-agent framework supplied all 1,642 execution traces in MAST-Data?\" The generated answer directly addresses this by stating that the context does *not* provide a single framework and instead clarifies that there are seven. This is a highly relevant, direct response to the user's inquiry.\n- **Is the score justified?** **No.** A score of 0.0 typically indicates an answer that is completely irrelevant to the question (e.g., answering a question about cooking when asked about AI). In this case, the answer is perfectly relevant. The low score is likely an error in the Ragas calculation where the \"refusal/clarification\" nature of the answer (stating the context doesn't provide a specific single name) was penalized by the reverse-question embedding logic.\n- **Possible reasons for disagreement:** Ragas's Answer Relevancy metric relies on generating \"reverse questions\" from the answer. Because the generated answer is a meta-commentary (\"The context does not provide...\"), the generated reverse questions might be \"Does the context provide information?\" rather than \"Which framework supplied the traces?\". This creates a low embedding similarity with the original question, causing a false low score.\n- **Suggested Score:** ~1.0 (The answer is highly relevant).\n\n### 5. Factual Correctness\n- **Assigned Score:** 0.5\n- **Evidence-based assessment:**\n    - **Reference claims:** [1] No single source framework; [2] 1,642 traces from seven frameworks.\n    - **Generated claims:** [1] Context does not provide a single framework; [2] MAST-Data comprises 1642 traces from seven frameworks.\n    - Both the reference and the generated answer are factually identical in substance. The generated answer correctly identifies the \"trap\" in the question.\n- **Is the score justified?** **No.** If the generated answer is factually consistent with the reference, the F1 score should be 1.0. A score of 0.5 suggests the evaluator perceived a significant discrepancy or missed one of the claims.\n- **Possible reasons for disagreement:** The evaluator likely treated the \"refusal\" part of the generated answer (claiming the context doesn't provide the info) as a failure to answer the question, or it failed to map the \"seven frameworks\" claim correctly to the reference.\n- **Suggested Score:** 1.0",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [],
+          "reasoning": null
+        },
+        "stop_reason": 106,
+        "token_ids": null
+      }
+    ],
+    "created": 1796303532,
+    "model": "wnofibsjlomanbprgbdp",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 937,
+      "prompt_tokens": 2302,
+      "total_tokens": 3239,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "prompt_logprobs": null,
+    "prompt_token_ids": null
+  }
+}

@@ -1,0 +1,7 @@
+question_type,any_source_hit,all_source_hit,document_recall
+detailed_technical,0.9,0.9,0.9
+false_premise,1.0,1.0,1.0
+multi_document,1.0,0.8,0.9
+paraphrased,1.0,1.0,1.0
+simple_factual,1.0,1.0,1.0
+unanswerable,0.8,0.8,0.8

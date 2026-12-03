@@ -1,0 +1,64 @@
+{
+  "question": "What median query latency in milliseconds does the HyDE paper report for HyDE versus untuned Contriever on TREC DL19?",
+  "latency_seconds": 0.74842895900656,
+  "response": {
+    "id": "chatcmpl-e7e85d7e-2d93-42b8-9b4b-8ff387739454",
+    "object": "chat.completion",
+    "created": 1796240673,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I don't know."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1651,
+      "completion_tokens": 7,
+      "total_tokens": 1658
+    },
+    "contexts": [
+      {
+        "text": ". Best performing w/o relevance and overall system(s) are marked bold.   both precision-oriented and recall metrics. While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.   HyDE remains competitive even when compared to fine-tuned models. Note that TREC DL19/20 are search tasks defined on MS-MARCO and there, all the fine-tuned models are richly super- vised. On TREC DL19, HyDE shows comparable map and ndcg@10 to ContrieverFT and best re- call@1k. On DL20, HyDE gets around 10% lower map and ndcg@10 than ContrieverFT and sim- ilar recall@1k. The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, sug- gesting it may be biased to a subset of queries and/or relevant documents.   4.3 Low Resource Retrieval   In Table 2, we show retrieval results on low- resource tasks from BEIR. Similar to web search, HyDE again brings sizable improvements to Contriever across the board in terms of both ndcg and recall.",
+        "score": 0.5445055418149849,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 5
+      },
+      {
+        "text": ". Best performing w/o relevance and overall system(s) are marked bold.   both precision-oriented and recall metrics. While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.   HyDE remains competitive even when compared to fine-tuned models. Note that TREC DL19/20 are search tasks defined on MS-MARCO and there, all the fine-tuned models are richly super- vised. On TREC DL19, HyDE shows comparable map and ndcg@10 to ContrieverFT and best re- call@1k. On DL20, HyDE gets around 10% lower map and ndcg@10 than ContrieverFT and sim- ilar recall@1k. The ANCE model shows better ndcg@10 numbers than HyDE but lower recall, sug- gesting it may be biased to a subset of queries and/or relevant documents.   4.3 Low Resource Retrieval   In Table 2, we show retrieval results on low- resource tasks from BEIR. Similar to web search, HyDE again brings sizable improvements to Contriever across the board in terms of both ndcg and recall.",
+        "score": 0.5445055418149849,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 5
+      },
+      {
+        "text": "50.9   w/ relevance judgement DPR 72.7 75.1 21.2 34.2 34.9 21.5 ANCE 81.6 93.7 45.7 58.1 31.9 39.8 ContrieverFT 94.7 97.7 40.7 65.6 54.1 49.2   Table 2: Low resource tasks from BEIR. Best performing w/o relevance and overall system(s) are marked bold.   both precision-oriented and recall metrics. While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.   HyDE remains competitive even when compared to fine-tuned models. Note that TREC DL19/20 are search tasks defined on MS-MARCO and there, all the fine-tuned models are richly super- vised. On TREC DL19, HyDE shows comparable map and ndcg@10 to ContrieverFT and best re- call@1k. On DL20, HyDE gets around 10% lower map and ndcg@10 than ContrieverFT and sim- ilar recall@1k.",
+        "score": 0.5403802363618555,
+        "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 5
+      },
+      {
+        "text": "50.9   w/ relevance judgement DPR 72.7 75.1 21.2 34.2 34.9 21.5 ANCE 81.6 93.7 45.7 58.1 31.9 39.8 ContrieverFT 94.7 97.7 40.7 65.6 54.1 49.2   Table 2: Low resource tasks from BEIR. Best performing w/o relevance and overall system(s) are marked bold.   both precision-oriented and recall metrics. While unsupervised Contriever can underperform the classical BM25 approach, HyDE outperforms BM25 by large margins.   HyDE remains competitive even when compared to fine-tuned models. Note that TREC DL19/20 are search tasks defined on MS-MARCO and there, all the fine-tuned models are richly super- vised. On TREC DL19, HyDE shows comparable map and ndcg@10 to ContrieverFT and best re- call@1k. On DL20, HyDE gets around 10% lower map and ndcg@10 than ContrieverFT and sim- ilar recall@1k.",
+        "score": 0.5403802363618555,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 5
+      },
+      {
+        "text": "We see HyDE bring sizable improvements to Contriever across the board forDL19 DL20 map ndcg@10 recall@1k map ndcg@10 recall@1k   w/o relevance judgement BM25 30.1 50.6 75.0 28.6 48.0 78.6 Contriever 24.0 44.5 74.6 24.0 42.1 75.4 HyDE 41.8 61.3 88.0 38.2 57.9 84.4   w/ relevance judgement DPR 36.5 62.2 76.9 41.8 65.3 81.4 ANCE 37.1 64.5 75.5 40.8 64.6 77.6 ContrieverFT 41.7 62.1 83.6 43.6 63.2 85.8   Table 1: Results for web search on DL19/20. Best performing w/o relevance and overall system(s) are marked bold. DPR, ANCE and ContrieverFT are in-domain supervised models that are finetuned on MS MARCO training data.   Scifact Arguana Trec-Covid FiQA DBPedia TREC-NEWS   nDCG@10 w/o relevance judgement BM25 67.9 39.7",
+        "score": 0.5322013349113808,
+        "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+        "page": 4
+      }
+    ],
+    "sources": [
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+    ]
+  }
+}

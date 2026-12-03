@@ -1,0 +1,87 @@
+================================================================================
+Question ID: Q028
+Category: multi_document
+================================================================================
+
+QUESTION:
+How does Reflexion use feedback across trials, and how does ReWOO reduce repeated prompting within a task?
+
+REFERENCE ANSWER:
+Reflexion evaluates a trial and stores verbal self-reflections in long-term memory to guide later attempts. ReWOO instead plans tool dependencies in advance, has Workers fill evidence placeholders and sends the resulting plan and evidence to a Solver. This avoids resending the full history at every tool step.
+
+GENERATED ANSWER:
+Reflexion uses feedback across trials by leveraging past experiences to adapt its decision-making approach. The agent iteratively improves its decision-making ability through trial, error, self-reflection, and persisting memory, utilizing informative feedback signals. Short-term and long-term memory components work together to provide context specific to recent details and distilled important experiences from long-term memory.
+
+ReWOO reduces repeated prompting within a task by decoupling reasoning from tool feedback and observations. It compartmentalizes the key components of an ALM into three separate modules: Planner, Worker, and Solver. The Planner breaks down a task and formulates a blueprint of interdependent plans, which are allocated to the Worker. The Worker retrieves external knowledge from tools to provide evidence. Finally, the Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task. This modular approach avoids the redundancy of interleaved prompts in observation-dependent reasoning, significantly reducing token usage and enhancing prompting efficiency.
+
+METRIC SCORES:
+faithfulness: 1.0000
+context_precision: 0.0000
+context_recall: 1.0000
+answer_relevancy: 0.9242
+factual_correctness: 0.9000
+
+EXPECTED DOCUMENTS:
+- 038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf
+- 041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf
+
+RETRIEVED DOCUMENTS:
+- 038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf
+- 041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf
+
+MISSING DOCUMENTS:
+None
+
+RETRIEVED CONTEXTS:
+
+--------------------------------------------------------------------------------
+Retrieval rank: 1
+Source: 041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf
+Expected document: True
+Page: 2
+Retrieval score: 0.5438383073513986
+
+Passage:
+Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task. As shown in Figure 2, ReWOO separates the reasoning process of LLMs from external tools, avoiding the redundancy of interleaved prompts in observation-dependent reasoning, thereby significantly reducing token usage and enhancing prompting efficiency.   Figure 3: Overall benchmark performance of dif- ferent methods.   To holistically evaluate ReWOO, we conduct ex- periments over six multi-step and knowledge- intensive NLP benchmarks and a curated dataset. Evaluation baselines of ReWOO in- clude two non-ALM prompting methods, Direct Prompting, and Chain-of-Thought prompting (CoT) [12], and a prevailing ALM paradigm, ReAct [1], featuring observation-dependent rea- soning. Figure 3 provides an averaged per- formance over benchmarks in Table 2, demon- strating consistent efficiency gain of ReWOO over its observation-dependent counterpart. Further- more, we demonstrate the potential of ReWOO for system parameter efficiency through instruction tuning [13] and Specialization [14].
+
+--------------------------------------------------------------------------------
+Retrieval rank: 2
+Source: 041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf
+Expected document: True
+Page: 2
+Retrieval score: 0.5285568231122633
+
+Passage:
+Evidence: Hennessy cognac   Plan: Search for more information about the main ingredient.   Evidence: Jas Hennessy & Co., commonly known simply as Hennessy (French pronunciation: ​[ɛnɛsi])…   Plan: Find out the cognac house that makes the main ingredient.   Evidence: Jas Hennessy & Co.   Answer: Jas Hennessy & Co   Planner Worker   Solver   Figure 1: Workflow of ReWOO . Given a question, Planner composes a comprehensive blueprint of interlinked plans prior to tool response. The blueprint instructs Worker to use external tools and collect evidence. Finally, plans and evidence are paired and fed to Solver for the answer.   brings substantial expense to average users2. However, to the best of our knowledge, there is no prior work exploring to reduce the token consumption of ALMs.   This paper proposes ReWOO , a novel prompting paradigm for ALMs. As illustrated in Figure 1, ReWOO compartmentalizes the key components of an ALM: step-wise reasoning, tool-calls, and summarization, into three separate modules: Planner, Worker, and Solver. Planner breaks down a task and formulates a blueprint of interdependent plans, each of which is allocated to Worker. Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task.
+
+--------------------------------------------------------------------------------
+Retrieval rank: 3
+Source: 041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf
+Expected document: True
+Page: 9
+Retrieval score: 0.5273854501140872
+
+Passage:
+In contrast, prompt engineering for efficient LLMs, though rarely studied, is flexible and straightforward. It demands no internal information of LLMs and can be readily applied to any off-the-shelf black-box language models like OpenAI ChatGPT and Google PaLM. Following this direction, our work gives the first exploration of prompting for efficient tool-augmented LLMs.   6 Conclusion   We present ReWOO , a modular ALM framework to solve multi-step reasoning tasks efficiently by decoupling reasoning from tool feedback and observations. Theoretical decomposition of prompt tokens establishes that ReWOO is able to substantially reduce prompting redundancy in prevailing Thought-Action-Observation ALM systems. Comprehensive experiments on both public NLP bench- marks and curated tasks reveal superior performance of ReWOO in achieving boosted performance with much less token consumption. A side study also shows that ReWOO has relatively robust per- formance under tool-failure cases. Our study further unveils the potential for generic reasoning offloading via instruction tuning and specialization. Future improvements beyond ReWOO based ALM systems involve modular LLM fine-tuning, tool representation learning, and system graph learning and optimization.
+
+--------------------------------------------------------------------------------
+Retrieval rank: 4
+Source: 041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf
+Expected document: True
+Page: 3
+Retrieval score: 0.5153331366060001
+
+Passage:
+Solver processes all plans and evidence to formulate a solution to the original task or problem, such as providing answers in QA tasks or returning the work status for action requests. We note   3that prompting Solver to use the provided plans and evidence "with caution" enhances the overall performance of ReWOO . We attribute this improvement to Solver’s inherent reasoning ability to resolve simple tasks or partially compensate for failures in the Planner or Worker.   2.2 Prompt Redundancy Reduction   ALM systems based on interleaving reasoning and observations suffer undesirable prompt redundancy as depicted in Figure 2 (a). Consider a typical observation-dependent ALM solving a question Q with k reasoning steps to derive the final response R. Starting with a context prompt C and a group of n exemplars S = {Si|i ∈ [1, n]}, ALM iteratively generates tuples of Thought, Action, and Observation (TAOs), denoted as (Tj , Aj , Oj), j ∈ [1, k]. Let Θ(p) denote the number of tokens for a text sequence p. The total number of input tokens can be calculated as Eq. (1).
+
+--------------------------------------------------------------------------------
+Retrieval rank: 5
+Source: 038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf
+Expected document: True
+Page: 4
+Retrieval score: 0.5089866987108456
+
+Passage:
+In subsequent trials, the agent can leverage its past experiences to adapt its decision-making approach at time t by choosing action a′i. This iterative process of trial, error, self-reflection, and persisting memory enables the agent to rapidly improve its decision-making ability in various environments by utilizing informative feedback signals.   Memory Core components of the Reflexion process are the notion of short-term and long-term memory. At inference time, the Actor conditions its decisions on short and long-term memory, similar   4to the way that humans remember fine-grain recent details while also recalling distilled important experiences from long-term memory. In the RL setup, the trajectory history serves as the short-term memory while outputs from the Self-Reflection model are stored in long-term memory. These two memory components work together to provide context that is specific but also influenced by lessons learned over several trials, which is a key advantage of Reflexion agents over other LLM action choice works.   The Reflexion process Reflexion is formalized as an iterative optimization process in 1. In the first trial, the Actor produces a trajectory τ0 by interacting with the environment. The Evaluator then produces a score r0 which is computed as rt = Me(τ0). rt is only a scalar reward for trial t that improves as task-specific performance increases.
+
+================================================================================

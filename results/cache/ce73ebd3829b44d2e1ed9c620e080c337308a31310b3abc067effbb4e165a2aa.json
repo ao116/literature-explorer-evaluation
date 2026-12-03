@@ -1,0 +1,64 @@
+{
+  "question": "Which single multi-agent framework supplied all 1,642 execution traces in MAST-Data?",
+  "latency_seconds": 0.7846919169969624,
+  "response": {
+    "id": "chatcmpl-87929cdf-6568-43ec-baf8-f06750490ae5",
+    "object": "chat.completion",
+    "created": 1796240676,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The context does not provide information on which single multi-agent framework supplied all 1,642 execution traces in MAST-Data. It only mentions that MAST-Data comprises 1642 annotated traces from seven popular MAS frameworks."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1621,
+      "completion_tokens": 52,
+      "total_tokens": 1673
+    },
+    "contexts": [
+      {
+        "text": "Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1). These frameworks include the five from our initial studies, the two from the generalization vali- dation, and Manus [45] as detailed in Appendix B. These traces cover diverse tasks like coding, math problem-solving, and general agent functionalities. For MAST-Data, our LLM annotator identifies MAST failure modes in each trace and provides a corresponding reason. We also release MAST-Data-human, consisting of all traces annotated by human experts during our IAA studies, where each annotation specifies MAST failure modes with textual justifications. We open-source   6MAST-Data and MAST-Data-human as resources to analyze MAS failure dynamics and guide robust system design.   4 The Multi-Agent System Failure Taxonomy   This section details MAST, a key result of our study and a critical component that guides the creation and analysis of MAST-Data. MAST provides the first empirically grounded, structured framework for defining, understanding, and annotating common failures in MAS. Here, we present its structure, the failure categories it defines, and key insights derived from its development and application.",
+        "score": 0.6011911939327091,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 6
+      },
+      {
+        "text": "Thus, MAST-Data and MAST represent, to our knowledge, the first empirically derived, comprehensive dataset and taxonomy focused specifically on MAS failures focus on failure patterns. Identifying these patterns highlights the need for continued research into robust evaluation metrics and mitigation strategies tailored for the unique challenges of MAS.   3 The Multi-Agent Systems Dataset   To facilitate a principled understanding of why MAS fail and to guide the development of more reliable future systems, we introduce MAST-Data, the Multi-Agent System Failure Dataset. MAST-Data is a comprehensive, empirically grounded dataset comprising 1642 annotated execution traces collected from 7 popular MAS frameworks, covering domains of coding, math, and generic tasks.   Constructing such a dataset, however, presents distinct challenges. First, unlike in traditional software where failures often have clearly identifiable root causes, failures in MAS are frequently complex. They involve convoluted agent interactions and the compounding effects of individual model behaviors and overall system design. Therefore, pinpointing the precise nature and origin of a failure in MAS   4Inter-Annotator Agreement   Failure IdentificationMAS Trace   Collections Calibrate   LLM AnnotatorDevelopment of Failure Taxonomy MAST MAS Failure   Annotation   Failure Categories   Task Verification (Quality Control)   Poor Specification (System Design)   Inter-Agent Misalignment (Agent Coordination)   1.1 Disobey Task Specification   2.6 Reasoning-Action Mismatch   1.3",
+        "score": 0.5749996641280228,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 4
+      },
+      {
+        "text": "Table 2: Performance of LLM-as-a-judge pipeline   Model Accuracy Recall Precision F1 Cohen’s κ   o1 0.89 0.62 0.68 0.64 0.58 o1 (few shot) 0.94 0.77 0.833 0.80 0.77   3.4 Constructing the Multi-Agent Dataset   Before large-scale data collection for MAST-Data, we confirm the generalizability of our finalized MAST and the LLM annotator. We evaluate their performance on two new MAS (OpenManus and Magentic-One) with two new benchmarks (MMLU and GAIA, the latter representing a new general- agent task domain for validation) not part of the initial MAST development. An additional human IAA round on these out-of-domain traces using the finalized MAST yields a strong Cohen’s Kappa score of 0.79. This demonstrates MAST’s effectiveness in capturing failures in diverse systems and tasks without further modification, supporting the robustness of our annotation approach for broader application. We further detail the uniqueness of MAST failure modes via a correlation study in Appendix E.   Leveraging our validated MAST and LLM annotator, we expand data collection to construct MAST-Data, comprising 1642 annotated traces from seven popular MAS frameworks (Table 1).",
+        "score": 0.5566067813652692,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 6
+      },
+      {
+        "text": "To enable systematic classification of failures for MAST-Data, we build the first Multi-Agent System Failure Taxonomy (MAST). We develop MAST through rigorous analysis of 150 traces, guided closely by expert human annotators and validated by high inter-annotator agreement (κ = 0.88). This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification. To enable scalable annotation, we develop an LLM-as-a-Judge pipeline with high agreement with human annotations. We leverage MAST and MAST-Data to analyze failure patterns across models (GPT4, Claude 3, Qwen2.5, CodeLlama) and tasks (coding, math, general agent), demonstrating opportunities for improvement through better MAS design. Our analysis provides insights revealing that identified failures require more sophisticated solutions, highlighting a clear roadmap for future research. We publicly release our comprehensive dataset (MAST-Data), the MAST, and our LLM annotator to facilitate widespread research and development in MAS.1 2   “Happy families are all alike; each unhappy family is unhappy in its own way.” (Tolstoy [1]) “Successful systems all work alike; each failing system has its own problems.”",
+        "score": 0.5287713531588047,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 1
+      },
+      {
+        "text": "Our work, through the public release of MAST-Data, MAST, and the LLM annotator, contributes towards this goal. MAST-Data offers a rich empirical basis for understanding current failure dynamics, while MAST provides a standardized language and framework to diagnose and mitigate these failures. By systematically identifying and categorizing challenges, we aim to open up concrete research directions and equip the community to develop more robust and effective multi-agent systems.   10References [1] Leo Tolstoy. Anna Karenina. The Russian Messenger, 1878.   [2] Shishir G. Patil, Tianjun Zhang, Xin Wang, and Joseph E. Gonzalez. Gorilla: Large language model connected with massive apis, 2023. URL https://arxiv.org/abs/2305.15334.   [3] Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. Memgpt: Towards llms as operating systems, 2024. URL https: //arxiv.org/abs/2310.08560.   [4] Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen, Jiakai Tang, Xu Chen, Yankai Lin, Wayne Xin Zhao, Zhewei Wei, and Jirong Wen.",
+        "score": 0.5204639077026518,
+        "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+        "page": 10
+      }
+    ],
+    "sources": [
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+      "062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+    ]
+  }
+}

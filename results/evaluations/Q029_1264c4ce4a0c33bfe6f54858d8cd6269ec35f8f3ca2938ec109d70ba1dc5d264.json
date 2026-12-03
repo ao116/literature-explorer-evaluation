@@ -1,0 +1,68 @@
+{
+  "id": "Q029",
+  "question_type": "multi_document",
+  "question": "Contrast HyDE's practical zero-shot retrieval proposal with the theoretical limitation of embedding-based retrieval developed in On the Theoretical Limitations of Embedding-Based Retrieval.",
+  "reference_answer": "HyDE generates a hypothetical relevant document with an instruction-following LM, then encodes it with a contrastive encoder to retrieve similar real documents without relevance labels. The theoretical paper shows that, for unit vectors and a fixed positive score margin, representing every possible top-k subset requires dimension that grows with the number of subsets. A better query representation does not remove this worst-case capacity limit; the theorem does not show that HyDE fails on a particular query.",
+  "generated_answer": "HyDE's practical zero-shot retrieval proposal, as described in the context, involves generating a hypothetical document using an instruction-following language model and then encoding it into an embedding vector. This vector is used to identify a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This approach aims to overcome the difficulty of zero-shot learning and encoding relevance without access to relevance labels.\n\nOn the other hand, the theoretical limitation of embedding-based retrieval developed in \"On the Theoretical Limitations of Embedding-Based Retrieval\" highlights that the number of top-k subsets of documents capable of being returned as the result of some query is limited by the dimension of the embedding. This limitation is shown to hold true even with direct optimization on the test set with free parameterized embeddings.\n\nIn contrast, HyDE's approach attempts to address the practical challenges of zero-shot retrieval by generating hypothetical documents and using them as a pivot to retrieve relevant real documents. This approach acknowledges the theoretical limitations of embedding-based retrieval but aims to mitigate them by leveraging the generative model and the dense bottleneck filtering out incorrect details.",
+  "expected_sources": [
+    "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+    "On the Theoretical Limitations of Embedding-Based Retrieval"
+  ],
+  "expected_source_ids": [
+    28,
+    27
+  ],
+  "expected_filenames": [
+    "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+    "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "In comparison, our method uses the standard MIPS index and requires no training or training data. Our generative model produces an intermediate hypothetical document to be fed into a dense encoder, instead of a real document.   3 Methodology   In this section, we first formally define the prob- lem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it.   3.1 Preliminaries Dense retrieval models similarity between query and document with inner product similarity. Given a query q and document d, it uses two encoder function encq and encd to map them into d dimen- sion vectors vq,vd, whose inner product is used as similarity measurement.   sim(q, d) = 〈encq(q), encd(d)〉 = 〈vq,vd〉 (1)   For zero-shot retrieval, we consider L query sets Q1, Q2, ..., QL and their corresponding search cor- pus, document sets D1, D2, ..., DL. Denote the j-th query from i-th set query set Qi as qij . We need to fully define mapping functions encq and encd without access to any query set Qi, document set Di, or any relevance judgment rij .",
+      "score": 0.5824547933308483,
+      "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 3
+    },
+    {
+      "text": "In comparison, our method uses the standard MIPS index and requires no training or training data. Our generative model produces an intermediate hypothetical document to be fed into a dense encoder, instead of a real document.   3 Methodology   In this section, we first formally define the prob- lem of (zero-shot) dense retrieval. Then we will introduce how HyDE is designed to solve it.   3.1 Preliminaries Dense retrieval models similarity between query and document with inner product similarity. Given a query q and document d, it uses two encoder function encq and encd to map them into d dimen- sion vectors vq,vd, whose inner product is used as similarity measurement.   sim(q, d) = 〈encq(q), encd(d)〉 = 〈vq,vd〉 (1)   For zero-shot retrieval, we consider L query sets Q1, Q2, ..., QL and their corresponding search cor- pus, document sets D1, D2, ..., DL. Denote the j-th query from i-th set query set Qi as qij . We need to fully define mapping functions encq and encd without access to any query set Qi, document set Di, or any relevance judgment rij .",
+      "score": 0.5824547933308483,
+      "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 3
+    },
+    {
+      "text": "Precise Zero-Shot Dense Retrieval without Relevance Labels   Luyu Gao∗ † Xueguang Ma∗ ‡ Jimmy Lin‡ Jamie Callan† †Language Technologies Institute, Carnegie Mellon University   ‡David R. Cheriton School of Computer Science, University of Waterloo {luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca   Abstract   While dense retrieval has been shown effec- tive and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no rel- evance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we pro- pose to pivot through Hypothetical Document Embeddings (HyDE). Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to gen- erate a hypothetical document. The docu- ment captures relevance patterns but is unreal and may contain false details. Then, an un- supervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details.",
+      "score": 0.5682578381280282,
+      "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 1
+    },
+    {
+      "text": "Precise Zero-Shot Dense Retrieval without Relevance Labels   Luyu Gao∗ † Xueguang Ma∗ ‡ Jimmy Lin‡ Jamie Callan† †Language Technologies Institute, Carnegie Mellon University   ‡David R. Cheriton School of Computer Science, University of Waterloo {luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca   Abstract   While dense retrieval has been shown effec- tive and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no rel- evance label is available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we pro- pose to pivot through Hypothetical Document Embeddings (HyDE). Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to gen- erate a hypothetical document. The docu- ment captures relevance patterns but is unreal and may contain false details. Then, an un- supervised contrastively learned encoder (e.g. Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity. This second step ground the generated document to the actual corpus, with the encoder’s dense bottleneck filtering out the incorrect details.",
+      "score": 0.5682578381280282,
+      "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 1
+    },
+    {
+      "text": "Published as a conference paper at ICLR 2026   ON THE THEORETICAL LIMITATIONS OF EMBEDDING-BASED RETRIEVAL   Orion Weller1,2 Michael Boratko1 Iftekhar Naim1 Jinhyuk Lee1   1Google DeepMind, 2Johns Hopkins University   oweller@cs.jhu.edu,jinhyuklee@google.com   ABSTRACT   Vector embeddings have been tasked with an ever-increasing set of retrieval tasks over the years, with a nascent rise in using them for reasoning, instruction-following, coding, and more. These new benchmarks push embeddings to work for any query and any notion of relevance that could be given. While prior works have pointed out theoretical limitations of vector embeddings, there is a common assumption that these difficulties are exclusively due to unrealistic queries, and those that are not can be overcome with better training data and larger models. In this work, we demonstrate that we may encounter these theoretical limitations in realistic settings with extremely simple queries. We connect known results in learning theory, showing that the number of top-k subsets of documents capable of being returned as the result of some query is limited by the dimension of the embedding. We empirically show that this holds true even if we directly optimize on the test set with free parameterized embeddings.",
+      "score": 0.5615061545161907,
+      "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "page": 1
+    }
+  ],
+  "latency_seconds": 1.4940727500070352,
+  "usage": {
+    "prompt_tokens": 1578,
+    "completion_tokens": 227,
+    "total_tokens": 1805
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 0.8333333333333334,
+    "context_precision": 0.4166666666458333,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9533435880274483,
+    "factual_correctness": 0.64
+  }
+}

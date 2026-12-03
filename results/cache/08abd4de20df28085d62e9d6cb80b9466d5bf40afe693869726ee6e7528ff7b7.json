@@ -1,0 +1,64 @@
+{
+  "question": "How do the empirical findings of Language Models Do Not Embed Numbers Continuously complement the theoretical dimension bound in On the Theoretical Limitations of Embedding-Based Retrieval?",
+  "latency_seconds": 1.323569166008383,
+  "response": {
+    "id": "chatcmpl-59e33110-5357-485e-bd6c-72e0fcc9a147",
+    "object": "chat.completion",
+    "created": 1796240459,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The empirical findings in \"Language Models Do Not Embed Numbers Continuously\" complement the theoretical dimension bound in \"On the Theoretical Limitations of Embedding-Based Retrieval\" by highlighting a specific limitation in how embeddings handle numerical information. While the theoretical work shows that embedding dimensions limit the number of document combinations that can be represented, the empirical findings demonstrate that even when embeddings can represent numbers, they do not do so continuously or with high fidelity. This suggests that the theoretical limitations are not just about the number of combinations but also about the quality and nature of the representations within the embedding space, particularly for numerical data. Together, these works underscore the broader issue that embeddings, despite their successes, have inherent limitations that are not fully addressed by simply increasing model size or training data."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1586,
+      "completion_tokens": 153,
+      "total_tokens": 1739
+    },
+    "contexts": [
+      {
+        "text": "Notable works include efforts to represent a wide group of domains (Thakur et al., 2021; Lee et al., 2024), a diverse set of instructions (Weller et al., 2024a; Zhou et al., 2024; Oh et al., 2024; Weller et al., 2025b), and to handle reasoning over the queries (Xiao et al., 2024; Su et al., 2024). This has pushed the focus of embedding models from basic keyword matching to embeddings that can represent the full semantic meaning of language. As such, it is more common than ever to connect what were previously unrelated documents into the top-k relevant set,2 increasing the number of combinations that models must be able to represent. This has motivated our interest in understanding the limits of what embeddings can represent, as current work expects it to handle every task.   Previous work has explored empirically the limits of models: Reimers & Gurevych (2020) showed that smaller dimension embedding models have more false positives, especially with larger-scale corpora. Ormazabal et al. (2019) showed the empirical limitations of models in the cross-lingual setting and Yin & Shen (2018) showed how embedding dimensions relate to the bias-variance tradeoff.",
+        "score": 0.590099428908443,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 3
+      },
+      {
+        "text": "We find that there exists a crucial point for each embedding dimension (d) where the number of documents is too large for the embedding dimension to encode all combinations. We then gather these crucial points for a variety of d and show that this relationship can be modeled empirically with a polynomial function.   We also go one step further and construct a realistic but simple dataset based on these theoretical limitations (called LIMIT).1 Despite the simplicity of the task (e.g., who likes Apples? and Jon likes Apples, ...), we find it is very difficult for even state-of-the-art embedding models (Lee et al., 2025; Zhang et al., 2025) on MTEB (Enevoldsen et al., 2025), and practically impossible for models with small embedding dimensions using standard optimization techniques.   Overall, our work contributes: (1) a theoretical basis for the fundamental limitations of embedding models, (2) a best-case empirical analysis showing that this proof holds for any dataset instantiation (by free embedding optimization), and (3) a simple real-world natural language instantiation called LIMIT that even state-of-the-art embedding models cannot solve.   These results imply interesting findings for the community: on one hand we see neural embedding models becoming immensely successful. However, academic benchmarks test only a small amount of the queries that could be issued (and these queries are often overfitted to), hiding these limitations.",
+        "score": 0.5843751310534138,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 2
+      },
+      {
+        "text": "Published as a conference paper at ICLR 2026   ON THE THEORETICAL LIMITATIONS OF EMBEDDING-BASED RETRIEVAL   Orion Weller1,2 Michael Boratko1 Iftekhar Naim1 Jinhyuk Lee1   1Google DeepMind, 2Johns Hopkins University   oweller@cs.jhu.edu,jinhyuklee@google.com   ABSTRACT   Vector embeddings have been tasked with an ever-increasing set of retrieval tasks over the years, with a nascent rise in using them for reasoning, instruction-following, coding, and more. These new benchmarks push embeddings to work for any query and any notion of relevance that could be given. While prior works have pointed out theoretical limitations of vector embeddings, there is a common assumption that these difficulties are exclusively due to unrealistic queries, and those that are not can be overcome with better training data and larger models. In this work, we demonstrate that we may encounter these theoretical limitations in realistic settings with extremely simple queries. We connect known results in learning theory, showing that the number of top-k subsets of documents capable of being returned as the result of some query is limited by the dimension of the embedding. We empirically show that this holds true even if we directly optimize on the test set with free parameterized embeddings.",
+        "score": 0.5677596725939941,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 1
+      },
+      {
+        "text": "encode numerical information. First, we demonstrate that embeddings can indeed be used to recon- struct numbers with reasonable fidelity. The linear recon- struction experiments show that most models maintain R2   scores above 0.95 for simpler numerical datasets, confirming that numerical information is preserved in the embedding space. This finding supports prior work suggesting that lan- guage models possess some inherent understanding of nu- merical relationships.   Second, the first principal component of the embedded representations correlates meaningfully with input preci- sion across most models and datasets. This correlation in- dicates that the primary axis of variation in the embedding space aligns with the numerical ordering of the input scalars, suggesting that models do capture the fundamental ordinal structure of numbers.   However, our third finding reveals a significant limitation: the explained variance by the first principal component re- mains consistently low across all models, typically below 40% even for the simplest datasets. This low explained vari- ance is particularly concerning when considered alongside our fourth observation. Given that the first component does correlate well with the original numbers, the low explained variance implies that the embedding space contains substan- tial additional variation that is not present in the original one- dimensional numerical input.",
+        "score": 0.5637570731246716,
+        "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+        "page": 6
+      },
+      {
+        "text": "We empirically show that this holds true even if we directly optimize on the test set with free parameterized embeddings. We then create a realistic dataset called LIMIT that stress tests embedding models based on these theoretical results, and observe that even state-of-the-art models fail on this dataset despite the simple nature of the task. Our work shows the limits of embedding models under the existing single vector paradigm and calls for future research to develop new techniques that can resolve this fundamental limitation.   1 INTRODUCTION   Over the last two decades, information retrieval (IR) has moved from models dominated by sparse techniques (such as BM25 Robertson et al. (1995)) to those that use neural language models (LM) as their backbones (Lee et al., 2019; Craswell et al., 2020; Izacard et al., 2021; Wang et al., 2022). These neural models are predominantly used in a single vector capacity, where they output a single embedding representing the entire input (also known as dense retrieval). These embedding models are capable of generalizing to new retrieval datasets and have been tasked with solving increasingly complicated retrieval problems (Thakur et al., 2021; Enevoldsen et al., 2025; Lee et al., 2025).",
+        "score": 0.5620617648914215,
+        "source": "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+        "page": 1
+      }
+    ],
+    "sources": [
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf",
+      "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+      "027 - On the Theoretical Limitations of Embedding-Based Retrieval.pdf"
+    ]
+  }
+}

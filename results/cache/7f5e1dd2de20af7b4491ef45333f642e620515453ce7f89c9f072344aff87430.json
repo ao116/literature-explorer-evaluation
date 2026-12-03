@@ -1,0 +1,64 @@
+{
+  "question": "In the AI Scientist-v2 workflow, which four phases does the experiment progress manager sequence, and how does it know that hyperparameter tuning is finished?",
+  "latency_seconds": 1.4314973750006175,
+  "response": {
+    "id": "chatcmpl-16c7f87e-4b21-44bd-a4b1-cf391172836c",
+    "object": "chat.completion",
+    "created": 1796240593,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The experiment progress manager in the AI Scientist-v2 workflow sequences through four phases: \n\n1. **Stage 1: Preliminary Investigation** - This phase establishes initial feasibility and correctness through a minimal working prototype based on the generated research idea. It concludes when a basic working prototype is successfully executed.\n\n2. **Stage 2: Hyperparameter Tuning** - This phase refines the initial implementation by optimizing critical hyperparameters (e.g., learning rate, epochs) to create a robust experimental baseline. It ends when experiments stabilize, as indicated by convergence in training curves and successful execution across at least two datasets.\n\n3. **Stage 3: Research Agenda Execution** - This phase systematically implements the core research agenda based on the tuned baseline. It concludes when the allocated computational budget is exhausted. If runs finish much faster than the pre-allocated runtime, the system suggests increasing the complexity of experiments.\n\n4. **Stage 4: Ablation Studies** - This phase systematically assesses the importance of various research components, providing rigorous support for the main experimental findings. It concludes when the allocated computational budget is exhausted.\n\nHyperparameter tuning is finished when experiments stabilize, as indicated by convergence in training curves and successful execution across at least two datasets."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1644,
+      "completion_tokens": 248,
+      "total_tokens": 1892
+    },
+    "contexts": [
+      {
+        "text": "The LLM-driven code changes were then limited to sequential code adaptations. We now outline our strategy for eliminating this limitation, thus improving the system’s flexibility and autonomy.   3.2.1. Experiment Progress Manager Real-world scientific experimentation typically proceeds through distinct stages, from initial feasibility assessments to detailed ablation analyses. To emulate this structured approach, we introduce an   4The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search   experiment progress manager agent that coordinates four clearly defined stages of scientific experimentation:   Stage 1 Preliminary Investigation: Establishing initial feasibility and correctness through a minimal working prototype based on the generated research idea.   Stage 2 Hyperparameter Tuning: Refining the initial implementation by optimizing critical hyper- parameters (e.g., learning rate, epochs) to create a robust experimental baseline.   Stage 3 Research Agenda Execution: Systematically implementing the core research agenda based on the tuned baseline.   Stage 4 Ablation Studies: Systematically assessing the importance of various research components, providing rigorous support for the main experimental findings.   Each stage has explicit stopping criteria. Stage 1 concludes when a basic working prototype is successfully executed. Stage 2 ends when experiments stabilize, as indicated by convergence in training curves and successful execution across at least two datasets. Stages 3 and 4 conclude when the allocated computational budget is exhausted.",
+        "score": 0.6149059838557829,
+        "source": "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+        "page": 4
+      },
+      {
+        "text": "Stage 2 ends when experiments stabilize, as indicated by convergence in training curves and successful execution across at least two datasets. Stages 3 and 4 conclude when the allocated computational budget is exhausted. Stage 3 also includes a check for experiment duration–if runs finish much faster than the pre-allocated runtime, the system suggests increasing the complexity of experiments.   After each stage, the experiment manager selects the best-performing node using a dedicated LLM evaluator (see next section) based on clearly articulated criteria. This selected node is then carried forward to seed the subsequent experimentation stage. The manager also records checkpoints at each stage’s completion. To ensure scientific rigor and reproducibility, the experiment manager launches multiple replications of the selected best experiments at the conclusion of each stage. These repeated runs provide statistics (mean and standard deviation) for figures and reported results.   3.2.2. Parallelized Agentic Tree Search The AI Scientist-v1 operated strictly linearly, where each code refinement directly built on the immediately preceding experiment. In contrast, The AI Scientist-v2 adopts a significantly more flexible and exploratory approach inspired by recent successes in integrating tree search with LLM-driven workflows (Chan et al., 2025; Jiang et al., 2025; Wijk et al., 2024) and research on open- endedness (Clune, 2019; Mouret and Clune, 2015).",
+        "score": 0.584179791769066,
+        "source": "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+        "page": 5
+      },
+      {
+        "text": "Table 2 | LLM and VLM Hyperparameters.   Component/Task Model Used Max Tokens Temperature   Code Generation (§3.2) Claude 3.5 Sonnet (v2) 8,192 0.5 LLM/VLM Feedback Agents (§3.4) GPT-4o 8,192 0.5 Summary Report Agent (§3) GPT-4o 8,192 1.0   Table 3 | Agentic Tree Search & Execution Hyperparameters (§3.2.2, §3.2.1).   Hyperparameter Value   Debug Probability 1.0 Maximum Debug Depth 3 Maximum Experiment Runtime per Node 1 hour   Node Allocation per Stage: Stage 1: Preliminary Investigation 21 nodes Stage 2: Hyperparameter Tuning 12 nodes Stage 3: Research Agenda Execution 12 nodes Stage 4: Ablation Studies 12 nodes   The total time required for The AI Scientist-v2 to generate a single paper depends on the complexity of the problems. Based on our experience, this process usually takes anywhere from several hours to a maximum of 15 hours, which is the runtime limit we have set.   B. Prompts In this section, we include the prompts used in all phases of The AI Scientist-v2.",
+        "score": 0.5220988720606293,
+        "source": "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+        "page": 21
+      },
+      {
+        "text": ". . . . . . . . . . . . 66   C.3.4 Workshop Reviews . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67   20The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search   A. Hyperparameters This section details the key hyperparameters used in The AI Scientist-v2. Model configurations for language and vision-language models are listed in Table 2. The hyperparameters governing the agentic tree search (§3.2.2) and experiment stage (§3.2.1) progression, including node execution limits, are shown in Table 3.   Table 2 | LLM and VLM Hyperparameters.   Component/Task Model Used Max Tokens Temperature   Code Generation (§3.2) Claude 3.5 Sonnet (v2) 8,192 0.5 LLM/VLM Feedback Agents (§3.4) GPT-4o 8,192 0.5 Summary Report Agent (§3) GPT-4o 8,192 1.0   Table 3 | Agentic Tree Search & Execution Hyperparameters (§3.2.2, §3.2.1).",
+        "score": 0.5137920945328533,
+        "source": "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+        "page": 20
+      },
+      {
+        "text": "Scientific Discovery via Agentic Tree Search   A. Hyperparameters This section details the key hyperparameters used in The AI Scientist-v2. Model configurations for language and vision-language models are listed in Table 2. The hyperparameters governing the agentic tree search (§3.2.2) and experiment stage (§3.2.1) progression, including node execution limits, are shown in Table 3.   Table 2 | LLM and VLM Hyperparameters.   Component/Task Model Used Max Tokens Temperature   Code Generation (§3.2) Claude 3.5 Sonnet (v2) 8,192 0.5 LLM/VLM Feedback Agents (§3.4) GPT-4o 8,192 0.5 Summary Report Agent (§3) GPT-4o 8,192 1.0   Table 3 | Agentic Tree Search & Execution Hyperparameters (§3.2.2, §3.2.1).",
+        "score": 0.5049606622138079,
+        "source": "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+        "page": 21
+      }
+    ],
+    "sources": [
+      "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+      "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+      "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+      "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf",
+      "084 - The AI Scientist-v2 Workshop-Level Automated Scientific Discovery via Agentic Tree Search.pdf"
+    ]
+  }
+}

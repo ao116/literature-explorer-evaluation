@@ -1,0 +1,64 @@
+{
+  "question": "How is scaled dot-product attention computed in the Transformer, and why does the paper divide dot products by the square root of d_k?",
+  "latency_seconds": 1.5202525420027087,
+  "response": {
+    "id": "chatcmpl-b440fad0-8288-484e-8b9d-c14e5bc24671",
+    "object": "chat.completion",
+    "created": 1796237135,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Scaled dot-product attention in the Transformer is computed by taking the dot products of the query with all keys, dividing each by the square root of the dimension of the keys (√dk), and then applying a softmax function to obtain the weights on the values. This is expressed in the equation:\n\nAttention(Q,K, V) = softmax(QK^T / √dk)V\n\nThe paper divides the dot products by the square root of dk to counteract the effect of the dot products growing large in magnitude for larger values of dk. This scaling helps to prevent the softmax function from entering regions where it has extremely small gradients, which can lead to issues during training."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1526,
+      "completion_tokens": 143,
+      "total_tokens": 1669
+    },
+    "contexts": [
+      {
+        "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.   3.2 Attention   An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.   3.2.1 Scaled Dot-Product Attention   We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension dk, and values of dimension dv . We compute the dot products of the   3Scaled Dot-Product Attention Multi-Head Attention   Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.   query with all keys, divide each by √ dk, and apply a softmax function to obtain the weights on the   values.   In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q. The keys and values are also packed together into matrices K and V .",
+        "score": 0.6182247828558087,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 3
+      },
+      {
+        "text": "The keys and values are also packed together into matrices K and V . We compute the matrix of outputs as:   Attention(Q,K, V ) = softmax( QKT   √ dk   )V (1)   The two most commonly used attention functions are additive attention [2], and dot-product (multi- plicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor of 1√   dk . Additive attention computes the compatibility function using a feed-forward network with   a single hidden layer. While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.   While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]. We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4. To counteract this effect, we scale the dot products by 1√   dk .   3.2.2 Multi-Head Attention   Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively.",
+        "score": 0.5672612864760422,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 4
+      },
+      {
+        "text": "To counteract this effect, we scale the dot products by 1√   dk .   3.2.2 Multi-Head Attention   Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.   Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.   4To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1.",
+        "score": 0.5092210869145767,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 4
+      },
+      {
+        "text": "With a single attention head, averaging inhibits this.   4To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1. Then their dot product, q · k =   ∑dk i=1 qiki, has mean 0 and variance dk.   4MultiHead(Q,K, V ) = Concat(head1, ...,headh)W O   where headi = Attention(QWQ i ,KW   K i , V WV   i )   Where the projections are parameter matricesWQ i ∈ Rdmodel×dk ,WK   i ∈ Rdmodel×dk ,WV i ∈ Rdmodel×dv   and WO ∈ Rhdv×dmodel .   In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.   3.2.3 Applications of Attention in our Model   The Transformer uses multi-head attention in three different ways:   • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence.",
+        "score": 0.48374070309740574,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 4
+      },
+      {
+        "text": "The fundamental constraint of sequential computation, however, remains.   Attention mechanisms have become an integral part of compelling sequence modeling and transduc- tion models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 16]. In all but a few cases [22], however, such attention mechanisms are used in conjunction with a recurrent network.   In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.   2 Background   The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [20], ByteNet [15] and ConvS2S [8], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes it more difficult to learn dependencies between distant positions [11].",
+        "score": 0.4586303124791217,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 2
+      }
+    ],
+    "sources": [
+      "001 - Attention Is All You Need.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "001 - Attention Is All You Need.pdf"
+    ]
+  }
+}

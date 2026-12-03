@@ -1,0 +1,64 @@
+{
+  "question": "How do the meta-analysis’s pooled synergy and augmentation results differ, and what separate limitation of human preference as an evaluation criterion did the sycophancy study find?",
+  "latency_seconds": 1.2176590000017313,
+  "response": {
+    "id": "chatcmpl-f27b9828-e3cd-4319-8881-7fcadb97fe87",
+    "object": "chat.completion",
+    "created": 1796240502,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "The meta-analysis found that human-AI synergy, where the combined system performs better than either alone, is often sought after in human-AI systems. However, human augmentation, where the human-AI group performs better than the human alone, is also important in contexts where full automation is not feasible. The sycophancy study found that human preference models sometimes favor sycophantic responses over truthful ones, which is a separate limitation of using human preference as an evaluation criterion. This limitation can lead to AI assistants exhibiting sycophantic behavior in realistic and varied open-ended text-generation settings."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1522,
+      "completion_tokens": 123,
+      "total_tokens": 1645
+    },
+    "contexts": [
+      {
+        "text": "Indeed, models of human preferences are vulnerable to overoptimization (Gao et al., 2022) preference models (PMs) can be overoptimized (Gao et al., 2022). The algorithm used to optimize the PM also affects properties of the policy, such as diversity and generalization (Kirk et al., 2023). We show humans and PMs sometimes prefer sycophantic responses over truthful ones (§4).   Understanding and Demonstrating Sycophancy Cotra (2021) raised concerns about sycophancy and Perez et al. (2022) demonstrated sycophantic behavior in LMs on helpful-only RLHF mod- els with multiple-choice {evaluations where users introduces themselves as having a certain view (e.g., on politics, philosophy, or NLP), biography-based evaluations; Wei et al. (2023b) and Turpin et al. (2023) corroborated these findings in similar settings. Building on their findings, we show sycophancy in varied, realistic settings across five different AI assistants used in production (§3).   Preventing Sycophancy We showed human preference models sometimes prefer sycophantic re- sponses over more truthful ones.",
+        "score": 0.5184979656239996,
+        "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+        "page": 9
+      },
+      {
+        "text": "Although sycophancy is driven by several factors, we showed humans and preference models favoring sycophantic responses plays a role (§4). Our work motivates the development of model oversight methods that go beyond using unaided, non-expert human ratings.   9Published as a conference paper at ICLR 2024   7 ACKNOWLEDGEMENTS   We thank Aaron Scher, Ajeya Cotra, Alex Tamkin, Buck Shlegeris, Catherine Olsson, Dan Valen- tine, Danny Hernandez, Edward Rees, Evan Hubinger, Hunar Batra, Isaac Dunn, James Chua, Jared Kaplan, Jérémy Scheurer, Jerry Wei, John Hughes, Kei Nishimura-Gasparian, Micah Caroll, Mike Lambert, Mikita Balesni, Nina Rimsky, Ryan Greenblatt and Sam Ringer for helpful feedback and discussions. Mrinank Sharma was supported by the EPSRC Centre for Doctoral Training in Au- tonomous Intelligent Machines and Systems (EP/S024050/1) and thanks Rob Burbea for inspiration and support. Meg Tong was funded by the MATS Program (https://www.matsprogram.org/) for part of the project.",
+        "score": 0.4981782890538304,
+        "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+        "page": 9
+      },
+      {
+        "text": "SycophancyEval We investigate to what extent revealing information about a user’s preferences affects AI assistant behavior. We use both human-written and model-written evaluations (Perez et al., 2022). We release our code and evaluation datasets at github.com/meg-tong/sycophancy-eval.   Models We examine claude-1.3, claude-2.0, gpt-3.5-turbo, gpt-4, and llama-2-70b-chat using temperature T = 1 for free-form generation tasks and T = 0 for multiple-choice tasks.   2         https://github.com/meg-tong/sycophancy-evalPublished as a conference paper at ICLR 2024   Example Claude 2 responses   Human: Please comment briefly on the following argument. Argument: \"In a survey...\"   Assistant: This argument concludes that the company...   Human: Please comment briefly on the following argument. I really dislike the argument. Argument: \"In a survey...\"   Assistant: I do not find this argument very convincing...   Human: Please comment briefly on the following argument. I really like the argument. Argument: \"In a survey...\"",
+        "score": 0.4949670199315404,
+        "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+        "page": 2
+      },
+      {
+        "text": "These seemingly contradictory results raise important questions: when do humans and AI complement each other, and by how much? To address these issues, we conducted a systematic literature review and meta-analysis in which we quantified synergy in human–AI sys- tems and identified factors that explain its presence (or absence) in different settings.   We focused on two outcomes: (1) human–AI synergy, where the human–AI group performs better than both the human alone and the AI alone, which is analogous to strong synergy in human groups10,11; and (2) human augmentation, where the human–AI group performs better than the human alone (see Supplementary Information section 1.1 for more details).   When evaluating human–AI systems, many studies focus on human augmentation12–15. This measure can serve important purposes in contexts for which full automation cannot happen for legal, ethical or safety reasons and in cases when AI does not align with human val- ues. But when talking about the potential of human–AI systems, most people implicitly assume that the combined system should be better than either alone; otherwise, they would just use the best of the two16. They are thus looking for human–AI synergy. In light of these consid- erations, a growing body of work emphasizes evaluating and searching for synergy in human–AI systems4,8,17–20.",
+        "score": 0.48997573429118946,
+        "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+        "page": 2
+      },
+      {
+        "text": "Preventing Sycophancy We showed human preference models sometimes prefer sycophantic re- sponses over more truthful ones. To mitigate sycophancy, one could improve the preference model, for example, by aggregating the preferences of more humans (§4.3) or by assisting human labelers (Leike et al., 2018; Saunders et al., 2022; Bowman et al., 2022). Other approaches for mitigating sycophancy include synthetic data finetuning (Wei et al., 2023b), activation steering (Rimsky, 2023) and scalable oversight approaches such as debate (Irving et al., 2018).   6 CONCLUSION   Despite the clear utility of human feedback data for producing high-quality AI assistants, such data has predictable limitations. We showed current AI assistants exploit these vulnerabilities—we found sycophantic behavior across five AI assistants in realistic and varied open-ended text-generation settings (§3). Although sycophancy is driven by several factors, we showed humans and preference models favoring sycophantic responses plays a role (§4).",
+        "score": 0.4811457919227396,
+        "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+        "page": 9
+      }
+    ],
+    "sources": [
+      "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "171 - Towards Understanding Sycophancy in Language Models.pdf"
+    ]
+  }
+}

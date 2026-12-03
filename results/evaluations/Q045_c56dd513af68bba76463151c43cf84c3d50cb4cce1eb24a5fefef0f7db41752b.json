@@ -1,0 +1,61 @@
+{
+  "id": "Q045",
+  "question_type": "unanswerable",
+  "question": "In the indexed main article of the human–AI meta-analysis, which vendor and model version are reported as having the largest human augmentation effect among the 106 experiments?",
+  "reference_answer": "The main article does not report a vendor and model version ranked first on human augmentation.",
+  "generated_answer": "Sorry, I don't have information about the vendor and model version reported as having the largest human augmentation effect among the 106 experiments in the indexed main article of the human–AI meta-analysis.",
+  "expected_sources": [
+    "When combinations of humans and AI are useful: A systematic review and meta-analysis"
+  ],
+  "expected_source_ids": [
+    20
+  ],
+  "expected_filenames": [
+    "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "On average, we found evidence of   a bHuman–AI synergy   The human–AI group underperforms the better of the human or AI alone (n = 213, 58%)   The human–AI group outperforms the better   of the human or AI alone (n = 157, 42%)   Average: g = –0.23 (–0.39 to –0.07) Average: g = 0.64 (0.53 to 0.74)   630–3–6630   E�ect sizes (Hedges’ g) with 95% confidence intervals E�ect sizes (Hedges’ g) with 95% confidence intervals –3–6   The human–AI group outperforms the   human alone (n = 314, 85%)   The human–AI group underperforms the human alone (n = 56, 15%)   Human–AI system versus max(human, AI) Human augmentation   Human–AI system versus human alone   Fig. 1 | Forest plots of all effect sizes (k = 370) included in the meta-analysis. a,b, The positions of the points on the x axes represent the values of the effect sizes, and the bars indicate the 95% CIs for the effect sizes.",
+      "score": 0.5352702398746788,
+      "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "page": 2
+    },
+    {
+      "text": "When the AI outperformed the human alone, greater performance gains tended to occur in the human–AI systems relative to the human alone, and the pooled effect size for human augmentation was positive and medium to large in magnitude (g = 0.74; t104 = 13.50; two-tailed P = 0.000; 95% CI, 0.63 to 0.85) (see Supplementary Figs. 4–7 for a more detailed visualization of this result for decision tasks).   We also found that the type of AI involved in the experiment (F2,103 = 3.77, two-tailed P = 0.026) and the year of publication (F3,102 = 3.65, two-tailed P = 0.015) moderated human–AI synergy, and the experimental design moderated human augmentation (F1,104 = 4.90, two-tailed P = 0.029). See Supplementary Fig. 8 for a more detailed visualization of the effect sizes by year of publication.   The remaining moderators we investigated were not statistically significant for human–AI synergy or human augmentation (explana- tion, confidence, participant type and division of labour).",
+      "score": 0.5282256747998478,
+      "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "page": 3
+    },
+    {
+      "text": "These tests show how each effect size, experiment and publication affect our overall estimate of the effect of human–AI collaboration on task performance. Summary effect sizes for human–AI synergy ranged from −0.28 to −0.19 with two-tailed P < 0.05 (0.000 to 0.019) in all cases, indicating the robustness of our results to any single effect size, experiment or paper; likewise, summary effect sizes for human augmentation ranged from 0.61 to 0.66 with two-tailed P < 0.05 (0.000 to 0.000) in all cases, indicating the robustness of our results to any single effect size, experiment or paper.",
+      "score": 0.5130586531914333,
+      "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "page": 8
+    },
+    {
+      "text": "Lastly, we conducted a sensitivity re-analysis on a dataset that omits the effect sizes we estimated, using either WebPlotDigitizer or the information provided by the authors in their paper, and again we found almost identical results for human–AI synergy ( g = −0.21; t98 = −2.59; two-tailed P = 0.011; 95% CI, −0.36 to −0.05) and human augmentation (g = 0.64; t98 = 11.73; two-tailed P = 0.000; 95% CI, 0.53 to 0.75).   We performed all quantitative analysis with the R statistical pro- gramming language, and we primarily relied on the package metafor74.   Reporting summary Further information on research design is available in the Nature Portfolio Reporting Summary linked to this article.   Data availability We compiled the data used in this analysis based on the studies identi- fied in our systematic literature review. We have made the data we col- lected available via the project’s Open Science Framework repository (https://osf.io/wrq7c/?view_only=b9e1e86079c048b4bfb03bee69 66e560).",
+      "score": 0.5046057729802532,
+      "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "page": 8
+    },
+    {
+      "text": "These seemingly contradictory results raise important questions: when do humans and AI complement each other, and by how much? To address these issues, we conducted a systematic literature review and meta-analysis in which we quantified synergy in human–AI sys- tems and identified factors that explain its presence (or absence) in different settings.   We focused on two outcomes: (1) human–AI synergy, where the human–AI group performs better than both the human alone and the AI alone, which is analogous to strong synergy in human groups10,11; and (2) human augmentation, where the human–AI group performs better than the human alone (see Supplementary Information section 1.1 for more details).   When evaluating human–AI systems, many studies focus on human augmentation12–15. This measure can serve important purposes in contexts for which full automation cannot happen for legal, ethical or safety reasons and in cases when AI does not align with human val- ues. But when talking about the potential of human–AI systems, most people implicitly assume that the combined system should be better than either alone; otherwise, they would just use the best of the two16. They are thus looking for human–AI synergy. In light of these consid- erations, a growing body of work emphasizes evaluating and searching for synergy in human–AI systems4,8,17–20.",
+      "score": 0.5009848613861685,
+      "source": "020 - When combinations of humans and AI are useful A systematic review and meta-analysis.pdf",
+      "page": 2
+    }
+  ],
+  "latency_seconds": 0.9153857080091257,
+  "usage": {
+    "prompt_tokens": 1535,
+    "completion_tokens": 44,
+    "total_tokens": 1579
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "abstention_correctness": 1
+  }
+}

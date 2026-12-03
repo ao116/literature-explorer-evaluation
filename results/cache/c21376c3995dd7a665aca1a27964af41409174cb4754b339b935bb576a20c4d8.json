@@ -1,0 +1,64 @@
+{
+  "question": "To reproduce the base model in Attention Is All You Need, which encoder and decoder depths, model width, head count, per-head key/value dimensions and feed-forward hidden width would you choose?",
+  "latency_seconds": 0.9340495829965221,
+  "response": {
+    "id": "chatcmpl-9e625f40-5477-4e69-86b1-8e2c699fb24c",
+    "object": "chat.completion",
+    "created": 1796237216,
+    "model": "literatureexplorer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "To reproduce the base model in \"Attention Is All You Need,\" you would choose the following parameters:\n\n- Encoder and decoder depths: 6\n- Model width: 512\n- Head count: 8\n- Per-head key/value dimensions: 64\n- Feed-forward hidden width: 2048\n\nThese parameters are specified in the base model row of Table 3 in the document."
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1825,
+      "completion_tokens": 90,
+      "total_tokens": 1915
+    },
+    "contexts": [
+      {
+        "text": "128 128 5.00 25.5   16 32 32 4.91 25.8 32 16 16 5.01 25.4   (B) 16 5.16 25.1 58 32 5.01 25.4 60   (C)   2 6.11 23.7 36 4 5.19 25.3 50 8 4.88 25.5 80   256 32 32 5.75 24.5 28 1024 128 128 4.66 26.0 168   1024 5.12 25.4 53 4096 4.75 26.2 90   (D)   0.0 5.77 24.6 0.2 4.95 25.5   0.0 4.67 25.3 0.2 5.47 25.7   (E) positional embedding instead of sinusoids 4.92 25.7 big 6 1024 4096 16 0.3 300K 4.33 26.4 213   In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality.",
+        "score": 0.5041858577582498,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 9
+      },
+      {
+        "text": "Attention Is All You Need   Ashish Vaswani∗ Google Brain   avaswani@google.com   Noam Shazeer∗ Google Brain   noam@google.com   Niki Parmar∗ Google Research   nikip@google.com   Jakob Uszkoreit∗ Google Research usz@google.com   Llion Jones∗ Google Research   llion@google.com   Aidan N. Gomez∗ † University of Toronto   aidan@cs.toronto.edu   Łukasz Kaiser∗ Google Brain   lukaszkaiser@google.com   Illia Polosukhin∗ ‡ illia.polosukhin@gmail.com   Abstract   The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+        "score": 0.5020528481249689,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 1
+      },
+      {
+        "text": "In Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant, as described in Section 3.2.2. While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.   5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.   8Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.   N dmodel dff h dk dv Pdrop εls train PPL BLEU params steps (dev) (dev) ×106   base 6 512 2048 8 64 64 0.1 0.1 100K 4.92 25.8 65   (A)   1 512 512 5.29 24.9 4 128 128 5.00 25.5   16 32 32 4.91 25.8 32 16",
+        "score": 0.4937504017170062,
+        "source": "001 - Attention Is All You Need.pdf",
+        "page": 8
+      },
+      {
+        "text": "You may use this\\n domain in literature without prior coordination or asking for permission.\\nMore information...\"   }         https://example.comURL Text Extractor Tool: Example 2   Input (query): https://arxiv.org/abs/1706.03762   Output (text): [1706.03762] Attention Is All You Need ... [Submitted on 12 Jun 2017 ( v1 ), last revised 2 Aug 2023 (this version, v7)] Title: Attention Is All You Need Authors: Ashish Vaswani , Noam Shazeer , Niki Parmar , Jakob Uszkoreit , Llion Jones , Aidan N. Gomez , Lukasz Kaiser , Illia Polosukhin ... Abstract: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to- German translation task, improving over the existing best results, including ensembles by over 2 BLEU.",
+        "score": 0.48148456393620576,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 51
+      },
+      {
+        "text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to- German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data. ...   Output (structured result): {   \"url\": \"https://arxiv.org/abs/1706.03762\", \"extracted_text\": \"[1706.03762] Attention Is All You Need\\n\\n...\\n\\n[Submitted on 12 Jun 2017 (\\   nv1\\n), last revised 2 Aug 2023 (this version, v7)]\\n\\nTitle:\\nAttention Is All You Need\\n\\ nAuthors:\\nAshish Vaswani\\n,\\nNoam Shazeer\\n,\\nNiki Parmar\\n,\\nJakob Uszkoreit\\n,\\nLlion Jones \\n,\\nAidan N. Gomez\\n,\\nLukasz Kaiser\\n,\\nIllia Polosukhin\\n\\n...",
+        "score": 0.46549902284475647,
+        "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+        "page": 52
+      }
+    ],
+    "sources": [
+      "001 - Attention Is All You Need.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "001 - Attention Is All You Need.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+      "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf"
+    ]
+  }
+}

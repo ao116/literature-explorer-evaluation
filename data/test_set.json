@@ -1,0 +1,18 @@
+[
+    {
+        "id": "Q001",
+        "question_type": "simple_factual",
+        "question": "What is WOLF designed to evaluate?",
+        "reference_answer": "WOLF evaluates the ability of large language models to produce and detect deception in multi-agent interactions based on the game Werewolf.",
+        "source_documents": ["175 - WOLF.pdf"],
+        "source_pages": [2]
+    },
+    {
+        "id": "Q002",
+        "question_type": "detailed_technical",
+        "question": "What categories of deception does WOLF measure, and how are statements assessed?",
+        "reference_answer": "WOLF categorizes deception into omission, distortion, fabrication, and misdirection. Each public statement is assessed by its speaker and by other agents.",
+        "source_documents": ["175 - WOLF.pdf"],
+        "source_pages": [2]
+    }
+]

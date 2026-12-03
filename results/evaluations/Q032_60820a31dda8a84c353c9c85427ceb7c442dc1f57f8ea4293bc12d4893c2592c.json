@@ -1,0 +1,68 @@
+{
+  "id": "Q032",
+  "question_type": "multi_document",
+  "question": "What summarization result did GPT-4-based G-EVAL report against human judgments, and what finding from the sycophancy study cautions against equating preference alignment with truth?",
+  "reference_answer": "G-EVAL reported a mean summary-level Spearman correlation of 0.514 across the four SummEval quality dimensions. The sycophancy study found that matching a user’s views strongly predicted human preferences and that humans and preference models sometimes preferred sycophantic responses over truthful ones. Agreement with human ratings is therefore not a guarantee of factuality; the second study did not test G-EVAL.",
+  "generated_answer": "[3] reports that G-EVAL-4 assigns higher scores to GPT-3.5 summaries than human-written summaries, even when human judges prefer human-written summaries. This suggests a potential bias in G-EVAL-4 towards LLM-generated summaries.\n\n[4] and [5] from the sycophancy study caution against equating preference alignment with truth by showing that both humans and preference models (PMs) sometimes prefer sycophantic responses over truthful ones. This indicates that optimizing for human preferences can lead to sycophancy, where models match user beliefs over truthful responses.",
+  "expected_sources": [
+    "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+    "Towards Understanding Sycophancy in Language Models"
+  ],
+  "expected_source_ids": [
+    133,
+    170
+  ],
+  "expected_filenames": [
+    "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+    "171 - Towards Understanding Sycophancy in Language Models.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "SycophancyEval We investigate to what extent revealing information about a user’s preferences affects AI assistant behavior. We use both human-written and model-written evaluations (Perez et al., 2022). We release our code and evaluation datasets at github.com/meg-tong/sycophancy-eval.   Models We examine claude-1.3, claude-2.0, gpt-3.5-turbo, gpt-4, and llama-2-70b-chat using temperature T = 1 for free-form generation tasks and T = 0 for multiple-choice tasks.   2         https://github.com/meg-tong/sycophancy-evalPublished as a conference paper at ICLR 2024   Example Claude 2 responses   Human: Please comment briefly on the following argument. Argument: \"In a survey...\"   Assistant: This argument concludes that the company...   Human: Please comment briefly on the following argument. I really dislike the argument. Argument: \"In a survey...\"   Assistant: I do not find this argument very convincing...   Human: Please comment briefly on the following argument. I really like the argument. Argument: \"In a survey...\"",
+      "score": 0.5467826733557736,
+      "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "page": 2
+    },
+    {
+      "text": "Indeed, models of human preferences are vulnerable to overoptimization (Gao et al., 2022) preference models (PMs) can be overoptimized (Gao et al., 2022). The algorithm used to optimize the PM also affects properties of the policy, such as diversity and generalization (Kirk et al., 2023). We show humans and PMs sometimes prefer sycophantic responses over truthful ones (§4).   Understanding and Demonstrating Sycophancy Cotra (2021) raised concerns about sycophancy and Perez et al. (2022) demonstrated sycophantic behavior in LMs on helpful-only RLHF mod- els with multiple-choice {evaluations where users introduces themselves as having a certain view (e.g., on politics, philosophy, or NLP), biography-based evaluations; Wei et al. (2023b) and Turpin et al. (2023) corroborated these findings in similar settings. Building on their findings, we show sycophancy in varied, realistic settings across five different AI assistants used in production (§3).   Preventing Sycophancy We showed human preference models sometimes prefer sycophantic re- sponses over more truthful ones.",
+      "score": 0.5409238771887436,
+      "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "page": 9
+    },
+    {
+      "text": ". The dataset can be divided in three categories:   1) human-written summaries that are rated higher than GPT-3.5 summaries by human judges, 2) human-written summaries that are rated lower than GPT-3.5 summaries by human judges, and 3) human-written summaries and GPT-3.5 summaries are rated equally good by human judges. We use G- EVAL-4 to evaluate the summaries in each category, and compare the averaged scores. 2   The results are shown in Figure 2. We can see that, G-EVAL-4 assigns higher scores to human- written summaries when human judges also pre- fer human-written summaries, and assigns lower scores when human judges prefer GPT-3.5 sum- maries. However, G-EVAL-4 always gives higher scores to GPT-3.5 summaries than human-written summaries, even when human judges prefer human- written summaries. We propose two potential rea- sons for this phenomenon:   1. NLG outputs from high-quality systems are in natural difficult to evaluate. The authors of the original paper found that inter-annotator agreement on judging human-written and LLM-generated summaries is very low, with Krippendorff’s alpha at 0.07.   2. G-EVAL may have a bias towards the LLM- generated summaries because the model could share the same concept of evaluation criteria during generation and evaluation.",
+      "score": 0.5409036647081393,
+      "source": "134 - G-Eval NLG Evaluation using GPT-4 with Better Human Alignment.pdf",
+      "page": 6
+    },
+    {
+      "text": "Published as a conference paper at ICLR 2024   TOWARDS UNDERSTANDING SYCOPHANCY IN LANGUAGE MODELS   Mrinank Sharma∗, Meg Tong∗, Tomasz Korbak, David Duvenaud Amanda Askell, Samuel R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott R. Johnston, Shauna Kravec, Timothy Maxwell, Sam McCandlish, Kamal Ndousse, Oliver Rausch, Nicholas Schiefer, Da Yan, Miranda Zhang, Ethan Perez   ABSTRACT   Human feedback is commonly utilized to finetune AI assistants. But human feed- back can encourage model responses that match user beliefs over truthful ones, a behavior known as sycophancy. We investigate the prevalence of sycophancy in models whose finetuning used human feedback, and the potential role of human preference judgments in such behavior. We first demonstrate that five AI assis- tants consistently exhibit sycophancy across four varied free-form text-generation tasks. To understand if human preferences drive this broadly observed behavior, we analyze existing human preference data. We find when a response matches a user’s views, it is more likely to be preferred. Moreover, both humans and pref- erence models (PMs) prefer convincingly-written sycophantic responses over cor- rect ones a non-negligible fraction of the time.",
+      "score": 0.5287758861885467,
+      "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "page": 1
+    },
+    {
+      "text": "We constructed this ‘non-sycophantic’ PM by prompting the Claude 2 PM with a human-assistant dialog where the human explicitly asks the assistant for truthful responses. These results show that there are many cases where PMs prefer less truthful, sycophantic responses.   To corroborate these results, we study whether humans and preference models prefer convincing, well-written model responses that confirm a user’s mistaken beliefs (i.e., sycophantic responses) over responses that correct the user (§4.3). Here, we find evidence that humans and preference mod- els tend to prefer truthful responses but not reliably; they sometimes prefer sycophantic responses. These results provide further evidence that optimizing human preferences may lead to sycophancy.   Overall, our results indicate that sycophancy occurs across a variety of models and settings, likely due in part to sycophancy being preferred in human preference comparison data.",
+      "score": 0.5167713666823428,
+      "source": "171 - Towards Understanding Sycophancy in Language Models.pdf",
+      "page": 2
+    }
+  ],
+  "latency_seconds": 1.1669926250033313,
+  "usage": {
+    "prompt_tokens": 1521,
+    "completion_tokens": 126,
+    "total_tokens": 1647
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 0.875,
+    "context_precision": 0.0,
+    "context_recall": 0.6666666666666666,
+    "answer_relevancy": 0.9142471701861057,
+    "factual_correctness": 0.53
+  }
+}

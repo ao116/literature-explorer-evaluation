@@ -1,0 +1,65 @@
+{
+  "id": "Q037",
+  "question_type": "paraphrased",
+  "question": "Without learning from relevance labels, how does HyDE go from a query to real documents, and what type of model performs each of its two stages?",
+  "reference_answer": "An instruction-following LM such as InstructGPT is asked to write a hypothetical answer document for the query. An unsupervised contrastive encoder such as Contriever or mContriever embeds that document, and the search returns real corpus documents with the highest document-document embedding similarity.",
+  "generated_answer": "HyDE goes from a query to real documents through two stages. In the first stage, an instruction-following language model (LLM) generates a hypothetical document that answers the query. This is a generative task. In the second stage, an unsupervised contrastive encoder encodes this hypothetical document into a dense vector. This is a document-document similarity task. The encoder functions as a lossy compressor, filtering out extra details from the embedding. The retrieval is then performed by searching against the corpus embeddings and retrieving the most similar real documents.",
+  "expected_sources": [
+    "Precise Zero-Shot Dense Retrieval without Relevance Labels"
+  ],
+  "expected_source_ids": [
+    28
+  ],
+  "expected_filenames": [
+    "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf"
+  ],
+  "paraphrase_of": "Q004",
+  "retrieved_contexts": [
+    {
+      "text": "So, is numeri- cal relevance just a statistical artifact of language understanding? Will a weak retriever theoretically suffice as the NLU & NLG models rapidly become stronger? Rushing to conclusions is not smart; more works need to be done to get answers. With this paper, we just want to raise these questions.   Concretely in this paper, we introduce a new paradigm of interactions between LLM and dense encoder/retriever. We demonstrate (part of) rel- evance modeling and instruction understanding can be delegated to the more powerful and flex- ible LLM. As a consequence, the need for rele- vance labels is removed. We are excited to see how this can be generalized further to more so- phisticated tasks like multi-hop retrieval/QA and conversational search.   We argue HyDE is also of practical use though not necessarily over the entire lifespan of a search sys- tem. At the very beginning of the life of the search system, serving queries using HyDE offers perfor- mance comparable to a fine-tuned model, which no other relevance-free model can offer. As the search log grows, a supervised dense retriever can be gradually rolled out. As the dense retriever grows stronger, more queries will be routed to it, with only less common and emerging ones going to HyDE backend.",
+      "score": 0.5346189771137461,
+      "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 7
+    },
+    {
+      "text": "So, is numeri- cal relevance just a statistical artifact of language understanding? Will a weak retriever theoretically suffice as the NLU & NLG models rapidly become stronger? Rushing to conclusions is not smart; more works need to be done to get answers. With this paper, we just want to raise these questions.   Concretely in this paper, we introduce a new paradigm of interactions between LLM and dense encoder/retriever. We demonstrate (part of) rel- evance modeling and instruction understanding can be delegated to the more powerful and flex- ible LLM. As a consequence, the need for rele- vance labels is removed. We are excited to see how this can be generalized further to more so- phisticated tasks like multi-hop retrieval/QA and conversational search.   We argue HyDE is also of practical use though not necessarily over the entire lifespan of a search sys- tem. At the very beginning of the life of the search system, serving queries using HyDE offers perfor- mance comparable to a fine-tuned model, which no other relevance-free model can offer. As the search log grows, a supervised dense retriever can be gradually rolled out. As the dense retriever grows stronger, more queries will be routed to it, with only less common and emerging ones going to HyDE backend.",
+      "score": 0.5346189771137461,
+      "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 7
+    },
+    {
+      "text": "Here the encoder function f serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector. It further grounds the hypothetical vector to the actual corpus and the real documents. The full HyDE system is illustrated in Figure 1.   4 Experiments   4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al. (2022)) and Contriever models (Izacard et al., 2021). We   sample from InstructGPT using the OpenAI play- ground default temperature of 0.7 for open-ended generations. We use the English-only Contriever model for English retrieval tasks and multilingual mContriever for non-English tasks. We conducted retrieval experiments with the Pyserini toolkit (Lin et al., 2021a).   Datasets We consider web search query sets TREC DL19 (Craswell et al., 2020a) and DL20 (Craswell et al., 2020b); they are based on the MS-MARCO dataset (Bajaj et al., 2016). We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021).",
+      "score": 0.5300631037735003,
+      "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 4
+    },
+    {
+      "text": "Here the encoder function f serves as a lossy compressor that outputs dense vectors, where the extra details are filtered and left out from the vector. It further grounds the hypothetical vector to the actual corpus and the real documents. The full HyDE system is illustrated in Figure 1.   4 Experiments   4.1 Setup Implementation We implement HyDE using InstructGPT, a GPT-3 model from the instruct series (text-davinci-003; Ouyang et al. (2022)) and Contriever models (Izacard et al., 2021). We   sample from InstructGPT using the OpenAI play- ground default temperature of 0.7 for open-ended generations. We use the English-only Contriever model for English retrieval tasks and multilingual mContriever for non-English tasks. We conducted retrieval experiments with the Pyserini toolkit (Lin et al., 2021a).   Datasets We consider web search query sets TREC DL19 (Craswell et al., 2020a) and DL20 (Craswell et al., 2020b); they are based on the MS-MARCO dataset (Bajaj et al., 2016). We also use a diverse collection of 6 low-resource datasets from the BEIR dataset (Thakur et al., 2021).",
+      "score": 0.5300631037735003,
+      "source": "039 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 4
+    },
+    {
+      "text": "With these ingredients, we propose to   pivot through Hypothetical Document Embeddings (HyDE), and decompose dense retrieval into two tasks, a generative task per- formed by an instruction-following language model and a document-document similarity task performed by a contrastive encoder (Figure 1). First, we feed the query to the generative model and instruct it to \"write a document that answers the question\", i.e. a hypothetical document. We expect the generative process to capture \"relevance\" by giving an example; the generated document is not real, can contain factual errors but is like a relevant document. In the second step, we use an unsupervised contrastive encoder to encode this document into an embedding vector. Here, we expect the encoder’s dense bottleneck to serve a lossy compressor, where the extra (hallucinated) details are filtered out from the embedding. We use this vector to search against the corpus embeddings. The most similar real documents are retrieved and returned. The retrieval leverages document-document similarity encoded in the inner-product during contrastive training. Note that, interestingly, with HyDE factorization, the query-document similarity score is no longer explicitly modeled nor computed. Instead, the retrieval task is cast into two NLU and NLG tasks.   HyDE appears unsupervised. No model is trained in HyDE: both the generative model and the con- trastive encoder remain intact.",
+      "score": 0.5260775349346952,
+      "source": "028 - Precise Zero-Shot Dense Retrieval without Relevance Labels.pdf",
+      "page": 2
+    }
+  ],
+  "latency_seconds": 1.2902248750033323,
+  "usage": {
+    "prompt_tokens": 1619,
+    "completion_tokens": 107,
+    "total_tokens": 1726
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.47777777776185176,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.933926087776919,
+    "factual_correctness": 0.78
+  }
+}

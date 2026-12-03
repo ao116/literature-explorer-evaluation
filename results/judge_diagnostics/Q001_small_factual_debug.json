@@ -1,0 +1,118 @@
+{
+  "id": "Q001",
+  "judge_name": "small",
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "question": "In the base Transformer configuration reported in Attention Is All You Need, what are the encoder/decoder stack depth, model dimension, number of attention heads, per-head key/value dimension, and feed-forward inner dimension?",
+  "generated_answer": "The base Transformer configuration reported in \"Attention Is All You Need\" has the following parameters:\n\n- Encoder/decoder stack depth (N): 6\n- Model dimension (dmodel): 512\n- Number of attention heads (h): 8\n- Per-head key/value dimension (dk, dv): 64\n- Feed-forward inner dimension (dff): 2048",
+  "reference_answer": "N = 6 identical layers in each stack; d_model = 512; h = 8 attention heads; d_k = d_v = 64 per head; and the position-wise feed-forward inner dimension d_ff = 2048.",
+  "atomicity": "low",
+  "coverage": "low",
+  "forward": {
+    "claims": [
+      "The base Transformer configuration is reported in \"Attention Is All You Need\".",
+      "The encoder/decoder stack depth (N) in the base Transformer configuration is 6.",
+      "The model dimension (dmodel) in the base Transformer configuration is 512.",
+      "The number of attention heads (h) in the base Transformer configuration is 8.",
+      "The per-head key/value dimension (dk, dv) in the base Transformer configuration is 64.",
+      "The feed-forward inner dimension (dff) in the base Transformer configuration is 2048."
+    ],
+    "verification": {
+      "statements": [
+        {
+          "statement": "The base Transformer configuration is reported in \"Attention Is All You Need\".",
+          "reason": "The provided context only lists hyperparameter values and does not mention the source paper \"Attention Is All You Need\".",
+          "verdict": 0
+        },
+        {
+          "statement": "The encoder/decoder stack depth (N) in the base Transformer configuration is 6.",
+          "reason": "The context explicitly states 'N = 6 identical layers in each stack'.",
+          "verdict": 1
+        },
+        {
+          "statement": "The model dimension (dmodel) in the base Transformer configuration is 512.",
+          "reason": "The context explicitly states 'd_model = 512'.",
+          "verdict": 1
+        },
+        {
+          "statement": "The number of attention heads (h) in the base Transformer configuration is 8.",
+          "reason": "The context explicitly states 'h = 8 attention heads'.",
+          "verdict": 1
+        },
+        {
+          "statement": "The per-head key/value dimension (dk, dv) in the base Transformer configuration is 64.",
+          "reason": "The context explicitly states 'd_k = d_v = 64 per head'.",
+          "verdict": 1
+        },
+        {
+          "statement": "The feed-forward inner dimension (dff) in the base Transformer configuration is 2048.",
+          "reason": "The context explicitly states 'the position-wise feed-forward inner dimension d_ff = 2048'.",
+          "verdict": 1
+        }
+      ]
+    },
+    "verdicts": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "backward": {
+    "claims": [
+      "There are N = 6 identical layers in each stack.",
+      "The d_model value is 512.",
+      "There are h = 8 attention heads.",
+      "The dimension per head d_k is 64.",
+      "The dimension per head d_v is 64.",
+      "The position-wise feed-forward inner dimension d_ff is 2048."
+    ],
+    "verification": {
+      "statements": [
+        {
+          "statement": "There are N = 6 identical layers in each stack.",
+          "reason": "The context explicitly states the Encoder/decoder stack depth (N) is 6.",
+          "verdict": 1
+        },
+        {
+          "statement": "The d_model value is 512.",
+          "reason": "The context explicitly states the Model dimension (dmodel) is 512.",
+          "verdict": 1
+        },
+        {
+          "statement": "There are h = 8 attention heads.",
+          "reason": "The context explicitly states the Number of attention heads (h) is 8.",
+          "verdict": 1
+        },
+        {
+          "statement": "The dimension per head d_k is 64.",
+          "reason": "The context states the per-head key/value dimension (dk, dv) is 64, which implies dk = 64.",
+          "verdict": 1
+        },
+        {
+          "statement": "The dimension per head d_v is 64.",
+          "reason": "The context states the per-head key/value dimension (dk, dv) is 64, which implies dv = 64.",
+          "verdict": 1
+        },
+        {
+          "statement": "The position-wise feed-forward inner dimension d_ff is 2048.",
+          "reason": "The context explicitly states the Feed-forward inner dimension (dff) is 2048.",
+          "verdict": 1
+        }
+      ]
+    },
+    "verdicts": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "tp": 5,
+  "fp": 1,
+  "fn": 0,
+  "factual_correctness": 0.91
+}

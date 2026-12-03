@@ -1,0 +1,65 @@
+{
+  "id": "Q013",
+  "question_type": "simple_factual",
+  "question": "What are the size and composition of InfiAgent-DABench as described in Data Interpreter's experimental setup?",
+  "reference_answer": "InfiAgent-DABench comprises 257 data-analysis challenges from 52 CSV files across seven categories.",
+  "generated_answer": "InfiAgent-DABench comprises 257 data analysis problems, categorized into seven areas and their combinations: summary statistics, feature engineering, correlation analysis, machine learning, distribution analysis, outlier detection, and comprehensive data preprocessing. Each category includes problems of varying difficulty levels. The dataset is used to evaluate LLMs in data analysis tasks across 52 CSV files.",
+  "expected_sources": [
+    "Data Interpreter: An LLM Agent For Data Science"
+  ],
+  "expected_source_ids": [
+    123
+  ],
+  "expected_filenames": [
+    "124 - Data Interpreter An LLM Agent For Data Science.pdf"
+  ],
+  "paraphrase_of": null,
+  "retrieved_contexts": [
+    {
+      "text": "D EXPERIMENT DETAILS   D.1 DATASET   InfiAgent-DABench InfiAgent-DABench focuses on evaluating the data analysis capabilities of agents. It comprises 257 data analysis problems, categorized into the following seven areas and their combinations: summary statistics, feature engineering, correlation analysis, machine learning, distribution analysis, outlier detection, and comprehensive data preprocessing. Each category includes problems of varying difficulty levels. Below, we present some specific prompt cases to provide an intuitive understanding of the task settings in InfiAgent-DABench.   InfiAgent-DABench prompt   1. category: [’Summary Statistics’] , level: easy. prompt: Please write a Python code snippet to Calculate the mean and standard   deviation of the abs_diffsel column. based on the following details: The task is to { The mean and standard deviation should be calculated directly from the ’ abs_diffsel’ column. Do not remove any outliers or modify the data prior to calculation. The mean and standard deviation should be computed directly from all available data points. } and formatted as { @mean[mean_value] @std_dev[   std_dev_value] where \"mean_value\" is a positive float number, rounded to two decimal places. where \"std_dev_value\" is a positive float number, rounded to two decimal places..",
+      "score": 0.6051328178559241,
+      "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "page": 19
+    },
+    {
+      "text": "Our programmable node generation approach not only ensures that tools are used in a context-aware and task-specific manner but also facilitates the seamless integration of domain-specific expertise. By allowing real-time adaptability and optimization of tool usage, Data Interpreter significantly enhances the efficiency and robustness of task execution, representing a novel contribution to LLM-based task automation.   4 EXPERIMENTS   4.1 EXPERIMENTAL SETUP   InfiAgent-DABench: InfiAgent-DABench (Hu et al., 2024) evaluates LLMs in data analysis tasks across 257 challenges from 52 CSV files, covering 7 categories as detailed in Appendix D.1. We used accuracy as the evaluation metric. Data Interpreter was primarily evaluated with gpt-4o and   7Table 1: Performance comparisons on InfiAgent-DABench. Results marked with an asterisk (*) are reported by Hu et al. (2024). Rows marked with a dagger symbol (†) indicate the w/o Agent baseline for comparison. The ∆ column represents the accuracy improvement of the agent framework compared to the w/o agent setups. The best results are highlighted in bold.",
+      "score": 0.5734657135529666,
+      "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "page": 7
+    },
+    {
+      "text": "Wu. Infiagent-dabench: Evaluating agents on data analysis tasks. arXiv, 2024.   [16] J. Huang and K. C.-C. Chang. Towards reasoning in large language models: A survey. In ACL, pages 1049?1065, 2023.   [17] J. Kang, M. Ji, Z. Zhao, and T. Bai. Memory os of ai agent. arXiv, 2025. [18] E. Lai, G. Vitagliano, Z. Zhang, S. Sudhir, O. Chabra, A. Zeng, A. A. Zabreyko,   C. Li, F. Kossmann, J. Ding, J. Chen, M. Markakis, M. Russo, W. Wang, Z. Wu, M. J. Cafarella, L. Cao, S. Madden, and T. Kraska. Kramabench: A benchmark for AI systems on data-to-insight pipelines over data lakes. CoRR, abs/2506.06541, 2025.   [19] F. Lei, J. Chen, Y. Ye, R. Cao, D. Shin, H. Su, Z. Suo, H. Gao, W. Hu, P. Yin, V. Zhong, C. Xiong, R.",
+      "score": 0.5093746716257672,
+      "source": "110 - AgenticData An Agentic Data Analytics System for Heterogeneous Data.pdf",
+      "page": 13
+    },
+    {
+      "text": "We used MathChat (Wu et al., 2023c) and AutoGen (Wu et al., 2023b) as baselines for the MATH benchmark.   4.2 MAIN RESULT   Performance on InfiAgent-DABench. As demonstrated in Table 1, with gpt-4-0613, Data Interpreter achieved a score of 73.55, outperforming AutoGen by 2.9%. Notably, it still did not surpass the performance of directly invoking the LLM. We found this is primarily due to the growing context overhead in the problem-solving process, where the context length exceeds the maximum window size of gpt-4-0613, leading to task failures. However, by incorporating LLMs like gpt-4o with longer context windows, Data Interpreter demonstrated outstanding performance, improving results by 25% compared to direct LLM inference. This indicates that Data Interpreter significantly enhances the LLM’s multi-step reasoning capabilities across a wide range of data analysis tasks, especially as the number of interaction rounds increases and the context overhead grows.   Performance on ML-Benchmark. As shown in Table 2, Data Interpreter achieved a comprehensive score of 0.95 across tasks, outperforming AutoGen (0.86) and OpenDevin (0.88) by 10.3% and 7.9%, respectively.",
+      "score": 0.49429303218134124,
+      "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "page": 8
+    },
+    {
+      "text": "Baselines included XAgent, AutoGen, OpenInterpreter (Lucas, 2023), TaskWeaver (Qiao et al., 2023), and OpenDevin (Wang et al., 2024b). As default, we used gpt-4-1106-preview with temperature set to 0.   Open-ended task benchmark: To verify the capability for dynamic data handling, we also crafted the Open-ended task benchmark comprising 20 tasks. Details about datasets are in the Appendix D.1. We adopted AutoGen and OpenInterpreter and OpenDevin as baselines with average results reported over three runs. We adopted gpt-4-1106-preview with temperature set to 0.   MATH: We evaluated 4 categories (C.Prob, N.Theory, Prealg, Precalc) of level-5 problems from the MATH dataset (Hendrycks et al., 2021), following the setting of (Wu et al., 2023c). Level-5 problems were chosen for their complexity and the challenges in reliable numeric interpretation. We used MathChat (Wu et al., 2023c) and AutoGen (Wu et al., 2023b) as baselines for the MATH benchmark.   4.2 MAIN RESULT   Performance on InfiAgent-DABench.",
+      "score": 0.4893694411401178,
+      "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+      "page": 8
+    }
+  ],
+  "latency_seconds": 1.1201447499915957,
+  "usage": {
+    "prompt_tokens": 1639,
+    "completion_tokens": 77,
+    "total_tokens": 1716
+  },
+  "judge_model": "wnofibsjlomanbprgbdp",
+  "embedding_model": "sxnzyzvwqxurdogkfxoe",
+  "evaluation_version": "2.0",
+  "scores": {
+    "faithfulness": 1.0,
+    "context_precision": 0.99999999995,
+    "context_recall": 1.0,
+    "answer_relevancy": 0.9165075125773267,
+    "factual_correctness": 0.5
+  }
+}
